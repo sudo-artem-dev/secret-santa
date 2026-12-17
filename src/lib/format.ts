@@ -23,6 +23,7 @@ export function fmtDate(date: Date) {
     .format(date).replace(":00", " h").replace(/^./, (c) => c.toUpperCase());
 }
 export function fmtShort(date: Date) {
-  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", hour: "numeric", timeZone: TZ }).format(date);
+  const otherYear = date.getFullYear() !== new Date().getFullYear();
+  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", ...(otherYear && { year: "numeric" }), hour: "numeric", timeZone: TZ }).format(date);
 }
 export const isSoon = (date: Date, days = 3) => date.getTime() - Date.now() < days * 86400000;

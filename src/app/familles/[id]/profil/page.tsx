@@ -2,7 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import { requireMember } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { INTERESTS } from "@/lib/interests";
+import { getInterests } from "@/lib/interests-db";
 import { initials, avatarColor } from "@/lib/format";
 import ProfileForm from "./ProfileForm";
 
@@ -10,6 +10,7 @@ export default async function ProfilPage({ params }: { params: Promise<{ id: str
   const { id } = await params;
   const { user, family, me } = await requireMember(id);
   // On ne lit que SES propres exclusions
+  const interests = await getInterests();
   const mine = await db.exclusion.findMany({ where: { familyId: id, fromUserId: user.id }, select: { toUserId: true } });
   const others = family.members.filter((m) => m.userId !== user.id).map((m) => ({ id: m.userId, name: m.user.name, ini: initials(m.user.name), color: avatarColor(m.userId) }));
   return (
@@ -22,7 +23,7 @@ export default async function ProfilPage({ params }: { params: Promise<{ id: str
         <ProfileForm
           familyId={id}
           locked={!!family.drawnAt}
-          interests={INTERESTS.map((i) => ({ key: i.key, label: i.label }))}
+          interests={interests.map((i) => ({ key: i.key, label: i.label }))}
           selected={me.interests}
           others={others}
           excluded={mine.map((e) => e.toUserId)}

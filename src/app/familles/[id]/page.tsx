@@ -1,4 +1,4 @@
-import { CalendarDays, Wallet, Users, Hourglass, Mail, LockKeyhole, Gift, CircleCheck, Check, Trash2 } from "lucide-react";
+import { CalendarDays, Wallet, Users, Hourglass, Mail, LockKeyhole, Gift, CircleCheck, Check, Trash2, CalendarPlus } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { Tree } from "@/components/Tree";
@@ -6,12 +6,12 @@ import { requireMember } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { precheck } from "@/lib/draw";
 import { fmtDate, countdown, initials, avatarColor } from "@/lib/format";
-import { deleteFamily, leaveFamily } from "@/app/actions/family";
+import { deleteFamily, leaveFamily, renewFamily } from "@/app/actions/family";
 import { DrawPanel, InvitePanel } from "./Panels";
 
-export default async function FamillePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string }> }) {
+export default async function FamillePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string; renewed?: string }> }) {
   const { id } = await params;
-  const { created } = await searchParams;
+  const { created, renewed } = await searchParams;
   const { user, family, me, isFamilyAdmin } = await requireMember(id);
   const riddles = await db.riddle.findMany({ where: { familyId: id }, select: { authorId: true, solvedAt: true } });
   const written = new Set(riddles.map((r) => r.authorId));
@@ -56,6 +56,9 @@ export default async function FamillePage({ params, searchParams }: { params: Pr
           </div>
         </div>
 
+        {renewed && (
+          <p className="toast toast-ok mt-6"><CircleCheck size={18} aria-hidden="true" />Famille reconduite pour l’année prochaine ! Les membres, leurs goûts et leurs refus sont repris. Chacun écrit une nouvelle énigme, puis tu relances le tirage.</p>
+        )}
         {created && (
           <p className="toast toast-ok mt-6"><CircleCheck size={18} aria-hidden="true" />Famille créée ! Partage le lien d’invitation ci-dessous, puis complète ton profil.</p>
         )}
@@ -93,7 +96,10 @@ export default async function FamillePage({ params, searchParams }: { params: Pr
             </ul>
             <div className="flex flex-wrap gap-3 px-6 py-4">
               {isFamilyAdmin ? (
-                <form action={deleteFamily.bind(null, id)}><button className="btn btn-g del" style={{ fontSize: 14 }}><Trash2 size={16} aria-hidden="true" />Supprimer la famille</button></form>
+                <>
+                  <form action={renewFamily.bind(null, id)}><button className="btn btn-g" style={{ fontSize: 14 }} title="Recrée la famille l’an prochain avec les mêmes membres, goûts et refus"><CalendarPlus size={16} aria-hidden="true" />Reconduire l’an prochain</button></form>
+                  <form action={deleteFamily.bind(null, id)}><button className="btn btn-g del" style={{ fontSize: 14 }}><Trash2 size={16} aria-hidden="true" />Supprimer la famille</button></form>
+                </>
               ) : !family.drawnAt ? (
                 <form action={leaveFamily.bind(null, id)}><button className="btn btn-g del" style={{ fontSize: 14 }}>Quitter la famille</button></form>
               ) : null}

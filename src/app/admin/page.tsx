@@ -1,26 +1,30 @@
-import { Eraser, Trash2 } from "lucide-react";
+import { Eraser, Trash2, CalendarPlus, Eye, EyeOff, CircleCheck } from "lucide-react";
 import { InterestIcon } from "@/components/InterestIcon";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { deleteFamily } from "@/app/actions/family";
-import { purgeNow } from "@/app/actions/admin";
-import { INTERESTS } from "@/lib/interests";
+import { deleteFamily, renewFamily } from "@/app/actions/family";
+import { purgeNow, toggleInterest } from "@/app/actions/admin";
+import { getInterests } from "@/lib/interests-db";
+import { AddInterest } from "./AddInterest";
 import { fmtShort } from "@/lib/format";
 
-export default async function AdminPage() {
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ renewed?: string }> }) {
+  const { renewed } = await searchParams;
   const user = await requireUser("/admin");
   if (!user.isAdmin) redirect("/familles");
-  const [families, users, solved, memberships] = await Promise.all([
+  const [families, users, solved, memberships, interests] = await Promise.all([
     db.family.findMany({ include: { admin: { select: { name: true, email: true } }, _count: { select: { members: true, riddles: true } } }, orderBy: { eventDate: "asc" } }),
     db.user.count(),
     db.riddle.count({ where: { solvedAt: { not: null } } }),
     db.membership.findMany({ select: { interests: true } }),
+    getInterests({ includeHidden: true }),
   ]);
+  const renewedIds = new Set(families.map((f) => f.previousId).filter(Boolean));
   const total = memberships.length || 1;
-  const stats = INTERESTS.map((i) => ({ ...i, n: memberships.filter((m) => m.interests.includes(i.key)).length })).sort((a, b) => b.n - a.n);
+  const stats = interests.filter((i) => !i.hidden).map((i) => ({ ...i, n: memberships.filter((m) => m.interests.includes(i.key)).length })).sort((a, b) => b.n - a.n);
 
   return (
     <div className="min-h-screen" style={{ background: "#FFF8E7" }}>
@@ -30,6 +34,7 @@ export default async function AdminPage() {
         <h1 className="hand" style={{ fontSize: 56, lineHeight: 1, color: "#0B1D3A" }}>L’atelier du père Noël</h1>
         <p className="mt-2" style={{ color: "#5B6474" }}>{families.length} familles · {users} utilisateurs · {solved} énigmes résolues cette saison</p>
 
+        {renewed && <p className="toast toast-ok mt-6"><CircleCheck size={18} aria-hidden="true" />Famille reconduite pour l’année suivante (membres, goûts et refus repris).</p>}
         <section className="card mt-8 overflow-x-auto">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
             <h2 style={{ fontSize: 18, fontWeight: 600 }}>Familles</h2>
@@ -46,7 +51,14 @@ export default async function AdminPage() {
                   <td>{f._count.members}</td>
                   <td>{fmtShort(f.eventDate)}</td>
                   <td>{f.drawnAt ? <span className="pill" style={{ background: "#E3EFE7", color: "#0F5132" }}>Tirage fait · {f._count.riddles} énigmes</span> : <span className="pill" style={{ background: "#FBF0CF", color: "#6B4A00" }}>Ouverte</span>}</td>
-                  <td><form action={deleteFamily.bind(null, f.id)}><button className="ibtn del" aria-label={`Supprimer ${f.name}`} title="Supprimer"><Trash2 size={18} /></button></form></td>
+                  <td>
+                    <div className="flex items-center gap-1">
+                      {renewedIds.has(f.id)
+                        ? <span className="pill" style={{ background: "#E3EFE7", color: "#0F5132", fontSize: 12 }}>Reconduite</span>
+                        : <form action={renewFamily.bind(null, f.id)}><button className="ibtn" aria-label={`Reconduire ${f.name} l’an prochain`} title="Reconduire l’an prochain (mêmes membres, goûts et refus)"><CalendarPlus size={18} /></button></form>}
+                      <form action={deleteFamily.bind(null, f.id)}><button className="ibtn del" aria-label={`Supprimer ${f.name}`} title="Supprimer"><Trash2 size={18} /></button></form>
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -66,6 +78,22 @@ export default async function AdminPage() {
               </li>
             ))}
           </ul>
+        </section>
+        <section className="card mt-8 p-6">
+          <h2 style={{ fontSize: 18, fontWeight: 600 }}>Centres d’intérêt proposés</h2>
+          <p className="hint mt-1">Fais évoluer la liste d’une année sur l’autre. Un intérêt masqué n’est plus proposé, mais les profils qui l’avaient coché le gardent.</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {interests.map((i) => (
+              <li key={i.key}>
+                <form action={toggleInterest.bind(null, i.key)}>
+                  <button className="tag gap-2" style={i.hidden ? { opacity: 0.5, textDecoration: "line-through" } : undefined} title={i.hidden ? "Ré-afficher" : "Masquer"} aria-label={`${i.hidden ? "Ré-afficher" : "Masquer"} ${i.label}`}>
+                    <InterestIcon k={i.key} />{i.label}{i.hidden ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+          <AddInterest />
         </section>
         <p className="mt-6"><Link href="/familles">← Retour</Link></p>
       </main>

@@ -28,6 +28,8 @@ model Family {
   adminId     String
   admin       User         @relation("FamilyAdmin", fields: [adminId], references: [id], onDelete: Cascade)
   drawnAt     DateTime?
+  /// Famille de l'année précédente dont celle-ci est la reconduction
+  previousId  String?
   createdAt   DateTime     @default(now())
   members     Membership[]
   exclusions  Exclusion[]
@@ -112,4 +114,13 @@ model Riddle {
   updatedAt    DateTime   @updatedAt
 
   @@unique([familyId, authorId])
+}
+
+/// Centres d'intérêt proposés aux membres : gérés par l'admin, d'une année sur l'autre
+model Interest {
+  key       String   @id
+  label     String
+  hidden    Boolean  @default(false)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
 }

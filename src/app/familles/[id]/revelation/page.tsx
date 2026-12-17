@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import { requireMember } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { isRevealed, AUTO_REVEAL_DAYS, MAX_TRIES } from "@/lib/riddle";
-import { interestLabel } from "@/lib/interests";
+import { interestLabels } from "@/lib/interests-db";
 import { fmtDate } from "@/lib/format";
 import gifts from "@/data/gifts.json";
 import GiftReveal from "./GiftReveal";
@@ -30,6 +30,8 @@ export default async function RevelationPage({ params }: { params: Promise<{ id:
     : myRiddle && myRiddle.failedTries >= MAX_TRIES ? `Ton énigme a résisté à ${MAX_TRIES} essais… mais le père Noël a pitié`
     : `L’échange approche (J-${AUTO_REVEAL_DAYS}) : révélation automatique`;
 
+  const labels = await interestLabels();
+  const interestLabel = (k: string) => labels[k] ?? k;
   const ideas = recipient
     ? TIERS.filter((t, i) => i === 0 || TIERS[i - 1].max < family.budget).map((t, i, arr) => {
         const min = i === 0 ? 0 : arr[i - 1].max;

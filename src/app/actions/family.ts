@@ -6,7 +6,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireUser, requireMember } from "@/lib/auth";
 import { draw, precheck } from "@/lib/draw";
-import { INTERESTS } from "@/lib/interests";
+import { getInterests } from "@/lib/interests-db";
 import { sendInvites, sendDrawDone } from "@/lib/mail";
 import type { FormState } from "./auth";
 
@@ -76,8 +76,8 @@ export async function joinFamily(_: FormState, fd: FormData): Promise<FormState>
 export async function saveProfile(familyId: string, _: FormState, fd: FormData): Promise<FormState> {
   const { family, me, user } = await requireMember(familyId);
   if (family.drawnAt) return { error: "Le tirage a eu lieu : ton profil est figé." };
-  const valid = new Set(INTERESTS.map((i) => i.key));
-  const interests = fd.getAll("interests").map(String).filter((k) => valid.has(k as never)).slice(0, 12);
+  const valid = new Set((await getInterests()).map((i) => i.key).concat(me.interests));
+  const interests = fd.getAll("interests").map(String).filter((k) => valid.has(k)).slice(0, 12);
   const memberIds = new Set(family.members.map((m) => m.userId));
   const excl = [...new Set(fd.getAll("exclude").map(String))].filter((id) => memberIds.has(id) && id !== user.id);
   if (excl.length >= family.members.length - 1 && family.members.length > 1)
@@ -132,4 +132,32 @@ export async function leaveFamily(familyId: string) {
     db.membership.delete({ where: { id: me.id } }),
   ]);
   redirect("/familles");
+}
+
+/**
+ * Reconduit la famille pour l'année suivante : mêmes membres, mêmes goûts et mêmes refus,
+ * date + 1 an, nouveau code d'invitation. Tirage et énigmes repartent de zéro.
+ * Réservé à l'admin de la famille ou à l'admin du site.
+ */
+export async function renewFamily(familyId: string) {
+  const user = await requireUser();
+  const f = await db.family.findUnique({ where: { id: familyId }, include: { members: true, exclusions: true } });
+  if (!f || (f.adminId !== user.id && !user.isAdmin)) redirect("/familles");
+  const already = await db.family.findFirst({ where: { previousId: f.id } });
+  if (already) redirect(user.isAdmin && f.adminId !== user.id ? "/admin?renewed=" + already.id : `/familles/${already.id}`);
+  const next = new Date(f.eventDate);
+  do next.setFullYear(next.getFullYear() + 1); while (next.getTime() < Date.now());
+  const year = next.getFullYear();
+  const prevYear = f.eventDate.getFullYear();
+  const name = f.name.includes(String(prevYear)) ? f.name.replace(String(prevYear), String(year)) : f.name;
+  const nf = await db.family.create({
+    data: {
+      name, eventDate: next, budget: f.budget, inviteCode: code(), adminId: f.adminId, previousId: f.id,
+      members: { create: f.members.map((m) => ({ userId: m.userId, interests: m.interests, profileDone: m.profileDone })) },
+      exclusions: { create: f.exclusions.map((e) => ({ fromUserId: e.fromUserId, toUserId: e.toUserId })) },
+    },
+  });
+  revalidatePath("/admin");
+  revalidatePath("/familles");
+  redirect(user.isAdmin && f.adminId !== user.id ? "/admin?renewed=" + nf.id : `/familles/${nf.id}?renewed=1`);
 }
