@@ -1,3 +1,4 @@
+import { Dices, PenLine } from "lucide-react";
 import Link from "next/link";
 import { requireMember } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -28,7 +29,7 @@ export default async function ResoudrePage({ params }: { params: Promise<{ id: s
 
   if (!family.drawnAt) return shell(
     <div className="mx-auto max-w-xl py-16 text-center">
-      <p style={{ fontSize: 56 }}>🎲</p>
+      <Dices size={56} strokeWidth={1.5} className="mx-auto" style={{ color: "#D4A017" }} aria-hidden="true" />
       <h1 className="hand mt-4" style={{ fontSize: 48 }}>Le tirage n’a pas encore eu lieu</h1>
       <p className="mt-3" style={{ color: "#C9D3E3" }}>Reviens quand l’admin aura lancé le tirage : ton énigme t’attendra ici.</p>
       <Link className="btn btn-o mt-6" href={`/familles/${id}`}>Retour à la famille</Link>
@@ -36,7 +37,7 @@ export default async function ResoudrePage({ params }: { params: Promise<{ id: s
 
   if (!r) return shell(
     <div className="mx-auto max-w-xl py-16 text-center">
-      <p style={{ fontSize: 56 }}>✍️</p>
+      <PenLine size={56} strokeWidth={1.5} className="mx-auto" style={{ color: "#D4A017" }} aria-hidden="true" />
       <h1 className="hand mt-4" style={{ fontSize: 48 }}>Ton père Noël cherche l’inspiration</h1>
       <p className="mt-3" style={{ color: "#C9D3E3" }}>Son énigme n’est pas encore arrivée à la poste. Reviens un peu plus tard !</p>
       <Link className="btn btn-o mt-6" href={`/familles/${id}`}>Retour à la famille</Link>

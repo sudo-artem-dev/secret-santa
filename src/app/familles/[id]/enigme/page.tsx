@@ -1,3 +1,4 @@
+import { LockKeyholeOpen, Gift } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { requireMember } from "@/lib/auth";
@@ -23,9 +24,9 @@ export default async function EnigmePage({ params }: { params: Promise<{ id: str
         </p>
         {r?.solvedAt ? (
           <div className="card mt-8 p-8 text-center">
-            <p style={{ fontSize: 40 }}>🔓</p>
+            <LockKeyholeOpen size={44} strokeWidth={1.5} className="mx-auto" style={{ color: "#0F5132" }} aria-hidden="true" />
             <p className="mt-2" style={{ fontSize: 18, fontWeight: 600 }}>Ton énigme a été résolue !</p>
-            <Link className="btn btn-o mt-4" href={`/familles/${id}/revelation`}>🎁 Découvrir à qui j’offre</Link>
+            <Link className="btn btn-o mt-4" href={`/familles/${id}/revelation`}><Gift className="i" aria-hidden="true" />Découvrir à qui j’offre</Link>
           </div>
         ) : (
           <RiddleForm familyId={id} existing={r ? { type: r.type, prompt: r.prompt, options: r.options, hint1: r.hint1 ?? "", hint2: r.hint2 ?? "" } : null} />

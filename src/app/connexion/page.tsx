@@ -1,3 +1,4 @@
+import { Gift } from "lucide-react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
@@ -39,7 +40,7 @@ export default async function ConnexionPage({ searchParams }: { searchParams: Pr
           </Link>
           {fam && (
             <p className="mb-6 rounded-xl p-4" style={{ background: "#FBF0CF", fontSize: 15 }}>
-              🎁 {fam.admin.name} t’a invité·e dans la <b>{fam.name}</b>. Crée ton compte pour la rejoindre.
+              <Gift size={18} style={{ display: "inline", verticalAlign: "-3px", marginRight: 6, color: "#B3122E" }} aria-hidden="true" />{fam.admin.name} t’a invité·e dans la <b>{fam.name}</b>. Crée ton compte pour la rejoindre.
             </p>
           )}
           <AuthForm next={next} initialMode={fam || mode === "inscription" ? "register" : "login"} />

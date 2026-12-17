@@ -1,3 +1,4 @@
+import { LayoutList, Clock } from "lucide-react";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -20,9 +21,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
   if (user && fam) {
     const a = fam.drawnAt ? await db.assignment.findUnique({ where: { familyId_recipientId: { familyId: fam.id, recipientId: user.id } } }) : null;
     const r = a ? await db.riddle.findUnique({ where: { familyId_authorId: { familyId: fam.id, authorId: a.santaId } }, select: { solvedAt: true } }) : null;
-    escape = !fam.drawnAt ? { sub: "Ouvre après le tirage", hot: false } : !r ? { sub: "Énigme en route…", hot: false } : r.solvedAt ? { sub: "Énigme résolue ✓", hot: false } : { sub: "Une énigme t’attend", hot: true };
+    escape = !fam.drawnAt ? { sub: "Ouvre après le tirage", hot: false } : !r ? { sub: "Énigme en route…", hot: false } : r.solvedAt ? { sub: "Énigme résolue", hot: false } : { sub: "Une énigme t’attend", hot: true };
     const mine = await db.riddle.findUnique({ where: { familyId_authorId: { familyId: fam.id, authorId: user.id } }, select: { id: true } });
-    poste = { sub: mine ? "Énigme postée ✓" : "Écrire mon énigme" };
+    poste = { sub: mine ? "Énigme postée" : "Écrire mon énigme" };
   } else if (user) {
     escape = { sub: "Rejoins une famille", hot: false };
   }
@@ -36,7 +37,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
         <Link href="/" className="mr-auto flex items-center gap-2.5" style={{ textDecoration: "none", color: "#FFF8E7" }}>
           <GiftLogo size={32} /><span className="hand" style={{ fontSize: 30, lineHeight: 1 }}>Super Secret Santa</span>
         </Link>
-        <Link className="btn btn-n" href={user ? "/familles" : "/connexion"}>☰ Mode classique</Link>
+        <Link className="btn btn-n" href={user ? "/familles" : "/connexion"}><LayoutList className="i" aria-hidden="true" />Mode classique</Link>
         {user ? (
           <form action={logout}><button className="btn btn-n">Déconnexion</button></form>
         ) : (
@@ -66,7 +67,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
           </div>
           {fam && (
             <div className="flex items-center gap-3.5 rounded-xl px-5 py-3.5" style={{ border: "1px solid rgba(255,248,231,.18)" }}>
-              <span style={{ fontSize: 22 }}>⏰</span>
+              <Clock className="i" style={{ color: "#D4A017" }} aria-hidden="true" />
               <div>
                 <p style={{ fontSize: 13, color: "#AFBBD0" }}>Ouverture des cadeaux</p>
                 <p style={{ fontSize: 20, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{countdown(fam.eventDate)}</p>

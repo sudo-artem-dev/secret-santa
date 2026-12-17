@@ -1,4 +1,5 @@
 "use client";
+import { KeyRound } from "lucide-react";
 import { useActionState, useState } from "react";
 import { joinFamily } from "@/app/actions/family";
 import { Submit } from "@/components/Submit";
@@ -6,7 +7,7 @@ import { Submit } from "@/components/Submit";
 export default function JoinCode() {
   const [open, setOpen] = useState(false);
   const [state, action] = useActionState(joinFamily, undefined);
-  if (!open) return <button className="btn btn-g" onClick={() => setOpen(true)}>🔑 Rejoindre avec un code</button>;
+  if (!open) return <button className="btn btn-g" onClick={() => setOpen(true)}><KeyRound className="i" aria-hidden="true" />Rejoindre avec un code</button>;
   return (
     <form action={action} className="flex flex-wrap items-start gap-2">
       <div>

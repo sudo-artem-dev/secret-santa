@@ -1,3 +1,5 @@
+import { Eraser, Trash2 } from "lucide-react";
+import { InterestIcon } from "@/components/InterestIcon";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -31,7 +33,7 @@ export default async function AdminPage() {
         <section className="card mt-8 overflow-x-auto">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
             <h2 style={{ fontSize: 18, fontWeight: 600 }}>Familles</h2>
-            <form action={purgeNow}><button className="btn btn-g" style={{ fontSize: 14 }}>🧹 Purger les familles expirées</button></form>
+            <form action={purgeNow}><button className="btn btn-g" style={{ fontSize: 14 }}><Eraser size={16} aria-hidden="true" />Purger les familles expirées</button></form>
           </div>
           <table className="t w-full">
             <thead><tr><th>Famille</th><th>Admin</th><th>Membres</th><th>Échange</th><th>Statut</th><th>Actions</th></tr></thead>
@@ -44,7 +46,7 @@ export default async function AdminPage() {
                   <td>{f._count.members}</td>
                   <td>{fmtShort(f.eventDate)}</td>
                   <td>{f.drawnAt ? <span className="pill" style={{ background: "#E3EFE7", color: "#0F5132" }}>Tirage fait · {f._count.riddles} énigmes</span> : <span className="pill" style={{ background: "#FBF0CF", color: "#6B4A00" }}>Ouverte</span>}</td>
-                  <td><form action={deleteFamily.bind(null, f.id)}><button className="ibtn del" aria-label={`Supprimer ${f.name}`} title="Supprimer">🗑</button></form></td>
+                  <td><form action={deleteFamily.bind(null, f.id)}><button className="ibtn del" aria-label={`Supprimer ${f.name}`} title="Supprimer"><Trash2 size={18} /></button></form></td>
                 </tr>
               ))}
             </tbody>
@@ -56,7 +58,7 @@ export default async function AdminPage() {
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {stats.map((s) => (
               <li key={s.key} className="flex items-center gap-3">
-                <span style={{ width: 150 }}>{s.emoji} {s.label}</span>
+                <span className="flex items-center gap-2" style={{ width: 170 }}><InterestIcon k={s.key} />{s.label}</span>
                 <div className="flex-1" style={{ height: 8, borderRadius: 4, background: "#F0E2C3", overflow: "hidden" }}>
                   <div className="bar" style={{ width: `${(s.n / total) * 100}%`, height: "100%", background: "#0F5132" }} />
                 </div>

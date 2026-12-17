@@ -60,7 +60,7 @@ export const RIDDLE_TYPES = {
   QCM: { label: "QCM", glyph: "A/B", sub: "Plusieurs propositions" },
   ANAGRAM: { label: "Anagramme", glyph: "Ab", sub: "Lettres mélangées" },
   CAESAR: { label: "Code César", glyph: "+3", sub: "Lettres décalées" },
-  EMOJI: { label: "Rébus emoji", glyph: "☃", sub: "Des emojis à déchiffrer" },
+  EMOJI: { label: "Rébus emoji", glyph: "Aa", sub: "Des emojis à déchiffrer" },
   PADLOCK: { label: "Cadenas", glyph: "0000", sub: "Un code à 4 chiffres" },
 } as const;
 export type RiddleTypeKey = keyof typeof RIDDLE_TYPES;

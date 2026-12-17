@@ -1,9 +1,11 @@
+import { Dices, Mail, LockKeyhole } from "lucide-react";
+import { InterestIcon } from "@/components/InterestIcon";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { requireMember } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { isRevealed, AUTO_REVEAL_DAYS, MAX_TRIES } from "@/lib/riddle";
-import { interestLabel, interestEmoji } from "@/lib/interests";
+import { interestLabel } from "@/lib/interests";
 import { fmtDate } from "@/lib/format";
 import gifts from "@/data/gifts.json";
 import GiftReveal from "./GiftReveal";
@@ -33,7 +35,7 @@ export default async function RevelationPage({ params }: { params: Promise<{ id:
         const min = i === 0 ? 0 : arr[i - 1].max;
         const cap = Math.min(t.max, family.budget);
         const pool = (recipient.interests.length ? recipient.interests : ["the", "lecture", "jeux"]).flatMap((k) =>
-          ((gifts as Record<string, { t: string; price: number }[]>)[k] ?? []).map((g) => ({ ...g, why: `${interestEmoji(k)} ${interestLabel(k)}` })));
+          ((gifts as Record<string, { t: string; price: number }[]>)[k] ?? []).map((g) => ({ ...g, why: interestLabel(k), k })));
         const items = pool.filter((g) => g.price > min && g.price <= cap).slice(0, 4);
         return { ...t, label: cap < t.max ? `Jusqu’à ${cap} €` : t.label, items };
       }).filter((c) => c.items.length)
@@ -45,11 +47,11 @@ export default async function RevelationPage({ params }: { params: Promise<{ id:
       <main className="mx-auto px-4 pb-20 pt-10 sm:px-8" style={{ maxWidth: 1100 }}>
         <Link href={`/familles/${id}`} style={{ fontSize: 14 }}>← {family.name}</Link>
         {!family.drawnAt ? (
-          <Empty emoji="🎲" title="Le tirage n’a pas encore eu lieu" text="Tu découvriras ici à qui tu offres, une fois ton énigme résolue." id={id} />
+          <Empty icon={<Dices size={52} strokeWidth={1.5} className="mx-auto" aria-hidden="true" />} title="Le tirage n’a pas encore eu lieu" text="Tu découvriras ici à qui tu offres, une fois ton énigme résolue." id={id} />
         ) : !myRiddle ? (
-          <Empty emoji="✉️" title="Écris d’abord ton énigme" text="Ton destinataire doit la résoudre pour lever le mystère." id={id} cta={{ href: `/familles/${id}/enigme`, label: "Écrire mon énigme" }} />
+          <Empty icon={<Mail size={52} strokeWidth={1.5} className="mx-auto" aria-hidden="true" />} title="Écris d’abord ton énigme" text="Ton destinataire doit la résoudre pour lever le mystère." id={id} cta={{ href: `/familles/${id}/enigme`, label: "Écrire mon énigme" }} />
         ) : !recipient ? (
-          <Empty emoji="🔒" title="Le nom est encore scellé" text={`Ton destinataire n’a pas encore résolu ton énigme. Patience ! Révélation automatique à J-${AUTO_REVEAL_DAYS} si elle reste fermée.`} id={id} />
+          <Empty icon={<LockKeyhole size={52} strokeWidth={1.5} className="mx-auto" aria-hidden="true" />} title="Le nom est encore scellé" text={`Ton destinataire n’a pas encore résolu ton énigme. Patience ! Révélation automatique à J-${AUTO_REVEAL_DAYS} si elle reste fermée.`} id={id} />
         ) : (
           <>
             <GiftReveal reason={why} name={recipient.user.name} />
@@ -57,7 +59,7 @@ export default async function RevelationPage({ params }: { params: Promise<{ id:
             <section className="card mt-10 p-6 sm:p-8">
               <h2 style={{ fontSize: 20, fontWeight: 600 }}>Ce qu’aime {recipient.user.name}</h2>
               <div className="mt-4 flex flex-wrap gap-2">
-                {recipient.interests.length ? recipient.interests.map((k) => <span key={k} className="tag">{interestEmoji(k)} {interestLabel(k)}</span>)
+                {recipient.interests.length ? recipient.interests.map((k) => <span key={k} className="tag gap-2"><InterestIcon k={k} />{interestLabel(k)}</span>)
                   : <p style={{ color: "#5B6474" }}>{recipient.user.name} n’a pas rempli ses intérêts… improvise !</p>}
               </div>
             </section>
@@ -73,7 +75,7 @@ export default async function RevelationPage({ params }: { params: Promise<{ id:
                       {col.items.map((it) => (
                         <li key={it.t} className="rounded-xl p-3" style={{ background: "#FBF3E0" }}>
                           <p style={{ fontWeight: 600 }}>{it.t}</p>
-                          <p style={{ fontSize: 13, color: "#5B6474" }}>≈ {it.price} € · {it.why}</p>
+                          <p style={{ fontSize: 13, color: "#5B6474" }}><span className="inline-flex items-center gap-1.5">≈ {it.price} € · <InterestIcon k={it.k} size={13} />{it.why}</span></p>
                         </li>
                       ))}
                     </ul>
@@ -88,10 +90,10 @@ export default async function RevelationPage({ params }: { params: Promise<{ id:
   );
 }
 
-function Empty({ emoji, title, text, id, cta }: { emoji: string; title: string; text: string; id: string; cta?: { href: string; label: string } }) {
+function Empty({ icon, title, text, id, cta }: { icon: React.ReactNode; title: string; text: string; id: string; cta?: { href: string; label: string } }) {
   return (
     <div className="card mx-auto mt-10 max-w-xl p-10 text-center">
-      <p style={{ fontSize: 56 }}>{emoji}</p>
+      <div style={{ color: "#B3122E" }}>{icon}</div>
       <h1 className="hand mt-2" style={{ fontSize: 44, color: "#0B1D3A" }}>{title}</h1>
       <p className="mt-2" style={{ color: "#5B6474" }}>{text}</p>
       <Link className="btn btn-p mt-6" href={cta?.href ?? `/familles/${id}`}>{cta?.label ?? "Retour à la famille"}</Link>

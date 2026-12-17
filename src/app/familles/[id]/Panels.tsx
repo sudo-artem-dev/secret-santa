@@ -1,4 +1,5 @@
 "use client";
+import { TriangleAlert, CircleCheck, Hourglass, Dices, Mail } from "lucide-react";
 import { useActionState, useState } from "react";
 import { runDraw, inviteByEmail } from "@/app/actions/family";
 import { Toast } from "@/components/Toast";
@@ -11,8 +12,8 @@ export function DrawPanel({ familyId, members, complete, problems }: { familyId:
   return (
     <form action={action} className="mt-3 flex flex-col gap-3">
       <ul className="flex flex-col gap-1.5" style={{ fontSize: 14 }}>
-        <li>{tooFew ? "⚠️" : "✅"} {members} membre{members > 1 ? "s" : ""} inscrit{members > 1 ? "s" : ""} {tooFew && "(3 minimum)"}</li>
-        <li>{complete === members ? "✅" : "⏳"} {complete} profil{complete > 1 ? "s" : ""} complet{complete > 1 ? "s" : ""} sur {members}</li>
+        <li className="flex items-center gap-2">{tooFew ? <TriangleAlert size={16} color="#B3122E" aria-hidden="true" /> : <CircleCheck size={16} color="#0F5132" aria-hidden="true" />}{members} membre{members > 1 ? "s" : ""} inscrit{members > 1 ? "s" : ""} {tooFew && "(3 minimum)"}</li>
+        <li className="flex items-center gap-2">{complete === members ? <CircleCheck size={16} color="#0F5132" aria-hidden="true" /> : <Hourglass size={16} color="#6B4A00" aria-hidden="true" />}{complete} profil{complete > 1 ? "s" : ""} complet{complete > 1 ? "s" : ""} sur {members}</li>
       </ul>
       {problems.map((p) => (
         <div key={p} className="rounded-xl p-3" style={{ background: "#FCEBEE", color: "#8E0E24", fontSize: 14 }}>
@@ -20,7 +21,7 @@ export function DrawPanel({ familyId, members, complete, problems }: { familyId:
         </div>
       ))}
       <Toast state={state} />
-      <Submit className="btn btn-p" pendingText="On mélange les noms…" disabled={blocked}>{blocked ? "Tirage bloqué" : "🎲 Lancer le tirage"}</Submit>
+      <Submit className="btn btn-p" pendingText="On mélange les noms…" disabled={blocked}>{blocked ? "Tirage bloqué" : <><Dices className="i" aria-hidden="true" />Lancer le tirage</>}</Submit>
       <p className="hint">Le tirage est définitif et anonyme, même pour toi.</p>
     </form>
   );
@@ -42,7 +43,7 @@ export function InvitePanel({ familyId, link, code }: { familyId: string; link: 
       <form action={action} className="flex flex-col gap-2">
         <input className="field" name="emails" placeholder="E-mails, séparés par des virgules" />
         <Toast state={state} />
-        <Submit className="btn btn-g">✉️ Inviter par e-mail</Submit>
+        <Submit className="btn btn-g"><Mail className="i" aria-hidden="true" />Inviter par e-mail</Submit>
       </form>
     </div>
   );

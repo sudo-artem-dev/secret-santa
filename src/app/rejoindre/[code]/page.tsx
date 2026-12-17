@@ -1,3 +1,4 @@
+import { Snowflake as SnowflakeIcon, CalendarDays, Wallet, Users } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import Header from "@/components/Header";
@@ -20,7 +21,7 @@ export default async function RejoindrePage({ params }: { params: Promise<{ code
       <main className="mx-auto max-w-lg px-4 py-16">
         {!family || family.drawnAt ? (
           <div className="card p-10 text-center">
-            <p style={{ fontSize: 56 }}>🫠</p>
+            <SnowflakeIcon size={56} strokeWidth={1.5} className="mx-auto" style={{ color: "#5B6474" }} aria-hidden="true" />
             <p style={{ fontSize: 13, color: "#5B6474" }}>Erreur 410</p>
             <h1 className="hand" style={{ fontSize: 44, color: "#0B1D3A" }}>Cette invitation a fondu</h1>
             <p className="mt-2" style={{ color: "#5B6474" }}>
@@ -36,7 +37,7 @@ export default async function RejoindrePage({ params }: { params: Promise<{ code
               <h1 className="hand" style={{ fontSize: 48, lineHeight: 1.05 }}>{family.name}</h1>
             </div>
             <div className="flex flex-col gap-4 p-8">
-              <p>📅 Échange le {fmtDate(family.eventDate)}<br />💶 Budget : {family.budget} € par cadeau<br />👥 {family._count.members} membre{family._count.members > 1 ? "s" : ""} déjà inscrit{family._count.members > 1 ? "s" : ""}</p>
+              <p className="flex flex-col gap-1.5"><span className="flex items-center gap-2"><CalendarDays size={16} aria-hidden="true" />Échange le {fmtDate(family.eventDate)}</span><span className="flex items-center gap-2"><Wallet size={16} aria-hidden="true" />Budget : {family.budget} € par cadeau</span><span className="flex items-center gap-2"><Users size={16} aria-hidden="true" />{family._count.members} membre{family._count.members > 1 ? "s" : ""} déjà inscrit{family._count.members > 1 ? "s" : ""}</span></p>
               <JoinButton code={inviteCode} />
             </div>
           </div>

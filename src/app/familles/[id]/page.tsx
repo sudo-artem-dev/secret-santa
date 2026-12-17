@@ -1,3 +1,4 @@
+import { CalendarDays, Wallet, Users, Hourglass, Mail, LockKeyhole, Gift, CircleCheck, Check, Trash2 } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { Tree } from "@/components/Tree";
@@ -41,22 +42,22 @@ export default async function FamillePage({ params, searchParams }: { params: Pr
           <div>
             <h1 className="hand" style={{ fontSize: 56, lineHeight: 1, color: "#0B1D3A" }}>{family.name}</h1>
             <div className="mt-3 flex flex-wrap gap-2">
-              <span className="pill" style={{ background: "#F0E2C3" }}>📅 {fmtDate(family.eventDate)}</span>
-              <span className="pill" style={{ background: "#F0E2C3" }}>💶 Budget {family.budget} €</span>
-              <span className="pill" style={{ background: "#F0E2C3" }}>👥 {n} membre{n > 1 ? "s" : ""}</span>
-              <span className="pill" style={{ background: "#FBF0CF", color: "#6B4A00" }}>⏳ {countdown(family.eventDate)}</span>
+              <span className="pill" style={{ background: "#F0E2C3" }}><CalendarDays size={15} aria-hidden="true" />{fmtDate(family.eventDate)}</span>
+              <span className="pill" style={{ background: "#F0E2C3" }}><Wallet size={15} aria-hidden="true" />Budget {family.budget} €</span>
+              <span className="pill" style={{ background: "#F0E2C3" }}><Users size={15} aria-hidden="true" />{n} membre{n > 1 ? "s" : ""}</span>
+              <span className="pill" style={{ background: "#FBF0CF", color: "#6B4A00" }}><Hourglass size={15} aria-hidden="true" />{countdown(family.eventDate)}</span>
             </div>
           </div>
           <div className="flex flex-wrap gap-3">
             {!family.drawnAt && <Link className="btn btn-g" href={`/familles/${id}/profil`}>Mon profil</Link>}
-            <Link className="btn btn-g" href={`/familles/${id}/enigme`}>✉️ {written.has(user.id) ? "Modifier mon énigme" : "Écrire mon énigme"}</Link>
-            {family.drawnAt && <Link className="btn btn-p" href={`/familles/${id}/resoudre`}>🔒 Résoudre mon énigme</Link>}
-            {family.drawnAt && <Link className="btn btn-o" href={`/familles/${id}/revelation`}>🎁 À qui j’offre ?</Link>}
+            <Link className="btn btn-g" href={`/familles/${id}/enigme`}><Mail className="i" aria-hidden="true" />{written.has(user.id) ? "Modifier mon énigme" : "Écrire mon énigme"}</Link>
+            {family.drawnAt && <Link className="btn btn-p" href={`/familles/${id}/resoudre`}><LockKeyhole className="i" aria-hidden="true" />Résoudre mon énigme</Link>}
+            {family.drawnAt && <Link className="btn btn-o" href={`/familles/${id}/revelation`}><Gift className="i" aria-hidden="true" />À qui j’offre ?</Link>}
           </div>
         </div>
 
         {created && (
-          <p className="toast toast-ok mt-6">✅ Famille créée ! Partage le lien d’invitation ci-dessous, puis complète ton profil.</p>
+          <p className="toast toast-ok mt-6"><CircleCheck size={18} aria-hidden="true" />Famille créée ! Partage le lien d’invitation ci-dessous, puis complète ton profil.</p>
         )}
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
@@ -81,10 +82,10 @@ export default async function FamillePage({ params, searchParams }: { params: Pr
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <span className="pill" style={m.profileDone ? { background: "#E3EFE7", color: "#0F5132" } : { background: "#FBF0CF", color: "#6B4A00" }}>
-                      {m.profileDone ? "✓ Profil" : "Profil à compléter"}
+                      {m.profileDone ? <><Check size={14} aria-hidden="true" />Profil</> : "Profil à compléter"}
                     </span>
                     <span className="pill" style={written.has(m.userId) ? { background: "#E3EFE7", color: "#0F5132" } : { background: "#F0E2C3", color: "#5B6474" }}>
-                      {written.has(m.userId) ? "✉️ Énigme postée" : "Pas d’énigme"}
+                      {written.has(m.userId) ? <><Mail size={14} aria-hidden="true" />Énigme postée</> : "Pas d’énigme"}
                     </span>
                   </div>
                 </li>
@@ -92,7 +93,7 @@ export default async function FamillePage({ params, searchParams }: { params: Pr
             </ul>
             <div className="flex flex-wrap gap-3 px-6 py-4">
               {isFamilyAdmin ? (
-                <form action={deleteFamily.bind(null, id)}><button className="btn btn-g del" style={{ fontSize: 14 }}>🗑 Supprimer la famille</button></form>
+                <form action={deleteFamily.bind(null, id)}><button className="btn btn-g del" style={{ fontSize: 14 }}><Trash2 size={16} aria-hidden="true" />Supprimer la famille</button></form>
               ) : !family.drawnAt ? (
                 <form action={leaveFamily.bind(null, id)}><button className="btn btn-g del" style={{ fontSize: 14 }}>Quitter la famille</button></form>
               ) : null}
@@ -106,7 +107,7 @@ export default async function FamillePage({ params, searchParams }: { params: Pr
             <div className="card p-6">
               <h2 style={{ fontSize: 18, fontWeight: 600 }}>Tirage au sort</h2>
               {family.drawnAt ? (
-                <p className="mt-3" style={{ color: "#0F5132" }}>✓ Tirage effectué le {family.drawnAt.toLocaleDateString("fr-FR")}. Personne, pas même l’admin, ne voit qui offre à qui.</p>
+                <p className="mt-3 flex gap-2" style={{ color: "#0F5132" }}><CircleCheck size={18} className="mt-0.5 flex-none" aria-hidden="true" /><span>Tirage effectué le {family.drawnAt.toLocaleDateString("fr-FR")}. Personne, pas même l’admin, ne voit qui offre à qui.</span></p>
               ) : isFamilyAdmin ? (
                 <DrawPanel familyId={id} members={n} complete={complete} problems={problems} />
               ) : (

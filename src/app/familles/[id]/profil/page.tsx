@@ -22,7 +22,7 @@ export default async function ProfilPage({ params }: { params: Promise<{ id: str
         <ProfileForm
           familyId={id}
           locked={!!family.drawnAt}
-          interests={INTERESTS.map((i) => ({ key: i.key, label: `${i.emoji} ${i.label}` }))}
+          interests={INTERESTS.map((i) => ({ key: i.key, label: i.label }))}
           selected={me.interests}
           others={others}
           excluded={mine.map((e) => e.toUserId)}

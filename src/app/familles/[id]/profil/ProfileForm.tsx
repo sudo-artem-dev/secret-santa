@@ -1,4 +1,6 @@
 "use client";
+import { X } from "lucide-react";
+import { InterestIcon } from "@/components/InterestIcon";
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { saveProfile } from "@/app/actions/family";
@@ -30,7 +32,7 @@ export default function ProfileForm({ familyId, locked, interests, selected, oth
           {interests.map((i) => (
             <label key={i.key} className={`chip ${sel.has(i.key) ? "on" : ""}`}>
               <input type="checkbox" name="interests" value={i.key} checked={sel.has(i.key)} onChange={() => toggle(sel, setSel, i.key)} className="sr-only" />
-              {i.label}
+              <InterestIcon k={i.key} />{i.label}
             </label>
           ))}
         </div>
@@ -53,7 +55,7 @@ export default function ProfileForm({ familyId, locked, interests, selected, oth
                   <input type="checkbox" name="exclude" value={p.id} checked={on} disabled={off} onChange={() => toggle(ex, setEx, p.id)} className="sr-only" />
                   <span className="av" style={{ background: p.color }}>{p.ini}</span>
                   <span className="flex-1" style={{ fontWeight: 500 }}>{p.name}</span>
-                  <span style={{ fontSize: 13, color: on ? "#B3122E" : "#5B6474" }}>{on ? "✕ Exclu·e" : "Exclure"}</span>
+                  <span style={{ fontSize: 13, color: on ? "#B3122E" : "#5B6474" }}>{on ? <span className="inline-flex items-center gap-1"><X size={14} aria-hidden="true" />Exclu·e</span> : "Exclure"}</span>
                 </label>
               );
             })}

@@ -1,4 +1,5 @@
 "use client";
+import { TreePine } from "lucide-react";
 import { useActionState } from "react";
 import { joinFamily } from "@/app/actions/family";
 import { Toast } from "@/components/Toast";
@@ -10,7 +11,7 @@ export default function JoinButton({ code }: { code: string }) {
     <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="code" value={code} />
       <Toast state={state} />
-      <Submit>🎄 Rejoindre la famille</Submit>
+      <Submit><TreePine className="i" aria-hidden="true" />Rejoindre la famille</Submit>
     </form>
   );
 }

@@ -1,16 +1,18 @@
 "use client";
+import { X, Plus, Mailbox, Lock, CircleHelp, ListChecks, Shuffle, KeyRound, Smile, LockKeyhole } from "lucide-react";
+import { EmojiField } from "@/components/EmojiField";
 import { useActionState, useMemo, useState } from "react";
 import { saveRiddle } from "@/app/actions/riddle";
 import { Toast } from "@/components/Toast";
 import { Submit } from "@/components/Submit";
 
 const TYPES = [
-  { k: "QUESTION", label: "Question libre", glyph: "?", sub: "Une devinette, une réponse" },
-  { k: "QCM", label: "QCM", glyph: "A/B", sub: "Plusieurs propositions" },
-  { k: "ANAGRAM", label: "Anagramme", glyph: "Ab", sub: "Lettres mélangées" },
-  { k: "CAESAR", label: "Code César", glyph: "+3", sub: "Lettres décalées" },
-  { k: "EMOJI", label: "Rébus emoji", glyph: "☃", sub: "Des emojis à déchiffrer" },
-  { k: "PADLOCK", label: "Cadenas", glyph: "0000", sub: "Un code à 4 chiffres" },
+  { k: "QUESTION", label: "Question libre", glyph: CircleHelp, sub: "Une devinette, une réponse" },
+  { k: "QCM", label: "QCM", glyph: ListChecks, sub: "Plusieurs propositions" },
+  { k: "ANAGRAM", label: "Anagramme", glyph: Shuffle, sub: "Lettres mélangées" },
+  { k: "CAESAR", label: "Code César", glyph: KeyRound, sub: "Lettres décalées" },
+  { k: "EMOJI", label: "Rébus emoji", glyph: Smile, sub: "Des emojis à déchiffrer" },
+  { k: "PADLOCK", label: "Cadenas", glyph: LockKeyhole, sub: "Un code à 4 chiffres" },
 ] as const;
 type K = (typeof TYPES)[number]["k"];
 
@@ -49,17 +51,17 @@ export default function RiddleForm({ familyId, existing }: { familyId: string; e
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {TYPES.map((t) => (
               <button type="button" key={t.k} className={`type ${type === t.k ? "on" : ""}`} aria-pressed={type === t.k} onClick={() => setType(t.k)}>
-                <span className="ti">{t.glyph}</span>
+                <span className="ti"><t.glyph size={20} aria-hidden="true" /></span>
                 <span className="text-left"><b style={{ display: "block", fontSize: 15 }}>{t.label}</b><small style={{ color: "#5B6474" }}>{t.sub}</small></span>
               </button>
             ))}
           </div>
         </div>
         <div>
-          <label className="lbl" htmlFor="question">{qLabel}</label>
-          <textarea className="field" id="question" name="question" rows={type === "EMOJI" ? 2 : 3} value={question} onChange={(e) => setQuestion(e.target.value)}
-            placeholder={{ QUESTION: "Je tombe sans jamais me faire mal…", QCM: "Combien de rennes tirent le traîneau, Rudolph compris ?", ANAGRAM: "Remets ces lettres dans l’ordre : elles forment ce qui recouvre le village ce soir.", CAESAR: "Décale chaque lettre de 3 rangs en arrière.", EMOJI: "⭐ 🌊", PADLOCK: "Les jours entre Noël et le jour de l’an, puis le nombre de rennes." }[type]}
-            style={type === "EMOJI" ? { fontSize: 28 } : undefined} />
+          <label className="lbl" htmlFor={type === "EMOJI" ? undefined : "question"}>{qLabel}</label>
+          {type === "EMOJI" ? (<><input type="hidden" name="question" value={question} /><EmojiField value={question} onChange={setQuestion} /></>) : (
+          <textarea className="field" id="question" name="question" rows={3} value={question} onChange={(e) => setQuestion(e.target.value)}
+            placeholder={{ QUESTION: "Je tombe sans jamais me faire mal…", QCM: "Combien de rennes tirent le traîneau, Rudolph compris ?", ANAGRAM: "Remets ces lettres dans l’ordre : elles forment ce qui recouvre le village ce soir.", CAESAR: "Décale chaque lettre de 3 rangs en arrière.", EMOJI: "", PADLOCK: "Les jours entre Noël et le jour de l’an, puis le nombre de rennes." }[type]} />)}
         </div>
         {type === "QCM" ? (
           <div>
@@ -70,10 +72,10 @@ export default function RiddleForm({ familyId, existing }: { familyId: string; e
                 <div key={i} className={`opt ${correct === i ? "on" : ""}`}>
                   <input type="radio" name="correct-radio" checked={correct === i} onChange={() => setCorrect(i)} aria-label={`Proposition ${i + 1} correcte`} style={{ width: 18, height: 18, accentColor: "#0F5132" }} />
                   <input className="field" style={{ border: 0, boxShadow: "none" }} name="option" value={o} placeholder={`Proposition ${i + 1}`} onChange={(e) => setOptions(options.map((x, j) => (j === i ? e.target.value : x)))} />
-                  {options.length > 2 && <button type="button" className="mx" aria-label="Retirer" onClick={() => { setOptions(options.filter((_, j) => j !== i)); setCorrect(-1); }}>✕</button>}
+                  {options.length > 2 && <button type="button" className="mx" aria-label="Retirer" onClick={() => { setOptions(options.filter((_, j) => j !== i)); setCorrect(-1); }}><X size={16} /></button>}
                 </div>
               ))}
-              {options.length < 6 && <button type="button" className="btn btn-g" onClick={() => setOptions([...options, ""])}>＋ Ajouter une proposition</button>}
+              {options.length < 6 && <button type="button" className="btn btn-g" onClick={() => setOptions([...options, ""])}><Plus className="i" aria-hidden="true" />Ajouter une proposition</button>}
             </div>
           </div>
         ) : (
@@ -96,7 +98,7 @@ export default function RiddleForm({ familyId, existing }: { familyId: string; e
         </div>
         <Toast state={state} />
         <div className="flex flex-wrap gap-3">
-          <Submit>📮 Déposer à la poste</Submit>
+          <Submit><Mailbox className="i" aria-hidden="true" />Déposer à la poste</Submit>
           <a className="btn btn-g" href={`/familles/${familyId}`}>Retour</a>
         </div>
       </form>
@@ -110,7 +112,7 @@ export default function RiddleForm({ familyId, existing }: { familyId: string; e
           <div className="mt-4 flex flex-col gap-2">{options.filter(Boolean).map((o, i) => <span key={i} className="rounded-lg px-3 py-2" style={{ border: "1px solid rgba(255,248,231,.3)" }}>{o}</span>)}</div>
         )}
         <div className="mt-6 flex flex-col gap-2" style={{ fontSize: 14, color: "#AFBBD0" }}>
-          <p>🔒 Indice 1 · dans 2 essais</p><p>🔒 Indice 2 · dans 4 essais</p>
+          <p className="flex items-center gap-2"><Lock size={14} aria-hidden="true" />Indice 1 · dans 2 essais</p><p className="flex items-center gap-2"><Lock size={14} aria-hidden="true" />Indice 2 · dans 4 essais</p>
         </div>
         <p className="mt-6" style={{ fontSize: 13, color: "#AFBBD0" }}>Signée « Ton père Noël mystère ». Ton nom n’apparaît nulle part.</p>
       </aside>

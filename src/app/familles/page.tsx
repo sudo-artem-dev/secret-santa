@@ -1,3 +1,4 @@
+import { Plus, TreePine, Check } from "lucide-react";
 import Link from "next/link";
 import Header from "@/components/Header";
 import { requireUser } from "@/lib/auth";
@@ -28,13 +29,13 @@ export default async function FamillesPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <JoinCode />
-            <Link className="btn btn-p" href="/familles/nouvelle">＋ Créer une famille</Link>
+            <Link className="btn btn-p" href="/familles/nouvelle"><Plus className="i" aria-hidden="true" />Créer une famille</Link>
           </div>
         </div>
 
         {families.length === 0 ? (
           <div className="card mt-10 flex flex-col items-center gap-4 p-12 text-center">
-            <span style={{ fontSize: 48 }}>🎄</span>
+            <TreePine size={48} strokeWidth={1.5} style={{ color: "#0F5132" }} aria-hidden="true" />
             <h2 style={{ fontSize: 22, fontWeight: 600 }}>Pas encore de famille</h2>
             <p style={{ color: "#5B6474" }}>Crée la tienne et invite tes proches, ou rejoins-en une avec un code.</p>
             <Link className="btn btn-p" href="/familles/nouvelle">Créer une famille</Link>
@@ -59,7 +60,7 @@ export default async function FamillesPage() {
                   <div className="kraft relative px-5 py-4" style={{ height: 84 }}>
                     <span aria-hidden="true" className="absolute inset-y-0" style={{ right: 52, width: 14, background: f.drawnAt ? "#B3122E" : "#0F5132" }} />
                     {f.drawnAt ? (
-                      <span className="pill relative" style={{ background: "#0F5132", color: "#FFF8E7" }}>✓ Tirage fait</span>
+                      <span className="pill relative" style={{ background: "#0F5132", color: "#FFF8E7" }}><Check size={14} aria-hidden="true" />Tirage fait</span>
                     ) : (
                       <span className="pill relative" style={{ background: "#FFF8E7", color: "#6B4A00" }}>
                         <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#D4A017" }} />Ouverte
@@ -95,7 +96,7 @@ export default async function FamillesPage() {
               );
             })}
             <Link href="/familles/nouvelle" className="newcard">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full" style={{ background: "#FFF8E7", border: "1px solid #D3C3A0", fontSize: 22 }}>＋</span>
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full" style={{ background: "#FFF8E7", border: "1px solid #D3C3A0", fontSize: 22 }}><Plus aria-hidden="true" /></span>
               <span style={{ fontSize: 17, fontWeight: 600 }}>Nouvelle famille</span>
               <span style={{ fontSize: 14, color: "#5B6474", maxWidth: 240, textAlign: "center", lineHeight: 1.5 }}>Amis, collègues, voisins : un tirage pour chaque cercle.</span>
             </Link>
