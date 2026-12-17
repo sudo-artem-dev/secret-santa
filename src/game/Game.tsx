@@ -88,7 +88,7 @@ export default function Game({ data }: { data: WorldData }) {
         dpr={Qs.dpr}
         frameloop={frameloop}
         camera={{ fov: 70, near: 0.1, far: 160, position: [SPAWN.x, 1.65, SPAWN.z] }}
-        gl={{ antialias: quality === "haute", powerPreference: "high-performance" }}
+        gl={{ antialias: quality === "haute", powerPreference: "high-performance", alpha: true }}
         onCreated={({ gl }) => { canvasRef.current = gl.domElement; }}
         onClick={() => { const s = gameState.get(); if (s.started && !s.panel && !s.locked) { gameState.set({ paused: false }); lockPointer(canvas()); } }}
       >

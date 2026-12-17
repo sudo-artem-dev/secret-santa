@@ -13,6 +13,7 @@ import {
   type BuildingDef, type StationId,
 } from "./layout";
 import type { WorldData } from "./types";
+import { LiveScreen } from "./LiveScreen";
 
 const C = { rouge: "#B3122E", or: "#D4A017", sapin: "#0F5132", creme: "#FFF8E7", nuit: "#0B1D3A" };
 const F = 2; // échelle du mobilier Kenney (1 unité ≈ 50 cm)
@@ -270,7 +271,7 @@ function EscapeInterior({ hot }: { hot: boolean }) {
       <pointLight position={[0, 1.8, -2.8]} color={hot ? "#ff3b4f" : "#7fb3ff"} intensity={6} distance={5} decay={2} />
       <Model name="bookcaseClosedWide" center scale={F} position={[-2.35, 0, 0]} rotation={[0, Q, 0]} />
       <Model name="bookcaseClosedWide" center scale={F} position={[2.35, 0, 0]} rotation={[0, -Q, 0]} />
-      <Model name="lantern-hanging" scale={2} position={[0, 2.9, 0.5]} />
+      <Model name="lantern-hanging" scale={1.3} position={[0, 2.85, 0.5]} />
       <Model name="rugRectangle" center scale={F} position={[0, 0.03, 0.8]} rotation={[0, Q, 0]} />
       <Model name="present-a-round" scale={1.4} position={[-2, 0, 3.3]} />
     </group>
@@ -587,6 +588,8 @@ export function World({ data }: { data: WorldData }) {
     maison: useNear(BUILDINGS[0]), famille: useNear(BUILDINGS[1]), atelier: useNear(BUILDINGS[2]),
     escape: useNear(BUILDINGS[3]), poste: useNear(BUILDINGS[4]),
   };
+  const fu = (path: string) => (f ? `/familles/${f.id}${path}` : null);
+  const top = 0.38 * F; // dessus des bureaux
   return (
     <>
       <color attach="background" args={["#0d2142"]} />
@@ -623,11 +626,30 @@ export function World({ data }: { data: WorldData }) {
       <Model name="reindeer" scale={1.9} position={[18.6, 0, 11.6]} rotation={[0, Math.PI + 0.4, 0]} />
       <Model name="festivus-pole" scale={2} position={[-4.5, 0, -10]} />
 
-      <Hall def={BUILDINGS[0]} near={nears.maison}><MaisonInterior isAdmin={data.user.isAdmin} /></Hall>
-      <Hall def={BUILDINGS[1]} near={nears.famille}><FamilleInterior members={f?.members ?? 1} /></Hall>
-      <Hall def={BUILDINGS[2]} near={nears.atelier}><AtelierInterior /></Hall>
-      <Hall def={BUILDINGS[3]} near={nears.escape}><EscapeInterior hot={f?.escape === "todo"} /></Hall>
-      <Hall def={BUILDINGS[4]} near={nears.poste}><PosteInterior revealed={!!f?.revealed} /></Hall>
+      <Hall def={BUILDINGS[0]} near={nears.maison}>
+        <MaisonInterior isAdmin={data.user.isAdmin} />
+        <LiveScreen building="maison" url="/familles/nouvelle" w={1.9} h={1.15} frame position={[st("registre")[0], 2.05, -6 + 0.47]} />
+        <LiveScreen building="maison" url="/familles" w={0.66} h={0.4} position={[st("ordinateur")[0], top + 0.37, st("ordinateur")[1] - 0.17]} />
+        {data.user.isAdmin && <LiveScreen building="maison" url="/admin" w={0.42} h={0.33} position={[st("admin")[0] + 0.29, top + 0.27, st("admin")[1] + 0.08]} rotation={[0, Q, 0]} />}
+      </Hall>
+      <Hall def={BUILDINGS[1]} near={nears.famille}>
+        <FamilleInterior members={f?.members ?? 1} />
+        <LiveScreen building="famille" url={fu("")} w={0.44} h={0.27} position={[st("bureau")[0], 0.33 * F + 0.2, st("bureau")[1] - 0.12]} rotation={[-0.2, 0, 0]} />
+        <LiveScreen building="famille" url={fu("/profil")} w={1.5} h={0.95} frame position={[-3 + 0.47, 1.75, st("profil")[1] + 1.6]} rotation={[0, Q, 0]} />
+      </Hall>
+      <Hall def={BUILDINGS[2]} near={nears.atelier}>
+        <AtelierInterior />
+        <LiveScreen building="atelier" url={fu("/enigme")} w={2.2} h={1.3} frame position={[0, 2.0, -4.5 + 0.47]} />
+      </Hall>
+      <Hall def={BUILDINGS[3]} near={nears.escape}>
+        <EscapeInterior hot={f?.escape === "todo"} />
+        <LiveScreen building="escape" url={fu("/resoudre")} w={0.42} h={0.33} position={[st("terminal")[0] - 0.08, top + 0.27, st("terminal")[1] - 0.1 + 0.29]} />
+        <LiveScreen building="escape" url={fu("/resoudre")} w={2.2} h={1.3} frame position={[0, 2.0, -4.5 + 0.47]} />
+      </Hall>
+      <Hall def={BUILDINGS[4]} near={nears.poste}>
+        <PosteInterior revealed={!!f?.revealed} />
+        <LiveScreen building="poste" url={fu("/revelation")} w={2.2} h={1.3} frame position={[0, 2.0, -4.5 + 0.47]} />
+      </Hall>
 
       <Snowfall count={Qs.snow} />
     </>
