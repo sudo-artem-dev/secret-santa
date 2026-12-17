@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { runDraw, inviteByEmail } from "@/app/actions/family";
 import { Toast } from "@/components/Toast";
 import { Submit } from "@/components/Submit";
+import { copyText } from "@/lib/copy";
 
 export function DrawPanel({ familyId, members, complete, problems }: { familyId: string; members: number; complete: number; problems: string[] }) {
   const [state, action] = useActionState(runDraw.bind(null, familyId), undefined);
@@ -36,7 +37,7 @@ export function InvitePanel({ familyId, link, code }: { familyId: string; link: 
       <label className="lbl" htmlFor="invite-link" style={{ marginBottom: 0 }}>Lien d’invitation · code <code>{code}</code></label>
       <div className="flex gap-2">
         <input id="invite-link" className="field" readOnly value={link} onFocus={(e) => e.target.select()} style={{ fontSize: 13 }} />
-        <button type="button" className={`btn ${copied ? "copied" : "btn-g"}`} onClick={async () => { await navigator.clipboard?.writeText(link).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 2000); }}>
+        <button type="button" className={`btn ${copied ? "copied" : "btn-g"}`} onClick={async () => { const ok = await copyText(link); if (!ok) (document.getElementById("invite-link") as HTMLInputElement | null)?.select(); setCopied(ok); if (ok) setTimeout(() => setCopied(false), 2000); }}>
           {copied ? "Copié !" : "Copier"}
         </button>
       </div>
