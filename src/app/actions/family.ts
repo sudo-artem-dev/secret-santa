@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 import { requireUser, requireMember } from "@/lib/auth";
 import { draw, precheck } from "@/lib/draw";
 import { INTERESTS } from "@/lib/interests";
-import { sendInvites } from "@/lib/mail";
+import { sendInvites, sendDrawDone } from "@/lib/mail";
 import type { FormState } from "./auth";
 
 const code = () => randomBytes(6).toString("base64url").replace(/[-_]/g, "x").slice(0, 8).toUpperCase();
@@ -109,6 +109,8 @@ export async function runDraw(familyId: string, _: FormState): Promise<FormState
     if (f.count !== 1) throw new Error("déjà tiré");
     await tx.assignment.createMany({ data: [...result].map(([santaId, recipientId]) => ({ familyId, santaId, recipientId })) });
   });
+  const emails = await db.user.findMany({ where: { id: { in: members.map((m) => m.id) } }, select: { email: true } });
+  sendDrawDone(family, emails.map((u) => u.email)).catch((e) => console.error("[mail]", e));
   revalidatePath(`/familles/${familyId}`);
   return { ok: "Tirage effectué ! Chacun a maintenant un destinataire secret." };
 }

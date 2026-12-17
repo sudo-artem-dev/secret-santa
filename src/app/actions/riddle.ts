@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { requireMember } from "@/lib/auth";
 import { caesar, checkSolution, hashSolution, normalize, shuffleLetters, MAX_TRIES, HINT1_AFTER, HINT2_AFTER } from "@/lib/riddle";
 import type { FormState } from "./auth";
+import { sendUnlocked } from "@/lib/mail";
 
 const Base = z.object({
   type: z.enum(["QUESTION", "QCM", "ANAGRAM", "CAESAR", "EMOJI", "PADLOCK"]),
@@ -86,6 +87,8 @@ export async function submitAnswer(familyId: string, prev: AnswerState, fd: Form
 
   if (checkSolution(familyId, a.santaId, answer, r.solutionHash)) {
     await db.riddle.update({ where: { id: r.id }, data: { solvedAt: new Date() } });
+    const santa = await db.user.findUnique({ where: { id: a.santaId }, select: { email: true } });
+    if (santa) sendUnlocked(family, santa.email).catch((e) => console.error("[mail]", e));
     revalidatePath(`/familles/${familyId}`);
     return { solved: true, tries: r.failedTries + 1 };
   }
