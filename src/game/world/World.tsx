@@ -84,10 +84,8 @@ function Hall({ def, children, near }: { def: BuildingDef; children?: React.Reac
         <planeGeometry args={[2 * CELL, def.depth * CELL]} />
         <meshStandardMaterial color="#5C3A22" roughness={1} />
       </mesh>
-      {/* enseigne au-dessus de la porte + lanternes */}
+      {/* enseigne au-dessus de la porte */}
       <Sign text={def.sign} position={[0, CELL * 1.08, D * CELL + 0.55]} width={4.2} height={0.75} />
-      <Model name="lantern" position={[CELL / 2 - 1.3, 0, D * CELL + 0.8]} scale={2.2} />
-      <Model name="lantern" position={[CELL / 2 + 1.3, 0, D * CELL + 0.8]} scale={2.2} />
       <pointLight position={[CELL / 2, 2.2, D * CELL + 1.4]} color="#FFB45A" intensity={near ? 10 : 6} distance={9} decay={2} />
       {/* lumière intérieure chaleureuse, active seulement à proximité */}
       {near && <pointLight position={[0, CELL - 0.6, 0]} color="#FFC27A" intensity={22} distance={14} decay={2} />}
@@ -560,7 +558,6 @@ export function registerColliders(members: number) {
     collisions.addCircle({ x, z, r: id === "majordome" || id === "lutin" ? 0.35 : 0.75 });
   }
   LANTERNS.forEach(([x, z]) => collisions.addCircle({ x, z, r: 0.3 }));
-  BUILDINGS.forEach((b) => [-1.3, 1.3].forEach((dx) => { const [x, z] = toWorld(b, CELL / 2 + dx, halfDepth(b) + 0.8); collisions.addCircle({ x, z, r: 0.3 }); }));
   collisions.addCircle({ x: OUTDOOR.bonhomme[0], z: OUTDOOR.bonhomme[1], r: 0.9 });
   collisions.addCircle({ x: OUTDOOR.guide[0], z: OUTDOOR.guide[1], r: 0.45 });
   collisions.addCircle({ x: OUTDOOR.panneau[0], z: OUTDOOR.panneau[1], r: 0.3 });
