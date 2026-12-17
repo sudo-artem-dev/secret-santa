@@ -21,8 +21,9 @@ export function lockPointer(canvas: HTMLElement | null) {
   if (!canvas || matchMedia("(pointer: coarse)").matches) return;
   try {
     const r = canvas.requestPointerLock() as unknown as Promise<void> | undefined;
-    if (r && typeof r.catch === "function") r.catch(() => gameState.set({ paused: true }));
-  } catch { gameState.set({ paused: true }); }
+    // verrou refusé (navigateur intégré, iframe…) : on reste en jeu, regard au clic-glisser
+    if (r && typeof r.catch === "function") r.catch(() => {});
+  } catch { /* idem */ }
 }
 
 /* ---------- Écran de chargement (progression réelle des modèles) ---------- */
@@ -67,7 +68,7 @@ function Controls() {
   const touch = typeof window !== "undefined" && matchMedia("(pointer: coarse)").matches;
   const rows = touch
     ? [["Joystick gauche", "se déplacer"], ["Glisser à droite", "regarder"], ["Bouton E", "interagir"]]
-    : [["Z Q S D / W A S D", "se déplacer"], ["Souris", "regarder"], ["Maj", "courir"], ["E", "interagir"], ["Échap", "menu / fermer"]];
+    : [["Z Q S D / W A S D", "se déplacer"], ["Souris (ou clic + glisser)", "regarder"], ["Maj", "courir"], ["E", "interagir"], ["Échap", "menu / fermer"]];
   return (
     <dl className="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-x-4 gap-y-1.5 text-left" style={{ fontSize: 14 }}>
       {rows.map(([k, v]) => (

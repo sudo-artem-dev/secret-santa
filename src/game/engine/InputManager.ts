@@ -17,6 +17,7 @@ export class InputManager {
   private cleanup: (() => void)[] = [];
 
   attach(target: HTMLElement) {
+    void target;
     const kd = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
@@ -25,8 +26,12 @@ export class InputManager {
     };
     const ku = (e: KeyboardEvent) => this.keys.delete(e.code);
     const blur = () => this.keys.clear();
+    // Souris verrouillée (Pointer Lock) OU, en secours si le navigateur refuse le verrou, glisser avec le clic gauche
+    let drag = false;
+    const md = (e: MouseEvent) => { if (e.button === 0 && (e.target as HTMLElement)?.tagName === "CANVAS") drag = true; };
+    const mu = () => { drag = false; };
     const mm = (e: MouseEvent) => {
-      if (document.pointerLockElement !== target) return;
+      if (!document.pointerLockElement && !drag) return;
       if (Math.abs(e.movementX) > MAX_MOUSE_JUMP || Math.abs(e.movementY) > MAX_MOUSE_JUMP) return;
       this.look.x += e.movementX; this.look.y += e.movementY;
     };
@@ -34,7 +39,9 @@ export class InputManager {
     window.addEventListener("keyup", ku);
     window.addEventListener("blur", blur);
     document.addEventListener("mousemove", mm);
-    this.cleanup.push(() => { window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); window.removeEventListener("blur", blur); document.removeEventListener("mousemove", mm); });
+    document.addEventListener("mousedown", md);
+    document.addEventListener("mouseup", mu);
+    this.cleanup.push(() => { document.removeEventListener("mousedown", md); document.removeEventListener("mouseup", mu); window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); window.removeEventListener("blur", blur); document.removeEventListener("mousemove", mm); });
   }
 
   /** Regard tactile (glisser sur la moitié droite de l'écran) */
