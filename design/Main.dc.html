@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>Accueil — le village</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#B3122E;--rouge-f:#8E0E24;--sapin:#0F5132;--sapin-c:#E3EFE7;--or:#D4A017;--or-c:#FBF0CF;--creme:#FFF8E7;--papier:#FFFDF7;--nuit:#0B1D3A;--nuit-2:#13294F;--encre:#1B2433;--gris:#5B6474;--ligne:#E6D9BD;--kraft:#C9A578}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--encre);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--rouge)}a:hover{color:var(--rouge-f)}h1,h2,h3,p{margin:0}
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:.2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:600 15px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn-p{background:var(--rouge);color:#fff}.btn-p:hover{background:var(--rouge-f);color:#fff}
+.btn-g{background:transparent;color:var(--encre);border-color:#D3C3A0}.btn-g:hover{background:#F3E8CF;color:var(--encre)}
+.btn-n{background:transparent;color:var(--creme);border-color:rgba(255,248,231,.35)}.btn-n:hover{background:rgba(255,248,231,.1);color:var(--creme)}
+.btn-o{background:var(--or);color:var(--nuit)}.btn-o:hover{background:#E3B22A;color:var(--nuit)}
+.btn:active{transform:translateY(1px)}.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.field{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D3C3A0;border-radius:8px;background:#fff;font:400 15px/1.4 'Instrument Sans',sans-serif;color:var(--encre);transition:border-color .15s,box-shadow .15s}.field:hover{border-color:#B09A70}.field:focus{outline:none;border-color:var(--nuit);box-shadow:0 0 0 3px rgba(212,160,23,.35)}.field[aria-invalid=true]{border-color:var(--rouge)}
+.nav{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--gris);text-decoration:none;font-weight:500;font-size:15px}.nav:hover{color:var(--encre);background:#F3E8CF}.nav.on{color:var(--encre);background:#F0E2C3}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.hint{font-size:13px;color:var(--gris);margin-top:6px}
+.kraft{background-color:#C9A578;background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(23deg,rgba(90,55,20,.07) 0 1px,transparent 1px 5px)}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 200px,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 300px 140px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:240px 240px,240px 240px,380px 380px,380px 380px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:30px 240px,30px 240px,-40px 380px,-40px 380px}}
+.row:hover{background:#FBF3E0}.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D3C3A0;background:#fff;font:500 15px 'Instrument Sans',sans-serif;color:var(--encre);cursor:pointer}.chip:hover{border-color:#B09A70}.chip.on{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.spot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px 8px 12px;border-radius:12px;background:rgba(11,29,58,.86);border:1px solid rgba(255,248,231,.22);color:#FFF8E7;text-decoration:none;transition:border-color .15s,background-color .15s,transform .15s}
+.spot:hover{color:#FFF8E7;border-color:#D4A017;background:#0B1D3A;transform:translate(-50%,calc(-50% - 3px))}
+.spot span{display:flex;flex-direction:column;line-height:1.25}.spot b{font-size:15px;font-weight:600}.spot small{font-size:12.5px;color:#C2CCDD}
+.spot .i{color:#D4A017}.spot-hot{border-color:#D4A017}.spot-hot small{color:#F1CF6A}
+</style>
+</helmet>
+
+<div style="position: relative; min-height: 100vh; background: #0B1D3A; color: #FFF8E7; overflow: hidden">
+<div class="snow" aria-hidden="true"></div>
+<header style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 32px; min-height: 76px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFF8E7; margin-right: auto">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="19" rx="3" fill="#B3122E"></rect><rect x="14" y="10" width="4" height="19" fill="#D4A017"></rect><rect x="3" y="15" width="26" height="3" fill="#D4A017"></rect><path d="M16 10c-2-5-8-6-8-2 0 2 4 2 8 2zm0 0c2-5 8-6 8-2 0 2-4 2-8 2z" fill="none" stroke="#D4A017" stroke-width="2"></path></svg>
+<span class="hand" style="font-size: 30px; line-height: 1">Super Secret Santa</span>
+</a>
+<a class="btn btn-n" href="Dashboard.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Mode classique</a>
+<a class="btn btn-o" href="Connexion.dc.html">Se connecter</a>
+</header>
+
+<main style="position: relative; max-width: 1200px; margin: 0 auto; padding: 24px 32px 48px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="max-width: 620px">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #D4A017">Famille Martin · tirage effectué</p>
+<h1 class="hand" style="font-size: 64px; line-height: 1; margin-top: 8px">Bienvenue au village</h1>
+<p style="font-size: 17px; line-height: 1.55; color: #C9D3E3; margin-top: 12px">Entre dans un bâtiment pour jouer. Une énigme t’attend à la salle d’escape : résous-la pour découvrir qui sera ton père Noël mystère.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid rgba(255,248,231,.18); border-radius: 12px">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: #D4A017"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<div>
+<p style="font-size: 13px; color: #AFBBD0">Ouverture des cadeaux</p>
+<p style="font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums">7 j 14 h 32 min</p>
+</div>
+</div>
+</div>
+
+<div style="position: relative; margin-top: 32px; aspect-ratio: 1200 / 700; width: 100%">
+<svg viewBox="0 0 1200 700" role="img" aria-label="Village de Noël enneigé vu de haut, avec la maison, le grand sapin, la salle d’escape et la poste" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<defs>
+<symbol id="pin" viewBox="-20 -44 40 52" overflow="visible"><polygon points="0,-40 -16,0 0,6" fill="#1E6B45"></polygon><polygon points="0,-40 0,6 16,0" fill="#0F5132"></polygon><polygon points="0,-40 -6,-25 0,-22 6,-25" fill="#F4F7FB"></polygon></symbol>
+</defs>
+<polygon points="40,330 300,120 600,60 900,120 1160,330 900,640 600,690 300,640" fill="#14305A"></polygon>
+<polygon points="60,330 290,140 280,370" fill="#DCE4EF"></polygon>
+<polygon points="290,140 600,80 620,340 280,370" fill="#E7EDF5"></polygon>
+<polygon points="600,80 900,140 930,380 620,340" fill="#D3DCE9"></polygon>
+<polygon points="900,140 1140,330 930,380" fill="#E2E9F2"></polygon>
+<polygon points="60,330 280,370 310,630" fill="#CBD6E6"></polygon>
+<polygon points="280,370 620,340 600,680 310,630" fill="#DFE6F0"></polygon>
+<polygon points="620,340 930,380 890,630 600,680" fill="#D6DFEB"></polygon>
+<polygon points="930,380 1140,330 890,630" fill="#C6D2E3"></polygon>
+<g fill="none" stroke="#C3B190" stroke-width="16" stroke-linecap="round" opacity=".55"><path d="M600 410 L 268 462"></path><path d="M600 410 L 852 452"></path><path d="M600 410 L 600 600"></path></g>
+<polygon points="470,400 600,335 730,400 600,465" fill="#F5F8FC"></polygon>
+<use href="#pin" x="120" y="250" width="40" height="52"></use>
+<use href="#pin" x="150" y="470" width="40" height="52"></use>
+<use href="#pin" x="1030" y="240" width="40" height="52"></use>
+<use href="#pin" x="1060" y="470" width="40" height="52"></use>
+<use href="#pin" x="400" y="170" width="40" height="52"></use>
+<use href="#pin" x="770" y="160" width="40" height="52"></use>
+<use href="#pin" x="430" y="560" width="40" height="52"></use>
+<use href="#pin" x="960" y="560" width="40" height="52"></use>
+<use href="#pin" x="230" y="200" width="40" height="52"></use>
+
+<polygon points="210,430 300,475 300,405 210,360" fill="#F1E4C8"></polygon>
+<polygon points="300,475 390,430 390,360 300,405" fill="#D5C29A"></polygon>
+<polygon points="210,360 300,315 300,290" fill="#8E0E24"></polygon>
+<polygon points="300,315 390,360 300,290" fill="#A3122B"></polygon>
+<polygon points="210,360 300,405 300,290" fill="#B3122E"></polygon>
+<polygon points="300,405 390,360 300,290" fill="#7E0C20"></polygon>
+<polygon points="300,290 258,336 300,356 342,336" fill="#F4F7FB"></polygon>
+<polygon points="259,455 277,464 277,432 259,423" fill="#0B1D3A"></polygon>
+<polygon points="332,434 354,423 354,398 332,409" fill="#D4A017"></polygon>
+<polygon points="362,419 380,410 380,386 362,395" fill="#D4A017"></polygon>
+
+<polygon points="800,440 900,490 900,400 800,350" fill="#2A3B5C"></polygon>
+<polygon points="900,490 1000,440 1000,350 900,400" fill="#1B2A47"></polygon>
+<polygon points="800,350 900,400 1000,350 900,300" fill="#F4F7FB"></polygon>
+<polygon points="800,350 900,400 900,392 808,346" fill="#C9D3E2"></polygon>
+<polygon points="838,461 866,475 866,430 838,416" fill="#D4A017"></polygon>
+<circle cx="852" cy="440" r="4" fill="#0B1D3A"></circle>
+<polygon points="850,442 854,444 854,454 850,452" fill="#0B1D3A"></polygon>
+<polygon points="928,446 940,440 940,410 928,416" fill="#D4A017" opacity=".85"></polygon>
+<polygon points="958,431 970,425 970,395 958,401" fill="#D4A017" opacity=".85"></polygon>
+
+<polygon points="540,580 620,620 620,560 540,520" fill="#EADCBF"></polygon>
+<polygon points="620,620 700,580 700,520 620,560" fill="#CBB385"></polygon>
+<polygon points="540,520 620,480 620,468" fill="#0B4229"></polygon>
+<polygon points="620,480 700,520 620,468" fill="#13603B"></polygon>
+<polygon points="540,520 620,560 620,468" fill="#1E6B45"></polygon>
+<polygon points="620,560 700,520 620,468" fill="#0F5132"></polygon>
+<polygon points="620,468 586,505 620,520 654,505" fill="#F4F7FB"></polygon>
+<polygon points="562,566 590,580 590,560 562,546" fill="#FFF8E7" stroke="#B3122E" stroke-width="2"></polygon>
+<polyline points="562,546 576,566 590,560" fill="none" stroke="#B3122E" stroke-width="2"></polyline>
+<polygon points="718,612 730,606 730,584 718,590" fill="#B3122E"></polygon>
+<polygon points="718,590 730,584 724,580 712,586" fill="#8E0E24"></polygon>
+
+<polygon points="590,388 610,388 610,404 600,409 590,404" fill="#6B4423"></polygon>
+<polygon points="600,232 505,360 600,390" fill="#1E6B45"></polygon>
+<polygon points="600,232 600,390 695,360" fill="#0F5132"></polygon>
+<polygon points="600,166 528,282 600,304" fill="#1E6B45"></polygon>
+<polygon points="600,166 600,304 672,282" fill="#0F5132"></polygon>
+<polygon points="600,110 550,212 600,228" fill="#1E6B45"></polygon>
+<polygon points="600,110 600,228 650,212" fill="#0F5132"></polygon>
+<polygon points="600,110 584,140 600,146 616,140" fill="#F4F7FB"></polygon>
+<polygon points="600,90 604,100 615,100 606,107 609,118 600,111 591,118 594,107 585,100 596,100" fill="#D4A017"></polygon>
+<g fill="#D4A017"><circle cx="560" cy="335" r="5"></circle><circle cx="640" cy="350" r="5"></circle><circle cx="575" cy="262" r="4"></circle><circle cx="628" cy="196" r="4"></circle></g>
+<g fill="#B3122E"><circle cx="612" cy="320" r="5"></circle><circle cx="548" cy="275" r="4"></circle><circle cx="640" cy="270" r="4"></circle><circle cx="582" cy="205" r="4"></circle></g>
+</svg>
+
+<a href="Dashboard.dc.html" class="spot" style="left: 25%; top: 73%">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"></path></svg>
+<span><b>Ma maison</b><small>Mes familles</small></span></a>
+<a href="Famille.dc.html" class="spot" style="left: 50%; top: 6%">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 8h-3l4 6H5l4-6H6zM12 17v4"></path></svg>
+<span><b>Le grand sapin</b><small>5 boules sur 8 allumées</small></span></a>
+<a href="Resoudre.dc.html" class="spot spot-hot" style="left: 76%; top: 75%">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<span><b>La salle d’escape</b><small>Une énigme t’attend</small></span></a>
+<a href="Enigme.dc.html" class="spot" style="left: 52%; top: 94%">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+<span><b>La poste</b><small>Écrire mon énigme</small></span></a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

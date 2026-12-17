@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>Administration</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#B3122E;--rouge-f:#8E0E24;--sapin:#0F5132;--sapin-c:#E3EFE7;--or:#D4A017;--or-c:#FBF0CF;--creme:#FFF8E7;--papier:#FFFDF7;--nuit:#0B1D3A;--nuit-2:#13294F;--encre:#1B2433;--gris:#5B6474;--ligne:#E6D9BD;--kraft:#C9A578}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--encre);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--rouge)}a:hover{color:var(--rouge-f)}h1,h2,h3,p{margin:0}
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:.2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:600 15px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn-p{background:var(--rouge);color:#fff}.btn-p:hover{background:var(--rouge-f);color:#fff}
+.btn-g{background:transparent;color:var(--encre);border-color:#D3C3A0}.btn-g:hover{background:#F3E8CF;color:var(--encre)}
+.btn-n{background:transparent;color:var(--creme);border-color:rgba(255,248,231,.35)}.btn-n:hover{background:rgba(255,248,231,.1);color:var(--creme)}
+.btn-o{background:var(--or);color:var(--nuit)}.btn-o:hover{background:#E3B22A;color:var(--nuit)}
+.btn:active{transform:translateY(1px)}.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.field{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D3C3A0;border-radius:8px;background:#fff;font:400 15px/1.4 'Instrument Sans',sans-serif;color:var(--encre);transition:border-color .15s,box-shadow .15s}.field:hover{border-color:#B09A70}.field:focus{outline:none;border-color:var(--nuit);box-shadow:0 0 0 3px rgba(212,160,23,.35)}.field[aria-invalid=true]{border-color:var(--rouge)}
+.nav{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--gris);text-decoration:none;font-weight:500;font-size:15px}.nav:hover{color:var(--encre);background:#F3E8CF}.nav.on{color:var(--encre);background:#F0E2C3}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.hint{font-size:13px;color:var(--gris);margin-top:6px}
+.kraft{background-color:#C9A578;background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(23deg,rgba(90,55,20,.07) 0 1px,transparent 1px 5px)}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 200px,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 300px 140px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:240px 240px,240px 240px,380px 380px,380px 380px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:30px 240px,30px 240px,-40px 380px,-40px 380px}}
+.row:hover{background:#FBF3E0}.ibtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--encre);cursor:pointer}.ibtn:hover{background:#F3E8CF}.av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;font:600 13px 'Instrument Sans',sans-serif;color:#FFF8E7}.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D3C3A0;background:#fff;font:500 15px 'Instrument Sans',sans-serif;color:var(--encre);cursor:pointer}.chip:hover{border-color:#B09A70}.chip.on{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;font-size:15px}.t th,.t td{padding:14px 16px;text-align:left;border-bottom:1px solid #EFE4CC;vertical-align:middle}.t thead th{font-size:13px;font-weight:600;color:#5B6474;background:#FBF3E0}.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.atab{min-height:48px;padding:0 16px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;font:600 15px 'Instrument Sans',sans-serif;color:#5B6474;cursor:pointer;white-space:nowrap}.atab:hover{color:#1B2433}.atab.on{color:#1B2433;border-bottom-color:#B3122E}
+.del:hover{background:#FCEBEE;color:#B3122E}
+.sw{appearance:none;width:40px;height:24px;border-radius:999px;background:#D3C3A0;position:relative;cursor:pointer;vertical-align:middle;margin:0;transition:background-color .15s}.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.sw:checked{background:#0F5132}.sw:checked::after{transform:translateX(16px)}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #FFF8E7">
+<header style="background: #FFF8E7; border-bottom: 1px solid #E6D9BD">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0B1D3A">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="19" rx="3" fill="#B3122E"></rect><rect x="14" y="10" width="4" height="19" fill="#D4A017"></rect><rect x="3" y="15" width="26" height="3" fill="#D4A017"></rect><path d="M16 10c-2-5-8-6-8-2 0 2 4 2 8 2zm0 0c2-5 8-6 8-2 0 2-4 2-8 2z" fill="none" stroke="#D4A017" stroke-width="2"></path></svg>
+<span class="hand" style="font-size: 28px; line-height: 1">Super Secret Santa</span>
+</a>
+<nav aria-label="Navigation principale" style="display: flex; gap: 4px; flex: 1">
+<a class="nav " href="Dashboard.dc.html">Mes familles</a>
+<a class="nav" href="Main.dc.html">Village</a>
+<a class="nav on" aria-current="page" href="Admin.dc.html">Administration</a>
+</nav>
+<button class="ibtn" aria-label="Notifications, 2 nouvelles" style="position: relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"></path></svg><span aria-hidden="true" style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #B3122E; box-shadow: 0 0 0 2px #FFF8E7"></span></button>
+<a href="Profil.dc.html" class="av" aria-label="Mon compte, Chloé Martin" style="background: #0F5132; text-decoration: none">CM</a>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 80px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #5B6474">Administration globale</p>
+<h1 class="hand" style="font-size: 52px; line-height: 1; color: #0B1D3A; margin-top: 6px">L’atelier du père Noël</h1>
+</div>
+<p style="font-size: 14px; color: #5B6474">142 familles · 1 038 membres · 611 énigmes résolues cette saison</p>
+</div>
+
+<div role="tablist" aria-label="Sections" style="display: flex; gap: 4px; margin-top: 32px; border-bottom: 1px solid #E6D9BD; flex-wrap: wrap">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{t.sel}}" class="atab {{t.cls}}" onClick="{{t.pick}}">{{t.label}} <span style="font-weight: 500; color: #5B6474">{{t.count}}</span></button>
+</sc-for>
+</div>
+
+<sc-if value="{{isFam}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center">
+<div style="position: relative; flex: 1 1 280px; max-width: 380px">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 14px; top: 12px; color: #5B6474"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input class="field" value="{{q}}" onInput="{{setQ}}" placeholder="Rechercher une famille ou un admin" aria-label="Rechercher" style="padding-left: 42px">
+</div>
+<div style="display: flex; gap: 8px" role="group" aria-label="Filtrer par statut">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button class="chip {{f.cls}}" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="min-height: 40px">{{f.label}}</button></sc-for>
+</div>
+</div>
+<div style="margin-top: 20px; overflow-x: auto; border: 1px solid #E6D9BD; border-radius: 12px; background: #FFFDF7">
+<table class="t" style="width: 100%; min-width: 860px">
+<thead><tr>
+<th scope="col" style="width: 26%">Famille</th><th scope="col" style="width: 18%">Admin</th><th scope="col" style="width: 10%">Membres</th><th scope="col" style="width: 14%">Échange</th><th scope="col" style="width: 14%">Statut</th><th scope="col" style="width: 18%; text-align: right">Actions</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr class="row">
+<th scope="row"><div style="font-weight: 600">{{r.name}}</div><div style="font-size: 13px; color: #5B6474; font-weight: 400">Créée le {{r.created}}</div></th>
+<td>{{r.admin}}</td>
+<td style="font-variant-numeric: tabular-nums">{{r.n}}</td>
+<td>{{r.date}}</td>
+<td><span class="pill" style="background: {{r.bg}}; color: {{r.fg}}">{{r.status}}</span></td>
+<td style="text-align: right"><div style="display: flex; justify-content: flex-end; gap: 4px"><button class="ibtn" aria-label="Ouvrir {{r.name}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button><button class="ibtn del" aria-label="Supprimer {{r.name}}" onClick="{{r.ask}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></div></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{noRows}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 48px 24px; text-align: center"><p style="font-size: 16px; font-weight: 600">Aucune famille ne correspond</p><p style="font-size: 14px; color: #5B6474; margin-top: 6px">Essaie un autre nom ou retire le filtre.</p></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isInt}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 24px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; border: 1px solid #E6D9BD; border-radius: 12px; background: #FFFDF7; overflow-x: auto">
+<table class="t" style="width: 100%">
+<thead><tr><th scope="col" style="width: 40%">Intérêt</th><th scope="col" style="width: 25%">Choisi par</th><th scope="col" style="width: 20%">Idées cadeaux</th><th scope="col" style="width: 15%; text-align: right">Actions</th></tr></thead>
+<tbody>
+<tr class="row"><th scope="row">Lecture</th><td>64 %</td><td>18</td><td style="text-align: right"><button class="btn btn-g" style="min-height: 36px; padding: 0 14px">Modifier</button></td></tr>
+<tr class="row"><th scope="row">Cuisine</th><td>58 %</td><td>21</td><td style="text-align: right"><button class="btn btn-g" style="min-height: 36px; padding: 0 14px">Modifier</button></td></tr>
+<tr class="row"><th scope="row">Voyage</th><td>47 %</td><td>15</td><td style="text-align: right"><button class="btn btn-g" style="min-height: 36px; padding: 0 14px">Modifier</button></td></tr>
+<tr class="row"><th scope="row">Jeux de société</th><td>41 %</td><td>12</td><td style="text-align: right"><button class="btn btn-g" style="min-height: 36px; padding: 0 14px">Modifier</button></td></tr>
+<tr class="row"><th scope="row">Jardinage</th><td>22 %</td><td>9</td><td style="text-align: right"><button class="btn btn-g" style="min-height: 36px; padding: 0 14px">Modifier</button></td></tr>
+<tr class="row"><th scope="row">Bricolage</th><td>9 %</td><td><span style="color: #8A4B00; font-weight: 600">2 · à compléter</span></td><td style="text-align: right"><button class="btn btn-g" style="min-height: 36px; padding: 0 14px">Modifier</button></td></tr>
+</tbody>
+</table>
+</div>
+<form style="flex: 1 1 300px; padding: 24px; border: 1px solid #E6D9BD; border-radius: 12px; background: #FFFDF7; display: flex; flex-direction: column; gap: 16px">
+<h2 style="font-size: 17px; font-weight: 600">Ajouter un intérêt</h2>
+<div><label class="lbl" for="ni">Nom</label><input class="field" id="ni" placeholder="Ex. Astronomie"></div>
+<div><label class="lbl" for="nid">Idées cadeaux, une par ligne</label><textarea class="field" id="nid" rows="4" placeholder="Carte du ciel&#10;Lampe frontale rouge"></textarea></div>
+<button type="button" class="btn btn-p">Ajouter</button>
+</form>
+</div>
+</sc-if>
+
+<sc-if value="{{isMod}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: flex-end; margin-top: 24px"><button class="btn btn-p"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau modèle</button></div>
+<div style="margin-top: 16px; border: 1px solid #E6D9BD; border-radius: 12px; background: #FFFDF7; overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 760px">
+<thead><tr><th scope="col" style="width: 16%">Type</th><th scope="col" style="width: 46%">Énoncé</th><th scope="col" style="width: 14%">Utilisé</th><th scope="col" style="width: 12%">Réussite</th><th scope="col" style="width: 12%; text-align: right">Publié</th></tr></thead>
+<tbody>
+<tr class="row"><td><span class="pill" style="background: #F0E2C3; color: #1B2433">Anagramme</span></td><th scope="row" style="font-weight: 500">Remets les lettres dans l’ordre : L E G N E I</th><td>212 fois</td><td>91 %</td><td style="text-align: right"><input type="checkbox" class="sw" defaultChecked aria-label="Publié"></td></tr>
+<tr class="row"><td><span class="pill" style="background: #F0E2C3; color: #1B2433">Code César</span></td><th scope="row" style="font-weight: 500">Décale chaque lettre de 3 rangs : FDGHDX</th><td>148 fois</td><td>76 %</td><td style="text-align: right"><input type="checkbox" class="sw" defaultChecked aria-label="Publié"></td></tr>
+<tr class="row"><td><span class="pill" style="background: #F0E2C3; color: #1B2433">Cadenas</span></td><th scope="row" style="font-weight: 500">Les jours entre Noël et le jour de l’an, puis le nombre de rennes</th><td>97 fois</td><td>64 %</td><td style="text-align: right"><input type="checkbox" class="sw" defaultChecked aria-label="Publié"></td></tr>
+<tr class="row"><td><span class="pill" style="background: #F0E2C3; color: #1B2433">QCM</span></td><th scope="row" style="font-weight: 500">Combien de rennes tirent le traîneau, Rudolph compris ?</th><td>133 fois</td><td>88 %</td><td style="text-align: right"><input type="checkbox" class="sw" defaultChecked aria-label="Publié"></td></tr>
+<tr class="row"><td><span class="pill" style="background: #F0E2C3; color: #1B2433">Rébus emoji</span></td><th scope="row" style="font-weight: 500">⭐ 🌊</th><td>54 fois</td><td>58 %</td><td style="text-align: right"><input type="checkbox" class="sw" aria-label="Publié"></td></tr>
+</tbody>
+</table>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{confirm}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(11,29,58,.55); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 10">
+<div role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" style="width: 100%; max-width: 440px; padding: 28px; border-radius: 16px; background: #FFFDF7">
+<h2 id="dlg-t" style="font-size: 20px; font-weight: 600">Supprimer « {{target}} » ?</h2>
+<p style="font-size: 15px; line-height: 1.55; color: #5B6474; margin-top: 10px">Les membres, le tirage et les énigmes seront effacés. Les membres recevront un e-mail. Cette action est définitive.</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px">
+<button class="btn btn-g" onClick="{{cancel}}">Annuler</button>
+<button class="btn btn-p" onClick="{{doDel}}">Supprimer la famille</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 18px; border-radius: 12px; background: #0B1D3A; color: #FFF8E7; font-size: 15px; z-index: 10">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: #7FD1A0"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{toast}}
+<button class="btn btn-n" style="min-height: 36px; padding: 0 14px" onClick="{{closeToast}}">Fermer</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'fam', q: '', f: 'all', del: [], target: null, toast: '' };
+  }
+  renderVals() {
+    const s = this.state;
+    const F = [
+      ['Famille Martin', '2 déc.', 'Chloé Martin', 8, '24 déc.', 'tirage'],
+      ['Collègues du studio', '28 nov.', 'Nora Belkacem', 6, '19 déc.', 'ouverte'],
+      ['Les cousins Bernard', '5 déc.', 'Marc Bernard', 9, '31 déc.', 'ouverte'],
+      ['Coloc rue Oberkampf', '1er déc.', 'Yanis Leroy', 4, '22 déc.', 'tirage'],
+      ['Club de lecture', '20 nov.', 'Anne Durand', 11, '18 déc.', 'terminee'],
+      ['Famille Nguyen', '9 déc.', 'Linh Nguyen', 7, '25 déc.', 'ouverte']
+    ];
+    const ST = { ouverte: ['Ouverte', '#FBF0CF', '#6B4A00'], tirage: ['Tirage fait', '#E3EFE7', '#0F5132'], terminee: ['Terminée', '#E8EAEE', '#3F4757'] };
+    const q = s.q.trim().toLowerCase();
+    const rows = F.filter((r) => !s.del.includes(r[0]) && (s.f === 'all' || r[5] === s.f) && (!q || (r[0] + r[2]).toLowerCase().includes(q)))
+      .map(([name, created, admin, n, date, st]) => ({ name, created, admin, n, date, status: ST[st][0], bg: ST[st][1], fg: ST[st][2], ask: () => this.setState({ target: name }) }));
+    const tabs = [['fam', 'Familles', '142'], ['int', 'Intérêts', '12'], ['mod', 'Modèles d’énigmes', '5']];
+    return {
+      tabs: tabs.map(([k, label, count]) => ({ label, count, sel: s.tab === k ? 'true' : 'false', cls: s.tab === k ? 'on' : '', pick: () => this.setState({ tab: k }) })),
+      isFam: s.tab === 'fam', isInt: s.tab === 'int', isMod: s.tab === 'mod',
+      q: s.q, setQ: (e) => this.setState({ q: e.target.value }),
+      filters: [['all', 'Toutes'], ['ouverte', 'Ouvertes'], ['tirage', 'Tirage fait']].map(([k, label]) => ({ label, cls: s.f === k ? 'on' : '', pressed: s.f === k ? 'true' : 'false', pick: () => this.setState({ f: k }) })),
+      rows, noRows: rows.length === 0,
+      confirm: !!s.target, target: s.target || '',
+      cancel: () => this.setState({ target: null }),
+      doDel: () => this.setState({ del: s.del.concat(s.target), toast: '« ' + s.target + ' » a été supprimée.', target: null }),
+      toast: s.toast, closeToast: () => this.setState({ toast: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

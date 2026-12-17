@@ -1,0 +1,40 @@
+# Environnement de DEV : Postgres en conteneur + Next.js en hot reload
+# Lancer : docker compose -f docker-compose.dev.yml up
+# (ou seulement la base : docker compose -f docker-compose.dev.yml up -d db, puis npm run dev)
+name: santa-dev
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: santa
+      POSTGRES_PASSWORD: santa
+      POSTGRES_DB: santa_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - santa_dev_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U santa -d santa_dev"]
+      interval: 3s
+      retries: 20
+  app:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install && npx prisma migrate deploy && npm run seed && npm run dev -- -H 0.0.0.0"
+    environment:
+      DATABASE_URL: postgresql://santa:santa@db:5432/santa_dev
+      JWT_SECRET: dev-secret-change-me-dev-secret-change-me
+      APP_URL: http://localhost:3000
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - santa_dev_node_modules:/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["full"]
+volumes:
+  santa_dev_db:
+  santa_dev_node_modules:

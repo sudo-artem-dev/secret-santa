@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>Créer mon énigme</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#B3122E;--rouge-f:#8E0E24;--sapin:#0F5132;--sapin-c:#E3EFE7;--or:#D4A017;--or-c:#FBF0CF;--creme:#FFF8E7;--papier:#FFFDF7;--nuit:#0B1D3A;--nuit-2:#13294F;--encre:#1B2433;--gris:#5B6474;--ligne:#E6D9BD;--kraft:#C9A578}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--encre);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--rouge)}a:hover{color:var(--rouge-f)}h1,h2,h3,p{margin:0}
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:.2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:600 15px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn-p{background:var(--rouge);color:#fff}.btn-p:hover{background:var(--rouge-f);color:#fff}
+.btn-g{background:transparent;color:var(--encre);border-color:#D3C3A0}.btn-g:hover{background:#F3E8CF;color:var(--encre)}
+.btn-n{background:transparent;color:var(--creme);border-color:rgba(255,248,231,.35)}.btn-n:hover{background:rgba(255,248,231,.1);color:var(--creme)}
+.btn-o{background:var(--or);color:var(--nuit)}.btn-o:hover{background:#E3B22A;color:var(--nuit)}
+.btn:active{transform:translateY(1px)}.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.field{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D3C3A0;border-radius:8px;background:#fff;font:400 15px/1.4 'Instrument Sans',sans-serif;color:var(--encre);transition:border-color .15s,box-shadow .15s}.field:hover{border-color:#B09A70}.field:focus{outline:none;border-color:var(--nuit);box-shadow:0 0 0 3px rgba(212,160,23,.35)}.field[aria-invalid=true]{border-color:var(--rouge)}
+.nav{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--gris);text-decoration:none;font-weight:500;font-size:15px}.nav:hover{color:var(--encre);background:#F3E8CF}.nav.on{color:var(--encre);background:#F0E2C3}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.hint{font-size:13px;color:var(--gris);margin-top:6px}
+.kraft{background-color:#C9A578;background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(23deg,rgba(90,55,20,.07) 0 1px,transparent 1px 5px)}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 200px,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 300px 140px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:240px 240px,240px 240px,380px 380px,380px 380px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:30px 240px,30px 240px,-40px 380px,-40px 380px}}
+.row:hover{background:#FBF3E0}.ibtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--encre);cursor:pointer}.ibtn:hover{background:#F3E8CF}.av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;font:600 13px 'Instrument Sans',sans-serif;color:#FFF8E7}.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D3C3A0;background:#fff;font:500 15px 'Instrument Sans',sans-serif;color:var(--encre);cursor:pointer}.chip:hover{border-color:#B09A70}.chip.on{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.type{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border:1px solid #D3C3A0;border-radius:12px;background:#fff;color:#1B2433;cursor:pointer;font-family:inherit;transition:border-color .15s}.type:hover{border-color:#B09A70}.type.on{border-color:#0B1D3A;box-shadow:inset 0 0 0 1px #0B1D3A;background:#F7F3EA}
+.ti{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:10px;background:#F0E2C3;font:700 15px ui-monospace,Menlo,monospace;color:#0B1D3A}.type.on .ti{background:#0B1D3A;color:#F1CF6A}
+.opt{display:flex;align-items:center;gap:10px;padding:4px 12px;border:1px solid #D3C3A0;border-radius:10px;background:#fff}.opt.on{border-color:#0F5132;background:#F1F8F3}
+.dg{display:inline-flex;align-items:center;justify-content:center;width:52px;height:64px;border-radius:10px;border:1px solid rgba(255,248,231,.3);font:700 28px ui-monospace,Menlo,monospace;color:#F1CF6A}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #FFF8E7">
+<header style="background: #FFF8E7; border-bottom: 1px solid #E6D9BD">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0B1D3A">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="19" rx="3" fill="#B3122E"></rect><rect x="14" y="10" width="4" height="19" fill="#D4A017"></rect><rect x="3" y="15" width="26" height="3" fill="#D4A017"></rect><path d="M16 10c-2-5-8-6-8-2 0 2 4 2 8 2zm0 0c2-5 8-6 8-2 0 2-4 2-8 2z" fill="none" stroke="#D4A017" stroke-width="2"></path></svg>
+<span class="hand" style="font-size: 28px; line-height: 1">Super Secret Santa</span>
+</a>
+<nav aria-label="Navigation principale" style="display: flex; gap: 4px; flex: 1">
+<a class="nav on" aria-current="page" href="Dashboard.dc.html">Mes familles</a>
+<a class="nav" href="Main.dc.html">Village</a>
+</nav>
+<button class="ibtn" aria-label="Notifications, 2 nouvelles" style="position: relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"></path></svg><span aria-hidden="true" style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #B3122E; box-shadow: 0 0 0 2px #FFF8E7"></span></button>
+<a href="Profil.dc.html" class="av" aria-label="Mon compte, Chloé Martin" style="background: #0F5132; text-decoration: none">CM</a>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 80px">
+<a href="FamilleTirage.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 500; color: #5B6474; text-decoration: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Famille Martin</a>
+<h1 class="hand" style="font-size: 52px; line-height: 1; color: #0B1D3A; margin-top: 8px">Créer mon énigme</h1>
+<p style="font-size: 16px; line-height: 1.55; color: #5B6474; margin-top: 8px; max-width: 640px">Le tirage t’a désigné quelqu’un, mais son nom reste scellé. Écris une énigme : tu découvriras à qui tu offres dès qu’elle sera résolue.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 40px; align-items: flex-start">
+<form style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 36px" onSubmit="{{noop}}">
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend style="font-size: 18px; font-weight: 600; padding: 0">Type d’énigme</legend>
+<div role="radiogroup" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="6">
+<button type="button" role="radio" aria-checked="{{t.checked}}" class="type {{t.cls}}" onClick="{{t.pick}}">
+<span class="ti" aria-hidden="true">{{t.glyph}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><b style="font-size: 15px; font-weight: 600">{{t.label}}</b><small style="font-size: 13px; color: #5B6474">{{t.sub}}</small></span>
+</button>
+</sc-for>
+</div>
+</fieldset>
+
+<div><label class="lbl" for="enonce">Énoncé</label><textarea class="field" id="enonce" rows="3" style="resize: vertical" value="{{q}}" onInput="{{setQ}}"></textarea><p class="hint">{{qHint}}</p></div>
+
+<sc-if value="{{isQcm}}" hint-placeholder-val="{{ false }}">
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend class="lbl">Propositions · coche la bonne réponse</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+<label class="opt {{o.cls}}"><input type="radio" name="bonne" checked="{{o.on}}" onChange="{{o.pick}}" style="width: 18px; height: 18px; accent-color: #0F5132; margin: 0"><input class="field" defaultValue="{{o.v}}" aria-label="Proposition {{o.n}}" style="border: 0; min-height: 36px; padding: 0 4px; background: transparent; box-shadow: none"></label>
+</sc-for>
+</div>
+</fieldset>
+</sc-if>
+<sc-if value="{{notQcm}}" hint-placeholder-val="{{ true }}">
+<div><label class="lbl" for="rep">Réponse attendue</label><input class="field" id="rep" value="{{a}}" onInput="{{setA}}" style="{{aStyle}}"><p class="hint">{{aHint}}</p></div>
+</sc-if>
+
+<fieldset style="border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<legend style="font-size: 18px; font-weight: 600; padding: 0; margin-bottom: 16px">Deux indices</legend>
+<div><label class="lbl" for="i1">Indice 1 · débloqué après 2 essais</label><input class="field" id="i1" value="{{h1}}" onInput="{{setH1}}"></div>
+<div><label class="lbl" for="i2">Indice 2 · débloqué après 4 essais</label><input class="field" id="i2" value="{{h2}}" onInput="{{setH2}}"></div>
+</fieldset>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid #E6D9BD">
+<a class="btn btn-p" href="FamilleTirage.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Déposer à la poste</a>
+<button type="button" class="btn btn-g">Enregistrer le brouillon</button>
+</div>
+</form>
+
+<aside style="flex: 1 1 380px; position: sticky; top: 24px" aria-label="Aperçu">
+<p style="font-size: 12px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #5B6474; margin-bottom: 12px">Aperçu · ce que verra ton destinataire</p>
+<div style="position: relative; padding: 28px; border-radius: 16px; background: #0B1D3A; color: #FFF8E7; overflow: hidden">
+<div class="snow" aria-hidden="true"></div>
+<div style="position: relative">
+<span class="pill" style="background: rgba(212,160,23,.16); color: #F1CF6A"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>{{typeLabel}}</span>
+<p style="font-size: 20px; line-height: 1.45; font-weight: 500; margin-top: 18px">{{qShort}}</p>
+<sc-if value="{{hasBig}}" hint-placeholder-val="{{ false }}"><p style="font-size: 34px; font-weight: 700; letter-spacing: 6px; text-align: center; margin-top: 20px; padding: 16px; border-radius: 10px; background: rgba(255,248,231,.06); font-family: ui-monospace, Menlo, monospace">{{big}}</p></sc-if>
+<sc-if value="{{isLock}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px"><span class="dg">0</span><span class="dg">7</span><span class="dg">_</span><span class="dg">_</span></div></sc-if>
+<sc-if value="{{isQcm}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 20px"><sc-for list="{{opts}}" as="o" hint-placeholder-count="4"><span style="padding: 12px; border-radius: 10px; border: 1px solid rgba(255,248,231,.22); font-size: 15px; text-align: center">{{o.v}}</span></sc-for></div></sc-if>
+<sc-if value="{{notQcmNotLock}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 20px; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,248,231,.22); color: #9AA8C0; font-size: 15px">Ta réponse…</div></sc-if>
+<ul style="list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #AFBBD0">
+<li style="display: flex; gap: 8px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Indice 1 · dans 2 essais</li>
+<li style="display: flex; gap: 8px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Indice 2 · dans 4 essais</li>
+</ul>
+</div>
+</div>
+<p class="hint" style="margin-top: 12px; line-height: 1.5">Signée « Ton père Noël mystère ». Ton nom n’apparaît nulle part.</p>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { type: 'cesar', good: 2, vals: {} }; }
+  renderVals() {
+    const s = this.state;
+    const T = {
+      question: ['?', 'Question', 'Réponse libre', 'Plus je sèche, plus je suis mouillée. Qui suis-je ?', '', 'une serviette', 'Tu t’en sers après la douche', 'Elle est souvent en coton'],
+      qcm: ['A·B', 'QCM', '4 propositions', 'Combien de rennes tirent le traîneau, Rudolph compris ?', '', '', 'Plus que les doigts de deux mains ? Non.', 'Un nombre impair'],
+      anagramme: ['Ab', 'Anagramme', 'Lettres mélangées', 'Remets les lettres dans l’ordre pour trouver un mot de Noël.', 'N I S A P', 'sapin', 'Il perd ses aiguilles', 'On le décore'],
+      cesar: ['C+3', 'Code César', 'Lettres décalées', 'Décale chaque lettre de 3 rangs vers l’arrière dans l’alphabet.', 'FDGHDX', 'cadeau', 'F devient C', 'Il se cache sous le sapin'],
+      rebus: ['Rb', 'Rébus emoji', 'Images à lire', 'Lis les deux images à voix haute.', '⭐ 🌊', 'étoile de mer', 'Elle vit sur la plage', 'Ce n’est pas un poisson'],
+      cadenas: ['0000', 'Cadenas', 'Code à 4 chiffres', 'Le code : les jours entre Noël et le jour de l’an, puis le nombre de rennes.', '', '0709', 'Les deux premiers chiffres font 07', 'Rudolph compte aussi']
+    };
+    const t = T[s.type].slice();
+    const F = { q: 3, a: 5, h1: 6, h2: 7 };
+    Object.keys(F).forEach((k) => { const v = s.vals[s.type + k]; if (v !== undefined) t[F[k]] = v; });
+    const set = (k) => (e) => this.setState({ vals: Object.assign({}, s.vals, { [s.type + k]: e.target.value }) });
+    const optsV = ['7', '8', '9', '12'];
+    return {
+      types: Object.keys(T).map((k) => ({ glyph: T[k][0], label: T[k][1], sub: T[k][2], cls: s.type === k ? 'on' : '', checked: s.type === k ? 'true' : 'false', pick: () => this.setState({ type: k }) })),
+      q: t[3], qShort: t[3], big: t[4], hasBig: !!t[4], a: t[5], h1: t[6], h2: t[7], typeLabel: t[1],
+      qHint: 'Reste bienveillant : ton destinataire a 6 essais avant que la réponse ne lui soit proposée.',
+      aHint: s.type === 'cadenas' ? 'Exactement 4 chiffres.' : 'Majuscules, accents et espaces sont ignorés.',
+      aStyle: s.type === 'cadenas' ? 'font-family: ui-monospace, Menlo, monospace; letter-spacing: 6px; max-width: 200px' : '',
+      isQcm: s.type === 'qcm', notQcm: s.type !== 'qcm', isLock: s.type === 'cadenas', notQcmNotLock: s.type !== 'qcm' && s.type !== 'cadenas',
+      opts: optsV.map((v, i) => ({ v, n: i + 1, on: s.good === i, cls: s.good === i ? 'on' : '', pick: () => this.setState({ good: i }) })),
+      setQ: set('q'), setA: set('a'), setH1: set('h1'), setH2: set('h2'),
+      noop: (e) => e.preventDefault()
+    };
+  }
+}
+</script>
+</body>
+</html>

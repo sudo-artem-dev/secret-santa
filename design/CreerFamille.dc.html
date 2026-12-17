@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>Créer une famille</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#B3122E;--rouge-f:#8E0E24;--sapin:#0F5132;--sapin-c:#E3EFE7;--or:#D4A017;--or-c:#FBF0CF;--creme:#FFF8E7;--papier:#FFFDF7;--nuit:#0B1D3A;--nuit-2:#13294F;--encre:#1B2433;--gris:#5B6474;--ligne:#E6D9BD;--kraft:#C9A578}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--encre);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--rouge)}a:hover{color:var(--rouge-f)}h1,h2,h3,p{margin:0}
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:.2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:600 15px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn-p{background:var(--rouge);color:#fff}.btn-p:hover{background:var(--rouge-f);color:#fff}
+.btn-g{background:transparent;color:var(--encre);border-color:#D3C3A0}.btn-g:hover{background:#F3E8CF;color:var(--encre)}
+.btn-n{background:transparent;color:var(--creme);border-color:rgba(255,248,231,.35)}.btn-n:hover{background:rgba(255,248,231,.1);color:var(--creme)}
+.btn-o{background:var(--or);color:var(--nuit)}.btn-o:hover{background:#E3B22A;color:var(--nuit)}
+.btn:active{transform:translateY(1px)}.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.field{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D3C3A0;border-radius:8px;background:#fff;font:400 15px/1.4 'Instrument Sans',sans-serif;color:var(--encre);transition:border-color .15s,box-shadow .15s}.field:hover{border-color:#B09A70}.field:focus{outline:none;border-color:var(--nuit);box-shadow:0 0 0 3px rgba(212,160,23,.35)}.field[aria-invalid=true]{border-color:var(--rouge)}
+.nav{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--gris);text-decoration:none;font-weight:500;font-size:15px}.nav:hover{color:var(--encre);background:#F3E8CF}.nav.on{color:var(--encre);background:#F0E2C3}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.hint{font-size:13px;color:var(--gris);margin-top:6px}
+.kraft{background-color:#C9A578;background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(23deg,rgba(90,55,20,.07) 0 1px,transparent 1px 5px)}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 200px,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 300px 140px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:240px 240px,240px 240px,380px 380px,380px 380px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:30px 240px,30px 240px,-40px 380px,-40px 380px}}
+.row:hover{background:#FBF3E0}.ibtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--encre);cursor:pointer}.ibtn:hover{background:#F3E8CF}.av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;font:600 13px 'Instrument Sans',sans-serif;color:#FFF8E7}.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D3C3A0;background:#fff;font:500 15px 'Instrument Sans',sans-serif;color:var(--encre);cursor:pointer}.chip:hover{border-color:#B09A70}.chip.on{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sec{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600}.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#0B1D3A;color:#FFF8E7;font-size:13px}
+.budget{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;border:1px solid #D3C3A0;border-radius:12px;background:#fff;color:#1B2433;cursor:pointer;font-family:inherit;text-align:left;transition:border-color .15s}.budget:hover{border-color:#B09A70}.budget.on{border-color:#B3122E;box-shadow:inset 0 0 0 1px #B3122E;background:#FFF5F5;color:#8E0E24}
+.mchip{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 4px 0 12px;border-radius:999px;background:#F0E2C3;font-size:14px}.mx{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:#5B6474;cursor:pointer}.mx:hover{background:#E3D1AB;color:#1B2433}
+.copied{background:#0F5132;color:#fff}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #FFF8E7">
+<header style="background: #FFF8E7; border-bottom: 1px solid #E6D9BD">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0B1D3A">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="19" rx="3" fill="#B3122E"></rect><rect x="14" y="10" width="4" height="19" fill="#D4A017"></rect><rect x="3" y="15" width="26" height="3" fill="#D4A017"></rect><path d="M16 10c-2-5-8-6-8-2 0 2 4 2 8 2zm0 0c2-5 8-6 8-2 0 2-4 2-8 2z" fill="none" stroke="#D4A017" stroke-width="2"></path></svg>
+<span class="hand" style="font-size: 28px; line-height: 1">Super Secret Santa</span>
+</a>
+<nav aria-label="Navigation principale" style="display: flex; gap: 4px; flex: 1">
+<a class="nav on" aria-current="page" href="Dashboard.dc.html">Mes familles</a>
+<a class="nav" href="Main.dc.html">Village</a>
+</nav>
+<button class="ibtn" aria-label="Notifications, 2 nouvelles" style="position: relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"></path></svg><span aria-hidden="true" style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #B3122E; box-shadow: 0 0 0 2px #FFF8E7"></span></button>
+<a href="Profil.dc.html" class="av" aria-label="Mon compte, Chloé Martin" style="background: #0F5132; text-decoration: none">CM</a>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 80px">
+<a href="Dashboard.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; font-weight: 500; color: #5B6474; text-decoration: none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Mes familles</a>
+<h1 class="hand" style="font-size: 52px; line-height: 1; color: #0B1D3A; margin-top: 8px">Créer une famille</h1>
+<p style="font-size: 16px; color: #5B6474; margin-top: 8px">Tu en seras l’admin : c’est toi qui lanceras le tirage quand tout le monde sera prêt.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 40px; align-items: flex-start">
+<form style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 40px" onSubmit="{{noop}}">
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 class="sec"><span class="num">1</span>L’événement</h2>
+<div><label class="lbl" for="nom">Nom de la famille</label><input class="field" id="nom" value="{{name}}" onInput="{{setName}}" placeholder="Ex. Famille Martin" maxLength="40"><p class="hint">Visible par tous les membres invités.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div><label class="lbl" for="date">Date de l’échange</label><input class="field" id="date" type="date" defaultValue="2026-12-24"></div>
+<div><label class="lbl" for="heure">Heure</label><input class="field" id="heure" type="time" defaultValue="19:00"></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h2 class="sec"><span class="num">2</span>Le budget par cadeau</h2>
+<div role="radiogroup" aria-label="Budget" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{budgets}}" as="b" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{b.checked}}" class="budget {{b.cls}}" onClick="{{b.pick}}">
+<span style="font-size: 28px; font-weight: 700; letter-spacing: -.5px">{{b.label}}</span>
+<span style="font-size: 13px; opacity: .8">{{b.sub}}</span>
+</button>
+</sc-for>
+</div>
+<p class="hint" style="margin-top: 0">Les idées cadeaux proposées à la révélation suivront ce budget.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 class="sec"><span class="num">3</span>Les invitations</h2>
+<div>
+<span class="lbl">Lien d’invitation</span>
+<div style="display: flex; gap: 8px">
+<input class="field" readOnly value="supersecretsanta.fr/j/MARTIN-7KQ2" aria-label="Lien d’invitation" style="font-family: ui-monospace, Menlo, monospace; font-size: 14px; background: #FBF3E0">
+<button type="button" class="btn {{copyCls}}" onClick="{{copy}}" style="min-width: 128px">{{copyLabel}}</button>
+</div>
+<p class="hint" role="status">{{copyHint}}</p>
+</div>
+<div>
+<label class="lbl" for="mails">Inviter par e-mail</label>
+<div class="field" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; align-items: center; min-height: 52px">
+<sc-for list="{{mails}}" as="m" hint-placeholder-count="3">
+<span class="mchip">{{m.v}}<button type="button" class="mx" aria-label="Retirer {{m.v}}" onClick="{{m.remove}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span>
+</sc-for>
+<input id="mails" value="{{draft}}" onInput="{{setDraft}}" onKeyDown="{{key}}" placeholder="adresse@exemple.fr puis Entrée" style="flex: 1; min-width: 200px; border: 0; outline: none; font: 400 15px 'Instrument Sans', sans-serif; background: transparent; min-height: 34px">
+</div>
+<sc-if value="{{mailErr}}" hint-placeholder-val="{{ false }}"><p class="hint" style="color: #B3122E">Cette adresse ne semble pas valide.</p></sc-if>
+<p class="hint">Chaque invité reçoit un e-mail avec le lien. {{mailCount}}</p>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; border-top: 1px solid #E6D9BD">
+<a class="btn btn-p" href="Famille.dc.html">Créer la famille et envoyer</a>
+<a class="btn btn-g" href="Dashboard.dc.html">Annuler</a>
+</div>
+</form>
+
+<aside style="flex: 1 1 340px; position: relative; padding: 32px; border-radius: 16px; background: #0B1D3A; color: #FFF8E7; overflow: hidden" aria-label="Aperçu de l’invitation">
+<div class="snow" aria-hidden="true"></div>
+<p style="position: relative; font-size: 12px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #D4A017">Aperçu de l’invitation</p>
+<div class="kraft" style="position: relative; margin-top: 20px; border-radius: 8px; padding: 28px 24px; color: #2B1D0E">
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 36px; width: 12px; background: #B3122E"></span>
+<div style="position: relative; margin-left: 40px">
+<p style="font-size: 13px; font-weight: 600">Tu es invité·e dans</p>
+<p class="hand" style="font-size: 40px; line-height: 1.05; margin-top: 4px">{{previewName}}</p>
+<p style="font-size: 14px; margin-top: 16px; line-height: 1.6">Échange le jeudi 24 décembre à 19 h<br>Budget : {{budgetLabel}} par cadeau</p>
+</div>
+</div>
+<p style="position: relative; font-size: 14px; line-height: 1.6; color: #C9D3E3; margin-top: 20px">Les invités créent leur profil, puis tu lances le tirage. Personne, pas même toi, ne voit qui offre à qui.</p>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1250}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { name: 'Famille Martin', budget: 20, mails: ['papi.alain@exemple.fr', 'lucas.m@exemple.fr', 'ines.b@exemple.fr'], draft: '', err: false, copied: false }; }
+  renderVals() {
+    const s = this.state;
+    const opts = [[5, 'Petite attention'], [10, 'Le classique'], [20, 'Belle surprise']];
+    return {
+      name: s.name, previewName: s.name.trim() || 'Ta famille',
+      setName: (e) => this.setState({ name: e.target.value }),
+      budgets: opts.map(([v, sub]) => ({ label: v + ' €', sub, checked: s.budget === v ? 'true' : 'false', cls: s.budget === v ? 'on' : '', pick: () => this.setState({ budget: v }) })),
+      budgetLabel: s.budget + ' €',
+      mails: s.mails.map((v, i) => ({ v, remove: () => this.setState({ mails: s.mails.filter((_, j) => j !== i) }) })),
+      draft: s.draft, mailErr: s.err,
+      mailCount: s.mails.length ? s.mails.length + ' invitation' + (s.mails.length > 1 ? 's' : '') + ' prête' + (s.mails.length > 1 ? 's' : '') + '.' : 'Aucune adresse pour l’instant.',
+      setDraft: (e) => this.setState({ draft: e.target.value, err: false }),
+      key: (e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); const v = s.draft.trim(); if (!v) return; if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { this.setState({ err: true }); return; } this.setState({ mails: s.mails.concat(v), draft: '' }); } },
+      copyLabel: s.copied ? 'Copié' : 'Copier', copyCls: s.copied ? 'copied' : 'btn-g',
+      copyHint: s.copied ? 'Lien copié dans le presse-papiers.' : 'Valable jusqu’au tirage. Tu pourras le régénérer.',
+      copy: () => { this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 2200); },
+      noop: (e) => e.preventDefault()
+    };
+  }
+}
+</script>
+</body>
+</html>

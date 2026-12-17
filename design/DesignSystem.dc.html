@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>Design system</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#B3122E;--rouge-f:#8E0E24;--sapin:#0F5132;--sapin-c:#E3EFE7;--or:#D4A017;--or-c:#FBF0CF;--creme:#FFF8E7;--papier:#FFFDF7;--nuit:#0B1D3A;--nuit-2:#13294F;--encre:#1B2433;--gris:#5B6474;--ligne:#E6D9BD;--kraft:#C9A578}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--encre);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--rouge)}a:hover{color:var(--rouge-f)}h1,h2,h3,p{margin:0}
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:.2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:600 15px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn-p{background:var(--rouge);color:#fff}.btn-p:hover{background:var(--rouge-f);color:#fff}
+.btn-g{background:transparent;color:var(--encre);border-color:#D3C3A0}.btn-g:hover{background:#F3E8CF;color:var(--encre)}
+.btn-n{background:transparent;color:var(--creme);border-color:rgba(255,248,231,.35)}.btn-n:hover{background:rgba(255,248,231,.1);color:var(--creme)}
+.btn-o{background:var(--or);color:var(--nuit)}.btn-o:hover{background:#E3B22A;color:var(--nuit)}
+.btn:active{transform:translateY(1px)}.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.field{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D3C3A0;border-radius:8px;background:#fff;font:400 15px/1.4 'Instrument Sans',sans-serif;color:var(--encre);transition:border-color .15s,box-shadow .15s}.field:hover{border-color:#B09A70}.field:focus{outline:none;border-color:var(--nuit);box-shadow:0 0 0 3px rgba(212,160,23,.35)}.field[aria-invalid=true]{border-color:var(--rouge)}
+.nav{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--gris);text-decoration:none;font-weight:500;font-size:15px}.nav:hover{color:var(--encre);background:#F3E8CF}.nav.on{color:var(--encre);background:#F0E2C3}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.hint{font-size:13px;color:var(--gris);margin-top:6px}
+.kraft{background-color:#C9A578;background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(23deg,rgba(90,55,20,.07) 0 1px,transparent 1px 5px)}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 200px,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 300px 140px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:240px 240px,240px 240px,380px 380px,380px 380px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:30px 240px,30px 240px,-40px 380px,-40px 380px}}
+.row:hover{background:#FBF3E0}.ibtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--encre);cursor:pointer}.ibtn:hover{background:#F3E8CF}.av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;font:600 13px 'Instrument Sans',sans-serif;color:#FFF8E7}.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D3C3A0;background:#fff;font:500 15px 'Instrument Sans',sans-serif;color:var(--encre);cursor:pointer}.chip:hover{border-color:#B09A70}.chip.on{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dsh{font-size:13px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#5B6474;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid #E6D9BD}
+.sw2{display:flex;flex-direction:column;gap:2px;font-size:14px}.sw2 span{display:block;height:72px;border-radius:10px;margin-bottom:8px}.sw2 code{font-size:13px;color:#5B6474}.sw2 small{font-size:12.5px;color:#5B6474;line-height:1.4}
+.tk{flex:none;width:72px;font-size:12px;color:#5B6474}
+.cell{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.cell small{font-size:12.5px;color:#5B6474}
+.sp{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#5B6474}.sp span{display:block;background:#B3122E;border-radius:2px}
+.ic{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #E6D9BD;border-radius:10px;background:#FFFDF7;font-size:14px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:rot .7s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #FFF8E7; padding: 56px 32px 72px">
+<div style="max-width: 1240px; margin: 0 auto">
+<h1 class="hand" style="font-size: 52px; line-height: 1; color: #0B1D3A">Design system</h1>
+<p style="font-size: 16px; color: #5B6474; margin-top: 8px; max-width: 680px">La nuit et le crème portent l’interface ; le rouge sert l’action principale, l’or le mystère, le vert la réussite. Le kraft et les rubans restent réservés aux cadeaux.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 40px">
+<section style="flex: 1 1 560px">
+<h2 class="dsh">Couleurs</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div class="sw2"><span style="background: #B3122E"></span><b>Rouge</b><code>#B3122E</code><small>Action principale · 6,5:1 sur crème</small></div>
+<div class="sw2"><span style="background: #0F5132"></span><b>Sapin</b><code>#0F5132</code><small>Succès, résolu · 8,8:1</small></div>
+<div class="sw2"><span style="background: #D4A017"></span><b>Or</b><code>#D4A017</code><small>Mystère, focus · 7:1 sur nuit</small></div>
+<div class="sw2"><span style="background: #0B1D3A"></span><b>Nuit</b><code>#0B1D3A</code><small>Scènes immersives · 16:1</small></div>
+<div class="sw2"><span style="background: #FFF8E7; box-shadow: inset 0 0 0 1px #E6D9BD"></span><b>Crème</b><code>#FFF8E7</code><small>Fond des écrans outils</small></div>
+<div class="sw2"><span class="kraft"></span><b>Kraft</b><code>#C9A578</code><small>Cadeaux, étiquettes, tuiles</small></div>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 12px; font-size: 13px; color: #5B6474; flex-wrap: wrap">
+<span class="pill" style="background: #1B2433; color: #fff">Encre #1B2433</span><span class="pill" style="background: #5B6474; color: #fff">Gris #5B6474 · 5,6:1</span><span class="pill" style="background: #E6D9BD; color: #1B2433">Ligne #E6D9BD</span><span class="pill" style="background: #FCEBEE; color: #7A0B1E">Erreur fond</span><span class="pill" style="background: #FBF0CF; color: #6B4A00">Attente fond</span>
+</div>
+</section>
+
+<section style="flex: 1 1 520px">
+<h2 class="dsh">Typographie</h2>
+<p class="hand" style="font-size: 56px; line-height: 1; color: #0B1D3A">Caveat · Titres</p>
+<p style="font-size: 13px; color: #5B6474; margin-top: 4px">Manuscrit, 700. Réservé aux titres de page et aux moments forts. Jamais sous 32 px.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px">
+<p style="display: flex; align-items: baseline; gap: 16px"><code class="tk">28 / 700</code><span style="font-size: 28px; font-weight: 700; letter-spacing: -.4px">Bon retour au village</span></p>
+<p style="display: flex; align-items: baseline; gap: 16px"><code class="tk">20 / 600</code><span style="font-size: 20px; font-weight: 600">Famille Martin</span></p>
+<p style="display: flex; align-items: baseline; gap: 16px"><code class="tk">16 / 400</code><span style="font-size: 16px">Instrument Sans pour tout le texte courant.</span></p>
+<p style="display: flex; align-items: baseline; gap: 16px"><code class="tk">13 / 600</code><span style="font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #8E0E24">Surtitre</span></p>
+</div>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 48px">
+<section style="flex: 1 1 560px">
+<h2 class="dsh">Boutons et états</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; align-items: center">
+<div class="cell"><button class="btn btn-p">Valider</button><small>Défaut</small></div>
+<div class="cell"><button class="btn btn-p" style="background: #8E0E24">Valider</button><small>Survol</small></div>
+<div class="cell"><button class="btn btn-p" style="outline: 2px solid #D4A017; outline-offset: 3px">Valider</button><small>Focus clavier</small></div>
+<div class="cell"><button class="btn btn-p" style="background: #8E0E24; transform: translateY(1px)">Valider</button><small>Actif</small></div>
+<div class="cell"><button class="btn btn-p" aria-disabled="true">Valider</button><small>Désactivé</small></div>
+<div class="cell"><button class="btn btn-p" aria-disabled="true" style="opacity: 1"><span class="spin" aria-hidden="true"></span>Envoi…</button><small>Chargement</small></div>
+<div class="cell"><button class="btn btn-g">Secondaire</button><small>Secondaire</small></div>
+<div class="cell"><button class="btn btn-o">Sur la nuit</button><small>Or, sur fond nuit</small></div>
+<div class="cell"><button class="ibtn" aria-label="Supprimer" style="background: #FCEBEE; color: #B3122E"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button><small>Icône · 44 px</small></div>
+</div>
+</section>
+
+<section style="flex: 1 1 520px">
+<h2 class="dsh">Champs</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div><label class="lbl" for="f1">Défaut</label><input class="field" id="f1" placeholder="prenom@exemple.fr"></div>
+<div><label class="lbl" for="f2">Focus</label><input class="field" id="f2" defaultValue="chloe@" style="border-color: #0B1D3A; box-shadow: 0 0 0 3px rgba(212,160,23,.35)"></div>
+<div><label class="lbl" for="f3">Erreur</label><input class="field" id="f3" defaultValue="chloe@" aria-invalid="true"><p class="hint" style="color: #B3122E">Adresse incomplète.</p></div>
+<div><label class="lbl" for="f4" style="color: #5B6474">Désactivé</label><input class="field" id="f4" disabled defaultValue="Après le tirage" style="background: #F3EBDA; color: #5B6474; cursor: not-allowed"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px"><button class="chip on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Lecture</button><button class="chip">Jardinage</button><span class="pill" style="background: #E3EFE7; color: #0F5132">Profil complet</span><span class="pill" style="background: #FBF0CF; color: #6B4A00">En attente</span></div>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 48px">
+<section style="flex: 1 1 560px">
+<h2 class="dsh">Espacements · base 4</h2>
+<div style="display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap">
+<div class="sp"><span style="width: 4px; height: 4px"></span>4</div><div class="sp"><span style="width: 8px; height: 8px"></span>8</div><div class="sp"><span style="width: 12px; height: 12px"></span>12</div><div class="sp"><span style="width: 16px; height: 16px"></span>16</div><div class="sp"><span style="width: 24px; height: 24px"></span>24</div><div class="sp"><span style="width: 32px; height: 32px"></span>32</div><div class="sp"><span style="width: 48px; height: 48px"></span>48</div><div class="sp"><span style="width: 64px; height: 64px"></span>64</div>
+</div>
+<p style="font-size: 14px; color: #5B6474; margin-top: 16px; line-height: 1.5">Rayons : 8 px champs · 12 px tuiles · 14–16 px panneaux · pilule pour boutons et puces. Ombres : aucune, sauf l’onglet actif.</p>
+</section>
+<section style="flex: 1 1 520px">
+<h2 class="dsh">Icônes · trait 1,75</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; color: #0B1D3A">
+<span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Cadenas</span>
+<span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M5 12v9h14v-9M12 8v13"></path></svg>Cadeau</span>
+<span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4.9 7l14.2 10M4.9 17L19.1 7M9 4l3 2 3-2M9 20l3-2 3 2"></path></svg>Flocon</span>
+<span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 8h-3l4 6H5l4-6H6zM12 17v4"></path></svg>Sapin</span>
+<span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"></path></svg>Maison</span>
+<span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Poste</span>
+<span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg>Indice</span>
+<span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3M15 8l2 2"></path></svg>Code</span>
+</div>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1230}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

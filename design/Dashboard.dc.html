@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>Mes familles</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#B3122E;--rouge-f:#8E0E24;--sapin:#0F5132;--sapin-c:#E3EFE7;--or:#D4A017;--or-c:#FBF0CF;--creme:#FFF8E7;--papier:#FFFDF7;--nuit:#0B1D3A;--nuit-2:#13294F;--encre:#1B2433;--gris:#5B6474;--ligne:#E6D9BD;--kraft:#C9A578}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--encre);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--rouge)}a:hover{color:var(--rouge-f)}h1,h2,h3,p{margin:0}
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:.2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:600 15px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn-p{background:var(--rouge);color:#fff}.btn-p:hover{background:var(--rouge-f);color:#fff}
+.btn-g{background:transparent;color:var(--encre);border-color:#D3C3A0}.btn-g:hover{background:#F3E8CF;color:var(--encre)}
+.btn-n{background:transparent;color:var(--creme);border-color:rgba(255,248,231,.35)}.btn-n:hover{background:rgba(255,248,231,.1);color:var(--creme)}
+.btn-o{background:var(--or);color:var(--nuit)}.btn-o:hover{background:#E3B22A;color:var(--nuit)}
+.btn:active{transform:translateY(1px)}.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.field{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D3C3A0;border-radius:8px;background:#fff;font:400 15px/1.4 'Instrument Sans',sans-serif;color:var(--encre);transition:border-color .15s,box-shadow .15s}.field:hover{border-color:#B09A70}.field:focus{outline:none;border-color:var(--nuit);box-shadow:0 0 0 3px rgba(212,160,23,.35)}.field[aria-invalid=true]{border-color:var(--rouge)}
+.nav{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--gris);text-decoration:none;font-weight:500;font-size:15px}.nav:hover{color:var(--encre);background:#F3E8CF}.nav.on{color:var(--encre);background:#F0E2C3}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.hint{font-size:13px;color:var(--gris);margin-top:6px}
+.kraft{background-color:#C9A578;background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(23deg,rgba(90,55,20,.07) 0 1px,transparent 1px 5px)}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 200px,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 300px 140px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:240px 240px,240px 240px,380px 380px,380px 380px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:30px 240px,30px 240px,-40px 380px,-40px 380px}}
+.row:hover{background:#FBF3E0}.ibtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--encre);cursor:pointer}.ibtn:hover{background:#F3E8CF}.av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;font:600 13px 'Instrument Sans',sans-serif;color:#FFF8E7}.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D3C3A0;background:#fff;font:500 15px 'Instrument Sans',sans-serif;color:var(--encre);cursor:pointer}.chip:hover{border-color:#B09A70}.chip.on{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.fcard{display:flex;flex-direction:column;background:#FFFDF7;border:1px solid #E6D9BD;border-radius:14px;overflow:hidden;transition:border-color .15s}.fcard:hover{border-color:#C9B58C}
+.flink{color:#1B2433;text-decoration:none}.flink:hover{color:#B3122E;text-decoration:underline;text-underline-offset:3px}
+.av.sm{width:32px;height:32px;font-size:12px;margin-left:-6px;box-shadow:0 0 0 2px #FFFDF7}.av.sm:first-child{margin-left:0}
+.newcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:360px;border:1.5px dashed #CDB78C;border-radius:14px;color:#1B2433;text-decoration:none;transition:background-color .15s,border-color .15s}.newcard:hover{background:#FBF3E0;border-color:#B09A70;color:#1B2433}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #FFF8E7">
+<header style="background: #FFF8E7; border-bottom: 1px solid #E6D9BD">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; min-height: 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0B1D3A">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="19" rx="3" fill="#B3122E"></rect><rect x="14" y="10" width="4" height="19" fill="#D4A017"></rect><rect x="3" y="15" width="26" height="3" fill="#D4A017"></rect><path d="M16 10c-2-5-8-6-8-2 0 2 4 2 8 2zm0 0c2-5 8-6 8-2 0 2-4 2-8 2z" fill="none" stroke="#D4A017" stroke-width="2"></path></svg>
+<span class="hand" style="font-size: 28px; line-height: 1">Super Secret Santa</span>
+</a>
+<nav aria-label="Navigation principale" style="display: flex; gap: 4px; flex: 1">
+<a class="nav on" aria-current="page" href="Dashboard.dc.html">Mes familles</a>
+<a class="nav" href="Main.dc.html">Village</a>
+</nav>
+<button class="ibtn" aria-label="Notifications, 2 nouvelles" style="position: relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"></path></svg><span aria-hidden="true" style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #B3122E; box-shadow: 0 0 0 2px #FFF8E7"></span></button>
+<a href="Profil.dc.html" class="av" aria-label="Mon compte, Chloé Martin" style="background: #0F5132; text-decoration: none">CM</a>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 80px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div>
+<p style="font-size: 15px; color: #5B6474">Bonjour Chloé</p>
+<h1 class="hand" style="font-size: 56px; line-height: 1; color: #0B1D3A; margin-top: 4px">Mes familles</h1>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button class="btn btn-g"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M11 12l9-9M17 6l3 3M15 8l2 2"></path></svg>Rejoindre avec un code</button>
+<a class="btn btn-p" href="CreerFamille.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Créer une famille</a>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 24px; margin-top: 40px">
+
+<article class="fcard">
+<div class="kraft" style="position: relative; height: 84px; padding: 18px 22px">
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 52px; width: 14px; background: #B3122E"></span>
+<span class="pill" style="position: relative; background: #0F5132; color: #FFF8E7"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Tirage fait</span>
+</div>
+<div style="padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 18px; flex: 1">
+<div>
+<h2 style="font-size: 20px; font-weight: 600"><a href="Famille.dc.html" class="flink">Famille Martin</a></h2>
+<p style="font-size: 14px; color: #5B6474; margin-top: 4px">8 membres · Budget 20 € · Tu es admin</p>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px">
+<p style="font-size: 32px; font-weight: 700; letter-spacing: -.5px; color: #0B1D3A; font-variant-numeric: tabular-nums">7 j 14 h</p>
+<p style="font-size: 14px; color: #5B6474">avant le 24 déc. à 19 h</p>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex" aria-label="5 énigmes résolues sur 8">
+<span class="av sm" style="background: #B3122E">JM</span><span class="av sm" style="background: #0F5132">AM</span><span class="av sm" style="background: #0B1D3A">LM</span><span class="av sm" style="background: #6B4423">IB</span><span class="av sm" style="background: #F0E2C3; color: #1B2433">+4</span>
+</div>
+<p style="font-size: 13px; color: #5B6474">5 / 8 énigmes résolues</p>
+</div>
+<div style="height: 6px; border-radius: 3px; background: #F0E2C3; overflow: hidden"><div style="width: 62.5%; height: 100%; background: #0F5132"></div></div>
+<a class="btn btn-p" href="Resoudre.dc.html" style="margin-top: auto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Résoudre mon énigme</a>
+</div>
+</article>
+
+<article class="fcard">
+<div class="kraft" style="position: relative; height: 84px; padding: 18px 22px">
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 52px; width: 14px; background: #0F5132"></span>
+<span class="pill" style="position: relative; background: #FFF8E7; color: #6B4A00"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D4A017"></span>Ouverte</span>
+</div>
+<div style="padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 18px; flex: 1">
+<div>
+<h2 style="font-size: 20px; font-weight: 600"><a href="Famille.dc.html" class="flink">Collègues du studio</a></h2>
+<p style="font-size: 14px; color: #5B6474; margin-top: 4px">6 membres · Budget 10 € · Administrée par Nora</p>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px">
+<p style="font-size: 32px; font-weight: 700; letter-spacing: -.5px; color: #B3122E; font-variant-numeric: tabular-nums">2 j 03 h</p>
+<p style="font-size: 14px; color: #5B6474">avant le 19 déc. à 12 h</p>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex">
+<span class="av sm" style="background: #0B1D3A">NB</span><span class="av sm" style="background: #B3122E">KD</span><span class="av sm" style="background: #0F5132">YL</span><span class="av sm" style="background: #F0E2C3; color: #1B2433">+3</span>
+</div>
+<p style="font-size: 13px; color: #5B6474">6 / 6 profils complets</p>
+</div>
+<div style="height: 6px; border-radius: 3px; background: #F0E2C3; overflow: hidden"><div style="width: 100%; height: 100%; background: #D4A017"></div></div>
+<a class="btn btn-g" href="Famille.dc.html" style="margin-top: auto">Voir la famille<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+
+<article class="fcard">
+<div class="kraft" style="position: relative; height: 84px; padding: 18px 22px">
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 52px; width: 14px; background: #0B1D3A"></span>
+<span class="pill" style="position: relative; background: #FFF8E7; color: #6B4A00"><span style="width: 7px; height: 7px; border-radius: 50%; background: #D4A017"></span>Ouverte</span>
+</div>
+<div style="padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 18px; flex: 1">
+<div>
+<h2 style="font-size: 20px; font-weight: 600"><a href="Famille.dc.html" class="flink">Les cousins Bernard</a></h2>
+<p style="font-size: 14px; color: #5B6474; margin-top: 4px">9 membres · Budget 5 € · Administrée par Marc</p>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px">
+<p style="font-size: 32px; font-weight: 700; letter-spacing: -.5px; color: #0B1D3A; font-variant-numeric: tabular-nums">14 j</p>
+<p style="font-size: 14px; color: #5B6474">avant le 31 déc. à 20 h</p>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex">
+<span class="av sm" style="background: #6B4423">MB</span><span class="av sm" style="background: #0F5132">SB</span><span class="av sm" style="background: #B3122E">TB</span><span class="av sm" style="background: #F0E2C3; color: #1B2433">+6</span>
+</div>
+<p style="font-size: 13px; color: #5B6474">5 / 9 profils complets</p>
+</div>
+<div style="height: 6px; border-radius: 3px; background: #F0E2C3; overflow: hidden"><div style="width: 55.5%; height: 100%; background: #D4A017"></div></div>
+<a class="btn btn-g" href="Profil.dc.html" style="margin-top: auto">Compléter mon profil<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+
+<a href="CreerFamille.dc.html" class="newcard">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: #FFF8E7; border: 1px solid #D3C3A0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="font-size: 17px; font-weight: 600">Nouvelle famille</span>
+<span style="font-size: 14px; color: #5B6474; max-width: 240px; text-align: center; line-height: 1.5">Amis, collègues, voisins : un tirage pour chaque cercle.</span>
+</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>États vides, chargement et erreur</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#B3122E;--rouge-f:#8E0E24;--sapin:#0F5132;--sapin-c:#E3EFE7;--or:#D4A017;--or-c:#FBF0CF;--creme:#FFF8E7;--papier:#FFFDF7;--nuit:#0B1D3A;--nuit-2:#13294F;--encre:#1B2433;--gris:#5B6474;--ligne:#E6D9BD;--kraft:#C9A578}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--encre);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--rouge)}a:hover{color:var(--rouge-f)}h1,h2,h3,p{margin:0}
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:.2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:600 15px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn-p{background:var(--rouge);color:#fff}.btn-p:hover{background:var(--rouge-f);color:#fff}
+.btn-g{background:transparent;color:var(--encre);border-color:#D3C3A0}.btn-g:hover{background:#F3E8CF;color:var(--encre)}
+.btn-n{background:transparent;color:var(--creme);border-color:rgba(255,248,231,.35)}.btn-n:hover{background:rgba(255,248,231,.1);color:var(--creme)}
+.btn-o{background:var(--or);color:var(--nuit)}.btn-o:hover{background:#E3B22A;color:var(--nuit)}
+.btn:active{transform:translateY(1px)}.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.field{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D3C3A0;border-radius:8px;background:#fff;font:400 15px/1.4 'Instrument Sans',sans-serif;color:var(--encre);transition:border-color .15s,box-shadow .15s}.field:hover{border-color:#B09A70}.field:focus{outline:none;border-color:var(--nuit);box-shadow:0 0 0 3px rgba(212,160,23,.35)}.field[aria-invalid=true]{border-color:var(--rouge)}
+.nav{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--gris);text-decoration:none;font-weight:500;font-size:15px}.nav:hover{color:var(--encre);background:#F3E8CF}.nav.on{color:var(--encre);background:#F0E2C3}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.hint{font-size:13px;color:var(--gris);margin-top:6px}
+.kraft{background-color:#C9A578;background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(23deg,rgba(90,55,20,.07) 0 1px,transparent 1px 5px)}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 200px,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 300px 140px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:240px 240px,240px 240px,380px 380px,380px 380px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:30px 240px,30px 240px,-40px 380px,-40px 380px}}
+.row:hover{background:#FBF3E0}.ibtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--encre);cursor:pointer}.ibtn:hover{background:#F3E8CF}.av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;font:600 13px 'Instrument Sans',sans-serif;color:#FFF8E7}.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D3C3A0;background:#fff;font:500 15px 'Instrument Sans',sans-serif;color:var(--encre);cursor:pointer}.chip:hover{border-color:#B09A70}.chip.on{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.st{margin:0;display:flex;flex-direction:column;gap:10px}.st figcaption{font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#5B6474}
+.panel{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:300px;padding:28px;border:1px solid #E6D9BD;border-radius:16px;background:#FFFDF7}
+.sk{display:block;border-radius:6px;background:linear-gradient(90deg,#F0E6D0 0%,#F8F1E2 50%,#F0E6D0 100%);background-size:200% 100%;animation:sk 1.4s ease-in-out infinite}@keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}
+.flake{animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bar{animation:bar 1.6s ease-out}@keyframes bar{from{width:10%}}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #F4ECDA; padding: 56px 32px 72px">
+<div style="max-width: 1240px; margin: 0 auto">
+<h1 class="hand" style="font-size: 52px; line-height: 1; color: #0B1D3A">États</h1>
+<p style="font-size: 16px; color: #5B6474; margin-top: 8px; max-width: 640px">Chaque écran prévoit son état vide, son chargement et son erreur. Le ton reste ludique, mais le message dit toujours quoi faire ensuite.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 24px; margin-top: 40px">
+
+<figure class="st"><figcaption>Tableau de bord · vide</figcaption>
+<div class="panel" style="align-items: center; text-align: center">
+<svg viewBox="0 0 96 80" aria-hidden="true" style="width: 96px; height: 80px"><rect x="18" y="30" width="60" height="44" rx="4" fill="none" stroke="#C9B58C" stroke-width="2" stroke-dasharray="5 4"></rect><path d="M48 30v44M18 46h60" stroke="#C9B58C" stroke-width="2" stroke-dasharray="5 4"></path><path d="M48 30c-6-14-22-16-20-6 1 5 12 6 20 6zm0 0c6-14 22-16 20-6-1 5-12 6-20 6z" fill="none" stroke="#B3122E" stroke-width="2"></path></svg>
+<h2 style="font-size: 19px; font-weight: 600; margin-top: 16px">Pas encore de famille</h2>
+<p style="font-size: 15px; line-height: 1.5; color: #5B6474; margin-top: 6px; max-width: 300px">Crée la tienne et invite tes proches, ou rejoins-en une avec un code.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px"><a class="btn btn-p" href="CreerFamille.dc.html">Créer une famille</a><button class="btn btn-g">J’ai un code</button></div>
+</div></figure>
+
+<figure class="st"><figcaption>Tableau de bord · chargement</figcaption>
+<div class="panel" aria-busy="true" aria-label="Chargement des familles" style="gap: 14px">
+<div class="sk" style="height: 56px; border-radius: 10px"></div>
+<div class="sk" style="height: 18px; width: 60%"></div>
+<div class="sk" style="height: 14px; width: 40%"></div>
+<div class="sk" style="height: 32px; width: 45%; margin-top: 6px"></div>
+<div style="display: flex; gap: 6px"><span class="sk" style="width: 32px; height: 32px; border-radius: 50%"></span><span class="sk" style="width: 32px; height: 32px; border-radius: 50%"></span><span class="sk" style="width: 32px; height: 32px; border-radius: 50%"></span></div>
+<div class="sk" style="height: 44px; border-radius: 999px; margin-top: 6px"></div>
+</div></figure>
+
+<figure class="st"><figcaption>Erreur réseau</figcaption>
+<div class="panel" role="alert">
+<div style="display: flex; gap: 14px">
+<span style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #FCEBEE; color: #B3122E"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.01"></path></svg></span>
+<div><h2 style="font-size: 19px; font-weight: 600">Le traîneau a pris du retard</h2><p style="font-size: 15px; line-height: 1.5; color: #5B6474; margin-top: 6px">Impossible de charger tes familles. Vérifie ta connexion puis réessaie : rien n’a été perdu.</p></div>
+</div>
+<div style="display: flex; gap: 10px; margin-top: 20px; padding-left: 58px"><button class="btn btn-p">Réessayer</button><button class="btn btn-g">Signaler</button></div>
+</div></figure>
+
+<figure class="st"><figcaption>Page famille · aucun invité</figcaption>
+<div class="panel">
+<div style="display: flex; align-items: center; gap: 12px"><span class="av" style="background: #0F5132">CM</span><div><p style="font-size: 15px; font-weight: 600">Chloé Martin <span style="font-weight: 400; color: #5B6474">· toi</span></p><p style="font-size: 13px; color: #5B6474">Seule au village pour l’instant</p></div></div>
+<div style="margin-top: 18px; padding: 18px; border-radius: 12px; border: 1.5px dashed #CDB78C">
+<p style="font-size: 15px; font-weight: 600">Il faut au moins 3 membres pour un tirage</p>
+<p style="font-size: 14px; color: #5B6474; margin-top: 4px">Partage ce lien à ta famille.</p>
+<div style="display: flex; gap: 8px; margin-top: 12px"><input class="field" readOnly value="supersecretsanta.fr/j/MARTIN-7KQ2" aria-label="Lien d’invitation" style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #FBF3E0"><button class="btn btn-g">Copier</button></div>
+</div>
+</div></figure>
+
+<figure class="st"><figcaption>Salle d’escape · énigme pas encore écrite</figcaption>
+<div class="panel" style="position: relative; background: #0B1D3A; color: #FFF8E7; border-color: #0B1D3A; overflow: hidden; align-items: center; text-align: center">
+<div class="snow" aria-hidden="true"></div>
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="position: relative; width: 40px; height: 40px; color: #D4A017"><path d="M12 2v20M4.9 7l14.2 10M4.9 17L19.1 7M9 4l3 2 3-2M9 20l3-2 3 2"></path></svg>
+<h2 class="hand" style="position: relative; font-size: 34px; line-height: 1.05; margin-top: 12px">Ton père Noël cherche l’inspiration</h2>
+<p style="position: relative; font-size: 15px; line-height: 1.5; color: #C9D3E3; margin-top: 8px; max-width: 320px">Son énigme n’est pas encore arrivée à la poste. On te prévient par e-mail dès qu’elle est prête.</p>
+<button class="btn btn-n" style="position: relative; margin-top: 18px">Retour au village</button>
+</div></figure>
+
+<figure class="st"><figcaption>Tirage en cours</figcaption>
+<div class="panel" aria-busy="true" style="align-items: center; text-align: center">
+<svg class="i flake" viewBox="0 0 24 24" aria-hidden="true" style="width: 44px; height: 44px; color: #0B1D3A"><path d="M12 2v20M4.9 7l14.2 10M4.9 17L19.1 7M9 4l3 2 3-2M9 20l3-2 3 2"></path></svg>
+<h2 style="font-size: 19px; font-weight: 600; margin-top: 16px">Tirage en cours…</h2>
+<p style="font-size: 15px; color: #5B6474; margin-top: 6px">On mélange les noms en respectant les exclusions.</p>
+<div style="width: 220px; height: 6px; border-radius: 3px; background: #F0E2C3; margin-top: 18px; overflow: hidden"><div class="bar" style="width: 64%; height: 100%; background: #B3122E"></div></div>
+</div></figure>
+
+<figure class="st"><figcaption>Lien d’invitation expiré</figcaption>
+<div class="panel">
+<p style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8E0E24">Erreur 410</p>
+<h2 style="font-size: 19px; font-weight: 600; margin-top: 8px">Cette invitation a fondu</h2>
+<p style="font-size: 15px; line-height: 1.5; color: #5B6474; margin-top: 6px">Le tirage de la famille Martin a déjà eu lieu. Demande à Chloé de t’ajouter pour l’an prochain.</p>
+<div style="display: flex; gap: 10px; margin-top: 20px"><a class="btn btn-g" href="Main.dc.html">Aller au village</a></div>
+</div></figure>
+
+<figure class="st"><figcaption>Succès · retour après action</figcaption>
+<div class="panel" style="gap: 12px">
+<div role="status" style="display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 12px; background: #0B1D3A; color: #FFF8E7; font-size: 15px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color: #7FD1A0"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span style="flex: 1">Énigme déposée à la poste.</span><button class="btn btn-n" style="min-height: 36px; padding: 0 14px">Voir</button></div>
+<div role="status" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: #E3EFE7; color: #0F5132; font-size: 15px; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Profil enregistré.</div>
+<div role="alert" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: #FCEBEE; color: #7A0B1E; font-size: 15px; font-weight: 500"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16v.01"></path></svg>Ce n’est pas ça… Il te reste 3 essais.</div>
+</div></figure>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

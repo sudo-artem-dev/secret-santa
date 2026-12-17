@@ -1,0 +1,195 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-17T09:00:00Z"
+ },
+ "title": "Super Secret Santa — maquette",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "01 · Accueil — le village",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Connexion.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 960,
+   "title": "02 · Connexion / inscription",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Dashboard.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1080,
+   "title": "03 · Tableau de bord",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CreerFamille.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1250,
+   "title": "04 · Créer une famille",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Famille.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1300,
+   "title": "05 · Page famille — avant le tirage",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Profil.dc.html": {
+   "x": 0,
+   "y": 1680,
+   "w": 1440,
+   "h": 1080,
+   "title": "06 · Mon profil dans la famille",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Enigme.dc.html": {
+   "x": 1520,
+   "y": 1680,
+   "w": 1440,
+   "h": 1200,
+   "title": "07 · Créer mon énigme",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Resoudre.dc.html": {
+   "x": 3040,
+   "y": 1680,
+   "w": 1440,
+   "h": 920,
+   "title": "08 · Résoudre l’énigme",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Revelation.dc.html": {
+   "x": 4560,
+   "y": 1680,
+   "w": 1440,
+   "h": 1160,
+   "title": "09 · Révélation",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Admin.dc.html": {
+   "x": 6080,
+   "y": 1680,
+   "w": 1440,
+   "h": 1080,
+   "title": "10 · Admin global",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etats.dc.html": {
+   "x": 0,
+   "y": 3240,
+   "w": 1440,
+   "h": 1340,
+   "title": "États — vide, chargement, erreur, succès",
+   "expand": "fill"
+  },
+  "DesignSystem.dc.html": {
+   "x": 1520,
+   "y": 3240,
+   "w": 1440,
+   "h": 1230,
+   "title": "Design system — tokens et composants",
+   "expand": "fill"
+  },
+  "DashboardMobile.dc.html": {
+   "x": 3040,
+   "y": 3240,
+   "w": 390,
+   "h": 844,
+   "title": "03 · Mobile",
+   "is_interactive": true
+  },
+  "ResoudreMobile.dc.html": {
+   "x": 3510,
+   "y": 3240,
+   "w": 390,
+   "h": 844,
+   "title": "08 · Mobile",
+   "is_interactive": true
+  },
+  "RevelationMobile.dc.html": {
+   "x": 3980,
+   "y": 3240,
+   "w": 390,
+   "h": 1080,
+   "title": "09 · Mobile",
+   "is_interactive": true
+  },
+  "FamilleTirage.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 1300,
+   "title": "05 · Page famille — après le tirage",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Connexion.dc.html",
+  "Dashboard.dc.html",
+  "CreerFamille.dc.html",
+  "Famille.dc.html",
+  "FamilleTirage.dc.html",
+  "Profil.dc.html",
+  "Enigme.dc.html",
+  "Resoudre.dc.html",
+  "Revelation.dc.html",
+  "Admin.dc.html",
+  "Etats.dc.html",
+  "DesignSystem.dc.html",
+  "DashboardMobile.dc.html",
+  "ResoudreMobile.dc.html",
+  "RevelationMobile.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -280,
+   "text": "Entrer au village et rejoindre sa famille",
+   "kind": "title1",
+   "maxW": 9040
+  },
+  "t2": {
+   "x": 0,
+   "y": 1420,
+   "text": "Profil, énigme, résolution et révélation",
+   "kind": "title1",
+   "maxW": 7520
+  },
+  "t3": {
+   "x": 0,
+   "y": 2980,
+   "text": "États, design system et mobile",
+   "kind": "title1",
+   "maxW": 4400
+  }
+ },
+ "designSystems": []
+}

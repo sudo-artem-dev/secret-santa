@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎁 Super Secret Santa
 
-## Getting Started
+Le tirage au sort du père Noël secret… où chaque père Noël cache son identité derrière une **énigme**.
+Next.js 16 (App Router, server actions) · PostgreSQL + Prisma · Docker Compose · Tailwind · JWT en cookie httpOnly.
 
-First, run the development server:
+## Lancer en DEV (hot reload)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run db:up            # Postgres de dev dans Docker (port 5433)
+npx prisma migrate deploy
+npm run seed             # comptes de démo
+npm run dev              # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tout en Docker (Postgres + Next en hot reload) : `docker compose -f docker-compose.dev.yml --profile full up`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Lancer en PROD
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.production.example .env.production   # puis changer les secrets
+docker compose --env-file .env.production up -d --build
+```
 
-## Learn More
+Build optimisé, migrations appliquées automatiquement au démarrage, `SEED_DEMO=true` charge les comptes de démo.
+(Le `.env.production` local est réglé sur le port **3001** pour tourner à côté du dev.)
 
-To learn more about Next.js, take a look at the following resources:
+## Comptes de démo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Mot de passe pour tous : `noel2026`. Chloé (`chloe@demo.fr`) est admin globale.
+Autres : jean, anne, louis, ines, marc, sophie, alain `@demo.fr`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Famille Martin** (admin Chloé) : avant le tirage. Alain est exclu par tout le monde → la pré-vérification bloque le tirage et l’explique.
+- **Les cousins** : tirage fait, énigmes écrites. Le seed affiche dans la console la réponse de l’énigme que Chloé doit résoudre.
 
-## Deploy on Vercel
+## Parcours
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Créer une famille (date, budget) → lien / code d’invitation, invitations par e-mail.
+2. Chaque membre : intérêts + personnes à qui il refuse d’offrir (privé) + son énigme (6 types : question, QCM, anagramme, code César, rébus emoji, cadenas 4 chiffres, 2 indices).
+3. L’admin lance le tirage : backtracking sur ordre mélangé, refus respectés, jamais soi-même. Pré-vérification qui nomme la personne qui bloque.
+4. Chacun résout l’énigme de **son** père Noël (6 essais, indices après 2 et 4 échecs).
+5. Énigme résolue → le père Noël découvre à qui il offre, ses intérêts et des idées cadeaux à 5/10/20 € selon le budget. Révélation automatique à J-3 ou après 6 échecs.
+6. Le lendemain de l’échange, la famille est supprimée automatiquement (tâche horaire interne + `GET /api/cron/purge` avec `Authorization: Bearer $CRON_SECRET`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Anti-triche
+
+- Les réponses ne sont jamais stockées en clair : HMAC-SHA256 de la réponse normalisée (minuscules, sans accents, sans espaces/ponctuation).
+- Vérification uniquement côté serveur (server action `submitAnswer`), compteur d’essais atomique en base.
+- Le tirage (`Assignment`) et les refus (`Exclusion`) ne sont jamais envoyés au navigateur ; le nom du destinataire n’est chargé que quand la révélation est autorisée côté serveur.
+- Les requêtes Prisma des pages utilisent des `select` explicites (jamais `solutionHash`), `lib/riddle.ts` et `lib/db.ts` sont `server-only`.
+
+## Œufs de Noël
+
+- Code Konami (↑↑↓↓←→←→BA) : un traîneau traverse l’écran.
+- Tape `hohoho` n’importe où.
+
+## Tests
+
+`npm run test:draw` : 2000 tirages aléatoires vérifiés (bijection, pas soi-même, refus respectés) + cas bloquants.

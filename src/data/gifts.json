@@ -1,0 +1,354 @@
+{
+ "lecture": [
+  {
+   "t": "Marque-page en bois gravé",
+   "price": 4
+  },
+  {
+   "t": "Livre de poche coup de cœur",
+   "price": 8
+  },
+  {
+   "t": "Lampe de lecture à pince",
+   "price": 12
+  },
+  {
+   "t": "Carte cadeau librairie",
+   "price": 20
+  },
+  {
+   "t": "Coffret polar + thé",
+   "price": 25
+  }
+ ],
+ "cuisine": [
+  {
+   "t": "Set d’épices du monde",
+   "price": 5
+  },
+  {
+   "t": "Tablier rigolo",
+   "price": 10
+  },
+  {
+   "t": "Livre de recettes de Noël",
+   "price": 15
+  },
+  {
+   "t": "Moules à biscuits de Noël",
+   "price": 8
+  },
+  {
+   "t": "Planche à découper gravée",
+   "price": 20
+  }
+ ],
+ "voyage": [
+  {
+   "t": "Étiquette de bagage en cuir",
+   "price": 5
+  },
+  {
+   "t": "Carte du monde à gratter",
+   "price": 12
+  },
+  {
+   "t": "Oreiller de voyage",
+   "price": 15
+  },
+  {
+   "t": "Trousse de toilette pliable",
+   "price": 10
+  },
+  {
+   "t": "Guide de voyage illustré",
+   "price": 20
+  }
+ ],
+ "jardinage": [
+  {
+   "t": "Sachets de graines anciennes",
+   "price": 4
+  },
+  {
+   "t": "Gants de jardin colorés",
+   "price": 8
+  },
+  {
+   "t": "Kit aromatiques en pot",
+   "price": 12
+  },
+  {
+   "t": "Sécateur ergonomique",
+   "price": 18
+  },
+  {
+   "t": "Hôtel à insectes",
+   "price": 25
+  }
+ ],
+ "jeux": [
+  {
+   "t": "Jeu de cartes Uno/Skyjo",
+   "price": 10
+  },
+  {
+   "t": "Jeu d’ambiance Dixit/Codenames",
+   "price": 20
+  },
+  {
+   "t": "Dés en bois sculptés",
+   "price": 5
+  },
+  {
+   "t": "Escape game en boîte",
+   "price": 18
+  },
+  {
+   "t": "Casse-tête en bois",
+   "price": 8
+  }
+ ],
+ "musique": [
+  {
+   "t": "Médiator personnalisé",
+   "price": 4
+  },
+  {
+   "t": "Vinyle d’occasion",
+   "price": 12
+  },
+  {
+   "t": "Écouteurs filaires",
+   "price": 10
+  },
+  {
+   "t": "Enceinte Bluetooth mini",
+   "price": 20
+  },
+  {
+   "t": "Carnet de partitions",
+   "price": 6
+  }
+ ],
+ "sport": [
+  {
+   "t": "Gourde isotherme",
+   "price": 12
+  },
+  {
+   "t": "Bandeau / serre-tête",
+   "price": 5
+  },
+  {
+   "t": "Élastiques de fitness",
+   "price": 10
+  },
+  {
+   "t": "Corde à sauter lestée",
+   "price": 15
+  },
+  {
+   "t": "Chaussettes de running",
+   "price": 8
+  }
+ ],
+ "bricolage": [
+  {
+   "t": "Mètre ruban 5 m",
+   "price": 5
+  },
+  {
+   "t": "Tournevis multi-embouts",
+   "price": 10
+  },
+  {
+   "t": "Lampe frontale",
+   "price": 12
+  },
+  {
+   "t": "Niveau laser de poche",
+   "price": 20
+  },
+  {
+   "t": "Boîte de rangement vis",
+   "price": 8
+  }
+ ],
+ "cinema": [
+  {
+   "t": "Pop-corn gourmet",
+   "price": 5
+  },
+  {
+   "t": "Place de cinéma",
+   "price": 10
+  },
+  {
+   "t": "Blu-ray d’un classique",
+   "price": 12
+  },
+  {
+   "t": "Mug clap de cinéma",
+   "price": 9
+  },
+  {
+   "t": "Quiz cinéma en boîte",
+   "price": 18
+  }
+ ],
+ "jeuxvideo": [
+  {
+   "t": "Grip de manette",
+   "price": 5
+  },
+  {
+   "t": "Mug pixel art",
+   "price": 9
+  },
+  {
+   "t": "Carte cadeau eShop/Steam",
+   "price": 20
+  },
+  {
+   "t": "Repose-casque",
+   "price": 15
+  },
+  {
+   "t": "Porte-clés manette",
+   "price": 4
+  }
+ ],
+ "art": [
+  {
+   "t": "Carnet de croquis",
+   "price": 6
+  },
+  {
+   "t": "Kit de broderie débutant",
+   "price": 12
+  },
+  {
+   "t": "Feutres pinceaux",
+   "price": 15
+  },
+  {
+   "t": "Pâte Fimo",
+   "price": 8
+  },
+  {
+   "t": "Kit terrarium DIY",
+   "price": 20
+  }
+ ],
+ "beaute": [
+  {
+   "t": "Bougie parfumée",
+   "price": 8
+  },
+  {
+   "t": "Bombe de bain",
+   "price": 4
+  },
+  {
+   "t": "Masque en tissu ×3",
+   "price": 6
+  },
+  {
+   "t": "Coffret savons artisanaux",
+   "price": 15
+  },
+  {
+   "t": "Plaid tout doux",
+   "price": 20
+  }
+ ],
+ "tech": [
+  {
+   "t": "Câble USB-C tressé",
+   "price": 6
+  },
+  {
+   "t": "Support téléphone en bois",
+   "price": 10
+  },
+  {
+   "t": "Batterie externe",
+   "price": 18
+  },
+  {
+   "t": "Tracker Bluetooth",
+   "price": 20
+  },
+  {
+   "t": "Ampoule connectée",
+   "price": 12
+  }
+ ],
+ "the": [
+  {
+   "t": "Assortiment de thés de Noël",
+   "price": 8
+  },
+  {
+   "t": "Mug double paroi",
+   "price": 12
+  },
+  {
+   "t": "Infuseur rigolo",
+   "price": 5
+  },
+  {
+   "t": "Café de torréfacteur",
+   "price": 10
+  },
+  {
+   "t": "Coffret chocolat chaud",
+   "price": 15
+  }
+ ],
+ "animaux": [
+  {
+   "t": "Jouet pour chien/chat",
+   "price": 5
+  },
+  {
+   "t": "Médaille gravée",
+   "price": 8
+  },
+  {
+   "t": "Calendrier de l’Avent animal",
+   "price": 12
+  },
+  {
+   "t": "Coussin pour animal",
+   "price": 20
+  },
+  {
+   "t": "Mug à l’effigie de son animal",
+   "price": 15
+  }
+ ],
+ "mode": [
+  {
+   "t": "Chaussettes de Noël",
+   "price": 5
+  },
+  {
+   "t": "Bonnet en laine",
+   "price": 12
+  },
+  {
+   "t": "Écharpe tricotée",
+   "price": 18
+  },
+  {
+   "t": "Gants tactiles",
+   "price": 10
+  },
+  {
+   "t": "Pull moche de Noël",
+   "price": 20
+  }
+ ]
+}

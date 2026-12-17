@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 700" role="img" aria-label="Village de Noël enneigé vu de haut, avec la maison, le grand sapin, la salle d’escape et la poste">
+<defs>
+<symbol id="pin" viewBox="-20 -44 40 52" overflow="visible"><polygon points="0,-40 -16,0 0,6" fill="#1E6B45"></polygon><polygon points="0,-40 0,6 16,0" fill="#0F5132"></polygon><polygon points="0,-40 -6,-25 0,-22 6,-25" fill="#F4F7FB"></polygon></symbol>
+</defs>
+<polygon points="40,330 300,120 600,60 900,120 1160,330 900,640 600,690 300,640" fill="#14305A"></polygon>
+<polygon points="60,330 290,140 280,370" fill="#DCE4EF"></polygon>
+<polygon points="290,140 600,80 620,340 280,370" fill="#E7EDF5"></polygon>
+<polygon points="600,80 900,140 930,380 620,340" fill="#D3DCE9"></polygon>
+<polygon points="900,140 1140,330 930,380" fill="#E2E9F2"></polygon>
+<polygon points="60,330 280,370 310,630" fill="#CBD6E6"></polygon>
+<polygon points="280,370 620,340 600,680 310,630" fill="#DFE6F0"></polygon>
+<polygon points="620,340 930,380 890,630 600,680" fill="#D6DFEB"></polygon>
+<polygon points="930,380 1140,330 890,630" fill="#C6D2E3"></polygon>
+<g fill="none" stroke="#C3B190" stroke-width="16" stroke-linecap="round" opacity=".55"><path d="M600 410 L 268 462"></path><path d="M600 410 L 852 452"></path><path d="M600 410 L 600 600"></path></g>
+<polygon points="470,400 600,335 730,400 600,465" fill="#F5F8FC"></polygon>
+<use href="#pin" x="120" y="250" width="40" height="52"></use>
+<use href="#pin" x="150" y="470" width="40" height="52"></use>
+<use href="#pin" x="1030" y="240" width="40" height="52"></use>
+<use href="#pin" x="1060" y="470" width="40" height="52"></use>
+<use href="#pin" x="400" y="170" width="40" height="52"></use>
+<use href="#pin" x="770" y="160" width="40" height="52"></use>
+<use href="#pin" x="430" y="560" width="40" height="52"></use>
+<use href="#pin" x="960" y="560" width="40" height="52"></use>
+<use href="#pin" x="230" y="200" width="40" height="52"></use>
+
+<polygon points="210,430 300,475 300,405 210,360" fill="#F1E4C8"></polygon>
+<polygon points="300,475 390,430 390,360 300,405" fill="#D5C29A"></polygon>
+<polygon points="210,360 300,315 300,290" fill="#8E0E24"></polygon>
+<polygon points="300,315 390,360 300,290" fill="#A3122B"></polygon>
+<polygon points="210,360 300,405 300,290" fill="#B3122E"></polygon>
+<polygon points="300,405 390,360 300,290" fill="#7E0C20"></polygon>
+<polygon points="300,290 258,336 300,356 342,336" fill="#F4F7FB"></polygon>
+<polygon points="259,455 277,464 277,432 259,423" fill="#0B1D3A"></polygon>
+<polygon points="332,434 354,423 354,398 332,409" fill="#D4A017"></polygon>
+<polygon points="362,419 380,410 380,386 362,395" fill="#D4A017"></polygon>
+
+<polygon points="800,440 900,490 900,400 800,350" fill="#2A3B5C"></polygon>
+<polygon points="900,490 1000,440 1000,350 900,400" fill="#1B2A47"></polygon>
+<polygon points="800,350 900,400 1000,350 900,300" fill="#F4F7FB"></polygon>
+<polygon points="800,350 900,400 900,392 808,346" fill="#C9D3E2"></polygon>
+<polygon points="838,461 866,475 866,430 838,416" fill="#D4A017"></polygon>
+<circle cx="852" cy="440" r="4" fill="#0B1D3A"></circle>
+<polygon points="850,442 854,444 854,454 850,452" fill="#0B1D3A"></polygon>
+<polygon points="928,446 940,440 940,410 928,416" fill="#D4A017" opacity=".85"></polygon>
+<polygon points="958,431 970,425 970,395 958,401" fill="#D4A017" opacity=".85"></polygon>
+
+<polygon points="540,580 620,620 620,560 540,520" fill="#EADCBF"></polygon>
+<polygon points="620,620 700,580 700,520 620,560" fill="#CBB385"></polygon>
+<polygon points="540,520 620,480 620,468" fill="#0B4229"></polygon>
+<polygon points="620,480 700,520 620,468" fill="#13603B"></polygon>
+<polygon points="540,520 620,560 620,468" fill="#1E6B45"></polygon>
+<polygon points="620,560 700,520 620,468" fill="#0F5132"></polygon>
+<polygon points="620,468 586,505 620,520 654,505" fill="#F4F7FB"></polygon>
+<polygon points="562,566 590,580 590,560 562,546" fill="#FFF8E7" stroke="#B3122E" stroke-width="2"></polygon>
+<polyline points="562,546 576,566 590,560" fill="none" stroke="#B3122E" stroke-width="2"></polyline>
+<polygon points="718,612 730,606 730,584 718,590" fill="#B3122E"></polygon>
+<polygon points="718,590 730,584 724,580 712,586" fill="#8E0E24"></polygon>
+
+<polygon points="590,388 610,388 610,404 600,409 590,404" fill="#6B4423"></polygon>
+<polygon points="600,232 505,360 600,390" fill="#1E6B45"></polygon>
+<polygon points="600,232 600,390 695,360" fill="#0F5132"></polygon>
+<polygon points="600,166 528,282 600,304" fill="#1E6B45"></polygon>
+<polygon points="600,166 600,304 672,282" fill="#0F5132"></polygon>
+<polygon points="600,110 550,212 600,228" fill="#1E6B45"></polygon>
+<polygon points="600,110 600,228 650,212" fill="#0F5132"></polygon>
+<polygon points="600,110 584,140 600,146 616,140" fill="#F4F7FB"></polygon>
+<polygon points="600,90 604,100 615,100 606,107 609,118 600,111 591,118 594,107 585,100 596,100" fill="#D4A017"></polygon>
+<g fill="#D4A017"><circle cx="560" cy="335" r="5"></circle><circle cx="640" cy="350" r="5"></circle><circle cx="575" cy="262" r="4"></circle><circle cx="628" cy="196" r="4"></circle></g>
+<g fill="#B3122E"><circle cx="612" cy="320" r="5"></circle><circle cx="548" cy="275" r="4"></circle><circle cx="640" cy="270" r="4"></circle><circle cx="582" cy="205" r="4"></circle></g>
+</svg>

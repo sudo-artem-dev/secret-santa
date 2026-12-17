@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // App 100 % dynamique (session par cookie) : pas de cacheComponents
   turbopack: {
     rules: {
       "*.css": {

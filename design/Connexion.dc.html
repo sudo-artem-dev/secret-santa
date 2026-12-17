@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<title>Connexion et inscription</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rouge:#B3122E;--rouge-f:#8E0E24;--sapin:#0F5132;--sapin-c:#E3EFE7;--or:#D4A017;--or-c:#FBF0CF;--creme:#FFF8E7;--papier:#FFFDF7;--nuit:#0B1D3A;--nuit-2:#13294F;--encre:#1B2433;--gris:#5B6474;--ligne:#E6D9BD;--kraft:#C9A578}
+*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--encre);font-family:'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--rouge)}a:hover{color:var(--rouge-f)}h1,h2,h3,p{margin:0}
+.hand{font-family:'Caveat',cursive;font-weight:700;letter-spacing:.2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:600 15px/1 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn-p{background:var(--rouge);color:#fff}.btn-p:hover{background:var(--rouge-f);color:#fff}
+.btn-g{background:transparent;color:var(--encre);border-color:#D3C3A0}.btn-g:hover{background:#F3E8CF;color:var(--encre)}
+.btn-n{background:transparent;color:var(--creme);border-color:rgba(255,248,231,.35)}.btn-n:hover{background:rgba(255,248,231,.1);color:var(--creme)}
+.btn-o{background:var(--or);color:var(--nuit)}.btn-o:hover{background:#E3B22A;color:var(--nuit)}
+.btn:active{transform:translateY(1px)}.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.field{width:100%;min-height:44px;padding:10px 14px;border:1px solid #D3C3A0;border-radius:8px;background:#fff;font:400 15px/1.4 'Instrument Sans',sans-serif;color:var(--encre);transition:border-color .15s,box-shadow .15s}.field:hover{border-color:#B09A70}.field:focus{outline:none;border-color:var(--nuit);box-shadow:0 0 0 3px rgba(212,160,23,.35)}.field[aria-invalid=true]{border-color:var(--rouge)}
+.nav{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;color:var(--gris);text-decoration:none;font-weight:500;font-size:15px}.nav:hover{color:var(--encre);background:#F3E8CF}.nav.on{color:var(--encre);background:#F0E2C3}
+.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:8px}.hint{font-size:13px;color:var(--gris);margin-top:6px}
+.kraft{background-color:#C9A578;background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.06) 0 2px,transparent 2px 7px),repeating-linear-gradient(23deg,rgba(90,55,20,.07) 0 1px,transparent 1px 5px)}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(2.5px 2.5px at 60px 200px,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 300px 140px,rgba(255,255,255,.7) 50%,transparent 51%);background-size:240px 240px,240px 240px,380px 380px,380px 380px;animation:snow 22s linear infinite}
+@keyframes snow{to{background-position:30px 240px,30px 240px,-40px 380px,-40px 380px}}
+.row:hover{background:#FBF3E0}.ibtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:var(--encre);cursor:pointer}.ibtn:hover{background:#F3E8CF}.av{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;border-radius:50%;font:600 13px 'Instrument Sans',sans-serif;color:#FFF8E7}.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D3C3A0;background:#fff;font:500 15px 'Instrument Sans',sans-serif;color:var(--encre);cursor:pointer}.chip:hover{border-color:#B09A70}.chip.on{background:var(--nuit);border-color:var(--nuit);color:var(--creme)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tab{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;font:600 15px 'Instrument Sans',sans-serif;color:#5B6474;cursor:pointer}.tab:hover{color:#1B2433}.tab.on{background:#fff;color:#1B2433;box-shadow:0 1px 2px rgba(11,29,58,.12)}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:rot .7s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #FFF8E7">
+<aside style="position: relative; flex: 1 1 480px; min-height: 360px; background: #0B1D3A; color: #FFF8E7; overflow: hidden; padding: 40px 56px; display: flex; flex-direction: column">
+<div class="snow" aria-hidden="true"></div>
+<a href="Main.dc.html" style="position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFF8E7">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="10" width="26" height="19" rx="3" fill="#B3122E"></rect><rect x="14" y="10" width="4" height="19" fill="#D4A017"></rect><rect x="3" y="15" width="26" height="3" fill="#D4A017"></rect><path d="M16 10c-2-5-8-6-8-2 0 2 4 2 8 2zm0 0c2-5 8-6 8-2 0 2-4 2-8 2z" fill="none" stroke="#D4A017" stroke-width="2"></path></svg>
+<span class="hand" style="font-size: 30px; line-height: 1">Super Secret Santa</span>
+</a>
+<div style="position: relative; margin: auto 0; padding: 48px 0; max-width: 460px">
+<div class="kraft" style="position: relative; width: 300px; padding: 28px 28px 24px 44px; border-radius: 6px; transform: rotate(-3deg); color: #2B1D0E">
+<span aria-hidden="true" style="position: absolute; left: 16px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #0B1D3A; box-shadow: inset 0 0 0 2px #A88556"></span>
+<span aria-hidden="true" style="position: absolute; left: -64px; top: 50%; width: 76px; height: 2px; background: #D4A017"></span>
+<p style="font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase">À ouvrir le 24 décembre</p>
+<p class="hand" style="font-size: 40px; line-height: 1.05; margin-top: 6px">De : ???<br>Pour : toi</p>
+</div>
+<h1 class="hand" style="font-size: 56px; line-height: 1.02; margin-top: 48px">Qui sera ton père Noël&#160;?</h1>
+<p style="font-size: 17px; line-height: 1.6; color: #C9D3E3; margin-top: 14px">Le tirage désigne qui offre à qui. Chaque père Noël cache son nom derrière une énigme : à toi de la résoudre pour lever le mystère.</p>
+</div>
+<p style="position: relative; font-size: 13px; color: #9AA8C0">Gratuit · Sans publicité · Tes données restent dans ta famille</p>
+</aside>
+
+<main style="flex: 1 1 520px; display: flex; align-items: center; justify-content: center; padding: 56px 24px">
+<div style="width: 100%; max-width: 420px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #E3EFE7; color: #0F5132; font-size: 14px; line-height: 1.45">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+<span>Josette t’a invité·e dans la <b>famille Martin</b>. Crée ton compte pour la rejoindre.</span>
+</div>
+
+<div role="tablist" aria-label="Mode d’accès" style="display: flex; gap: 4px; margin-top: 32px; padding: 4px; border-radius: 999px; background: #F0E2C3">
+<button role="tab" aria-selected="{{loginSel}}" onClick="{{toLogin}}" class="tab {{loginCls}}">Connexion</button>
+<button role="tab" aria-selected="{{signSel}}" onClick="{{toSign}}" class="tab {{signCls}}">Inscription</button>
+</div>
+
+<h2 style="font-size: 28px; font-weight: 700; letter-spacing: -.4px; margin-top: 32px">{{heading}}</h2>
+<p style="font-size: 15px; color: #5B6474; margin-top: 6px">{{sub}}</p>
+
+<form style="display: flex; flex-direction: column; gap: 20px; margin-top: 28px" onSubmit="{{submit}}">
+<sc-if value="{{isSign}}" hint-placeholder-val="{{ false }}">
+<div><label class="lbl" for="prenom">Prénom</label><input class="field" id="prenom" autoComplete="given-name" defaultValue="Chloé"></div>
+</sc-if>
+<div><label class="lbl" for="mail">Adresse e-mail</label><input class="field" id="mail" type="email" autoComplete="email" placeholder="prenom@exemple.fr" defaultValue="chloe.martin@exemple.fr"></div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><label class="lbl" for="mdp">Mot de passe</label><sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}"><a href="#" style="font-size: 13px; font-weight: 500">Mot de passe oublié&#160;?</a></sc-if></div>
+<input class="field" id="mdp" type="password" autoComplete="current-password" defaultValue="sapin2026" aria-invalid="{{pwInvalid}}" aria-describedby="mdp-msg">
+<sc-if value="{{pwInvalid}}" hint-placeholder-val="{{ false }}"><p id="mdp-msg" class="hint" style="color: #B3122E; display: flex; gap: 6px; align-items: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16v.01"></path></svg>Mot de passe incorrect. Il te reste 4 essais.</p></sc-if>
+<sc-if value="{{isSign}}" hint-placeholder-val="{{ false }}"><p class="hint">8 caractères minimum, dont un chiffre.</p></sc-if>
+</div>
+<button type="submit" class="btn btn-p" style="width: 100%; margin-top: 4px" aria-disabled="{{loading}}">
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span></sc-if>{{cta}}</button>
+</form>
+
+<div style="display: flex; align-items: center; gap: 12px; margin: 24px 0; color: #5B6474; font-size: 13px"><span style="flex: 1; height: 1px; background: #E6D9BD"></span>ou<span style="flex: 1; height: 1px; background: #E6D9BD"></span></div>
+<button class="btn btn-g" style="width: 100%"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Recevoir un lien de connexion par e-mail</button>
+<p style="font-size: 13px; color: #5B6474; line-height: 1.5; margin-top: 24px; text-align: center">En continuant, tu acceptes les <a href="#">conditions</a> et la <a href="#">politique de confidentialité</a>.</p>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'login', loading: false, tries: 0 }; }
+  renderVals() {
+    const s = this.state, login = s.mode === 'login';
+    return {
+      isLogin: login, isSign: !login,
+      loginSel: login ? 'true' : 'false', signSel: login ? 'false' : 'true',
+      loginCls: login ? 'on' : '', signCls: login ? '' : 'on',
+      heading: login ? 'Bon retour au village' : 'Rejoins le village',
+      sub: login ? 'Connecte-toi pour retrouver tes familles et tes énigmes.' : 'Deux minutes, et tu pourras participer au tirage.',
+      cta: s.loading ? 'Connexion…' : (login ? 'Se connecter' : 'Créer mon compte'),
+      loading: s.loading ? 'true' : 'false', isLoading: s.loading,
+      pwInvalid: login && s.tries > 0 && !s.loading,
+      toLogin: () => this.setState({ mode: 'login', tries: 0 }),
+      toSign: () => this.setState({ mode: 'sign', tries: 0 }),
+      submit: (e) => { e.preventDefault(); if (s.loading) return; this.setState({ loading: true }); setTimeout(() => this.setState({ loading: false, tries: s.tries + 1 }), 1100); }
+    };
+  }
+}
+</script>
+</body>
+</html>
