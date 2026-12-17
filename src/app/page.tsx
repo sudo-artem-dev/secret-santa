@@ -32,7 +32,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
   const base = fam ? `/familles/${fam.id}` : user ? "/familles" : "/connexion";
   const spots = {
     maison: { href: user ? "/familles" : "/connexion", title: "Ma maison", sub: user ? "Mes familles" : "Se connecter" },
-    sapin: { href: base, title: "Le grand sapin", sub: fam ? `${lit} boule${lit > 1 ? "s" : ""} sur ${fam._count.members} allumée${lit > 1 ? "s" : ""}` : "Le grand sapin" },
+    sapin: { href: base, title: "Le grand sapin", sub: fam ? `${lit} / ${fam._count.members} boules allumées` : "Le grand sapin" },
     escape: { href: fam ? `${base}/resoudre` : base, title: "La salle d’escape", sub: escape.sub, hot: escape.hot },
     poste: { href: fam ? `${base}/enigme` : base, title: "La poste", sub: poste.sub },
   };
