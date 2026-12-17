@@ -49,6 +49,10 @@ Autres : jean, anne, louis, ines, marc, sophie, alain `@demo.fr`.
 - Le tirage (`Assignment`) et les refus (`Exclusion`) ne sont jamais envoyés au navigateur ; le nom du destinataire n’est chargé que quand la révélation est autorisée côté serveur.
 - Les requêtes Prisma des pages utilisent des `select` explicites (jamais `solutionHash`), `lib/riddle.ts` et `lib/db.ts` sont `server-only`.
 
+## Village 3D
+
+L’accueil affiche un village 3D (React Three Fiber) construit avec les modèles CC0 du **Holiday Kit de Kenney** : la maison, le grand sapin (une boule s’allume par énigme résolue), la salle d’escape (qui sautille quand une énigme t’attend) et la poste. Clique sur un bâtiment ou son étiquette pour y entrer. Bouton **3D / 2D** pour basculer, et repli automatique sur le village 2D si WebGL n’est pas disponible. À la révélation, le cadeau 3D s’ouvre et son couvercle s’envole. Voir `CREDITS.md`.
+
 ## Œufs de Noël
 
 - Code Konami (↑↑↓↓←→←→BA) : un traîneau traverse l’écran.

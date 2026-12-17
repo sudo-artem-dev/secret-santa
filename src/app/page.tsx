@@ -6,6 +6,7 @@ import { countdown } from "@/lib/format";
 import { GiftLogo } from "@/components/Logo";
 import { logout } from "@/app/actions/auth";
 import Village from "@/components/Village";
+import VillageView from "@/components/village3d/VillageView";
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ f?: string }> }) {
   const { f } = await searchParams;
@@ -29,6 +30,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
   }
   const lit = fam ? fam.riddles.filter((r) => r.solvedAt).length : 0;
   const base = fam ? `/familles/${fam.id}` : user ? "/familles" : "/connexion";
+  const spots = {
+    maison: { href: user ? "/familles" : "/connexion", title: "Ma maison", sub: user ? "Mes familles" : "Se connecter" },
+    sapin: { href: base, title: "Le grand sapin", sub: fam ? `${lit} boule${lit > 1 ? "s" : ""} sur ${fam._count.members} allumée${lit > 1 ? "s" : ""}` : "Le grand sapin" },
+    escape: { href: fam ? `${base}/resoudre` : base, title: "La salle d’escape", sub: escape.sub, hot: escape.hot },
+    poste: { href: fam ? `${base}/enigme` : base, title: "La poste", sub: poste.sub },
+  };
 
   return (
     <div className="relative min-h-screen overflow-hidden" style={{ background: "#0B1D3A", color: "#FFF8E7" }}>
@@ -76,14 +83,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
           )}
           {!user && <Link className="btn btn-o" href="/connexion?mode=inscription">Créer mon compte</Link>}
         </div>
-        <Village
-          spots={{
-            maison: { href: user ? "/familles" : "/connexion", sub: user ? "Mes familles" : "Se connecter" },
-            sapin: { href: base, sub: fam ? `${lit} boule${lit > 1 ? "s" : ""} sur ${fam._count.members} allumée${lit > 1 ? "s" : ""}` : "Le grand sapin" },
-            escape: { href: fam ? `${base}/resoudre` : base, sub: escape.sub, hot: escape.hot },
-            poste: { href: fam ? `${base}/enigme` : base, sub: poste.sub },
-          }}
-        />
+        <VillageView spots={spots} total={fam?._count.members ?? 6} lit={lit}>
+          <Village spots={spots} />
+        </VillageView>
       </main>
     </div>
   );
