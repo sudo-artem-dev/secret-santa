@@ -16,7 +16,8 @@ export default async function Header({ active }: { active?: "familles" | "villag
         {user && (
           <nav aria-label="Navigation principale" className="flex flex-1 gap-1">
             <Link className={`nav ${active === "familles" ? "on" : ""}`} href="/familles">Mes familles</Link>
-            <Link className={`nav ${active === "village" ? "on" : ""}`} href="/">Village</Link>
+            <Link className={`nav ${active === "village" ? "on" : ""}`} href="/">Accueil</Link>
+            <Link className="nav" href="/village" style={{ color: "#B3122E", fontWeight: 600 }}>Village 3D</Link>
             {user.isAdmin && <Link className={`nav ${active === "admin" ? "on" : ""}`} href="/admin">Administration</Link>}
           </nav>
         )}

@@ -76,3 +76,8 @@ body{min-height:100vh}
 .snowfall{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 .snowfall i{position:absolute;top:-10px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 2px rgba(11,29,58,.25)}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+
+/* Pages ouvertes depuis une borne du village 3D (iframe) : sans en-tête ni neige décorative */
+html.embed header,html.embed .snowfall{display:none!important}
+html.embed body{background:var(--creme)}
+html.in-game .snowfall,html.in-game nextjs-portal{display:none!important}

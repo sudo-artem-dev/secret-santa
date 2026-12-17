@@ -15,7 +15,7 @@ export default function EasterEggs() {
       const t = e.target as HTMLElement;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
       seq = [...seq, e.key.length === 1 ? e.key.toLowerCase() : e.key].slice(-KONAMI.length);
-      if (seq.join() === KONAMI.join()) { setSleigh((s) => s + 1); seq = []; }
+      if (seq.join() === KONAMI.join()) { setSleigh((s) => s + 1); seq = []; window.dispatchEvent(new Event("sss:sleigh")); }
       typed = (typed + (e.key.length === 1 ? e.key.toLowerCase() : "")).slice(-6);
       if (typed === "hohoho") { setHo(true); setTimeout(() => setHo(false), 3500); }
     };

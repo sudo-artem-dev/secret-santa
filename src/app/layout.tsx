@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${caveat.variable} ${instrument.variable}`}>
+    <html lang="fr" className={`${caveat.variable} ${instrument.variable}`} suppressHydrationWarning>
       <body>
         {children}
         <Snow />

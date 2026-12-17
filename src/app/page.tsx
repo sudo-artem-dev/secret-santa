@@ -1,4 +1,4 @@
-import { LayoutList, Clock } from "lucide-react";
+import { LayoutList, Clock, Footprints } from "lucide-react";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -44,6 +44,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
         <Link href="/" className="mr-auto flex items-center gap-2.5" style={{ textDecoration: "none", color: "#FFF8E7" }}>
           <GiftLogo size={32} /><span className="hand" style={{ fontSize: 30, lineHeight: 1 }}>Super Secret Santa</span>
         </Link>
+        {user && <Link className="btn btn-o" href="/village"><Footprints className="i" aria-hidden="true" />Entrer dans le village 3D</Link>}
         <Link className="btn btn-n" href={user ? "/familles" : "/connexion"}><LayoutList className="i" aria-hidden="true" />Mode classique</Link>
         {user ? (
           <form action={logout}><button className="btn btn-n">Déconnexion</button></form>
@@ -82,6 +83,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ f
             </div>
           )}
           {!user && <Link className="btn btn-o" href="/connexion?mode=inscription">Créer mon compte</Link>}
+          {user && (
+            <Link className="btn btn-o" href="/village" style={{ minHeight: 56, fontSize: 17, padding: "0 28px" }}>
+              <Footprints className="i" aria-hidden="true" />Explorer le village à la première personne
+            </Link>
+          )}
         </div>
         <VillageView spots={spots} total={fam?._count.members ?? 6} lit={lit}>
           <Village spots={spots} />
