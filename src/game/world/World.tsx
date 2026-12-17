@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Sparkles, Stars } from "@react-three/drei";
 import * as THREE from "three";
@@ -9,7 +9,7 @@ import { playerPose } from "../engine/CameraController";
 import { useGameState } from "../engine/GameState";
 import { QUALITY } from "../engine/QualityManager";
 import {
-  BUILDINGS, CELL, OUTDOOR, STATIONS, TREE_R, buildingColliders, doorstep, halfDepth, stationWorld, toWorld,
+  BUILDINGS, CELL, LANTERNS, OUTDOOR, STATIONS, TREE_R, buildingColliders, doorstep, halfDepth, stationWorld, toWorld,
   type BuildingDef, type StationId,
 } from "./layout";
 import type { WorldData } from "./types";
@@ -150,8 +150,8 @@ function MaisonInterior({ isAdmin }: { isAdmin: boolean }) {
         <Model name="computerScreen" center scale={F} position={[0, 0, -0.18]} />
         <Model name="computerKeyboard" center scale={F} position={[0, 0, 0.12]} />
       </Desk>
-      <Model name="chairDesk" center scale={F} position={[1.4, 0, -3.7]} rotation={[0, Math.PI, 0]} />
-      <Model name="chairDesk" center scale={F} position={[-1.3, 0, -3.7]} rotation={[0, Math.PI, 0]} />
+      <Model name="chairDesk" center scale={F} position={[1.4, 0, -3.7]} />
+      <Model name="chairDesk" center scale={F} position={[-1.3, 0, -3.7]} />
       <Highlight at={st("registre")} y={1.45} />
       <Highlight at={st("ordinateur")} y={1.6} />
       {/* console d'administration contre le mur gauche */}
@@ -178,10 +178,10 @@ function FamilleInterior({ members }: { members: number }) {
       <Model name="rugRound" center scale={F * 1.3} position={[0, 0.03, -1.2]} />
       <group position={[st("bureau")[0], 0, st("bureau")[1]]}>
         <Model name="tableCloth" center scale={F} />
-        <Model name="laptop" center scale={F} position={[0, 0.33 * F, 0]} rotation={[0, Math.PI, 0]} />
+        <Model name="laptop" center scale={F} position={[0, 0.33 * F, 0]} />
       </group>
-      <Model name="chairDesk" center scale={F} position={[-0.9, 0, -2.3]} rotation={[0, Math.PI, 0]} />
-      <Model name="chairDesk" center scale={F} position={[0.9, 0, -2.3]} rotation={[0, Math.PI, 0]} />
+      <Model name="chairDesk" center scale={F} position={[-0.9, 0, -2.3]} />
+      <Model name="chairDesk" center scale={F} position={[0.9, 0, -2.3]} />
       <Highlight at={st("bureau")} y={1.45} />
       {/* une chaussette par membre, accrochée au mur du fond */}
       {Array.from({ length: n }, (_, i) => (
@@ -215,9 +215,23 @@ function ToyTrain({ r = 0.9, at = [0, 0] as [number, number], scale = 1.6 }) {
   return (
     <group position={[at[0], 0.02, at[1]]}>
       <group ref={ref}>
-        <Model name="train-locomotive" scale={scale} position={[r, 0, 0]} rotation={[0, Math.PI / 2, 0]} />
-        <Model name="train-wagon" scale={scale} position={[r * Math.cos(0.75), 0, r * Math.sin(0.75)]} rotation={[0, Math.PI / 2 - 0.75, 0]} />
+        <Model name="train-locomotive" scale={scale} position={[r, 0, 0]} rotation={[0, -Math.PI / 2, 0]} />
+        <Model name="train-wagon" scale={scale} position={[r * Math.cos(0.75), 0, -r * Math.sin(0.75)]} rotation={[0, -Math.PI / 2 + 0.75, 0]} />
       </group>
+    </group>
+  );
+}
+
+/** Radio de l'atelier : joue « Vive le vent » quand on l'allume */
+function Radio() {
+  const on = useGameState((st) => !!st.toggles.radio);
+  const at = STATIONS.radio.at;
+  return (
+    <group position={[at[0], 0, at[1]]} rotation={[0, -Q, 0]}>
+      <Model name="sideTable" center scale={F} />
+      <Model name="radio" center scale={F * 1.2} position={[0, 0.38 * F, 0]} />
+      <pointLight position={[0, 1.4, 0.4]} color="#ffd36b" intensity={on ? 3 : 0} distance={3} decay={2} />
+      {on && <Sparkles count={14} scale={[0.8, 0.8, 0.8]} position={[0, 1.4, 0]} size={6} color="#ffd36b" speed={1.2} />}
     </group>
   );
 }
@@ -229,8 +243,8 @@ function AtelierInterior() {
         <Model name="table" center scale={F * 1.3} />
         <Model name="cardboardBoxOpen" center scale={F * 0.9} position={[-0.5, 0.33 * F * 1.3, 0]} />
         <Model name="present-a-rectangle" scale={1.3} position={[0.35, 0.33 * F * 1.3, 0.1]} />
-        <Model name="radio" center scale={F * 0.8} position={[0.6, 0.33 * F * 1.3, -0.25]} />
       </group>
+      <Radio />
       <Highlight at={st("etabli")} y={1.6} />
       <Bobbing position={[st("lutin")[0], 0, st("lutin")[1]]} rotation={[0, 0.7, 0]}><Model name="gingerbread-man" scale={3.6} /></Bobbing>
       <Bobbing position={[1.9, 0, -0.8]} rotation={[0, -0.9, 0]} speed={4}><Model name="gingerbread-woman" scale={3.4} /></Bobbing>
@@ -253,7 +267,7 @@ function EscapeInterior({ hot }: { hot: boolean }) {
         <Model name="televisionVintage" center scale={F} position={[0, 0, -0.1]} />
         <Model name="computerKeyboard" center scale={F} position={[0, 0, 0.22]} />
       </Desk>
-      <Model name="chairDesk" center scale={F} position={[0, 0, -2.3]} rotation={[0, Math.PI, 0]} />
+      <Model name="chairDesk" center scale={F} position={[0, 0, -2.3]} />
       <Highlight at={st("terminal")} y={1.75} color={hot ? C.rouge : C.or} hot={hot} />
       <pointLight position={[0, 1.8, -2.8]} color={hot ? "#ff3b4f" : "#7fb3ff"} intensity={6} distance={5} decay={2} />
       <Model name="bookcaseClosedWide" center scale={F} position={[-2.35, 0, 0]} rotation={[0, Q, 0]} />
@@ -289,6 +303,7 @@ function PosteInterior({ revealed }: { revealed: boolean }) {
 
 function GrandSapin({ total, lit }: { total: number; lit: number }) {
   const S = 4.4, H = 2.29 * S, R0 = 0.66 * S;
+  const on = useGameState((st) => !!st.toggles.sapin);
   const balls = useMemo(() => {
     const n = Math.max(total, 1);
     return Array.from({ length: n }, (_, i) => {
@@ -301,19 +316,56 @@ function GrandSapin({ total, lit }: { total: number; lit: number }) {
   return (
     <group>
       <Model name="tree-decorated-snow" scale={S} />
+      {/* une boule d'or par énigme résolue dans la famille */}
       {balls.map((p, i) => (
         <mesh key={i} position={p}>
           <sphereGeometry args={[0.22, 16, 16]} />
           <meshStandardMaterial color={i < lit ? "#F1CF6A" : "#5a0a18"} emissive={i < lit ? C.or : "#000"} emissiveIntensity={i < lit ? 3 : 0} roughness={0.3} />
         </mesh>
       ))}
-      <pointLight position={[0, H + 0.3, 0]} color="#FFD36B" intensity={18} distance={16} decay={2} />
-      <pointLight position={[0, 2, 3]} color="#FFB45A" intensity={8} distance={10} decay={2} />
-      <Sparkles count={40} scale={[5, H, 5]} position={[0, H / 2, 0]} size={4} color={C.or} speed={0.3} />
+      <Garland on={on} H={H} R0={R0} />
+      <pointLight position={[0, H + 0.3, 0]} color="#FFD36B" intensity={on ? 30 : 2} distance={18} decay={2} />
+      <pointLight position={[0, 2.5, 3]} color="#FFB45A" intensity={on ? 14 : 3} distance={12} decay={2} />
+      {on && <Sparkles count={60} scale={[6, H, 6]} position={[0, H / 2, 0]} size={5} color={C.or} speed={0.4} />}
       {[0, 1.3, 2.6, 3.9, 5.2].map((a, i) => (
         <Model key={i} name={(["present-a-cube", "present-b-round", "present-a-rectangle", "present-b-cube", "present-a-round"] as const)[i]} scale={2} position={[Math.cos(a) * 2.9, 0, Math.sin(a) * 2.9]} rotation={[0, a, 0]} />
       ))}
     </group>
+  );
+}
+
+/** Guirlande lumineuse en spirale (InstancedMesh) qui scintille quand le sapin est allumé */
+function Garland({ on, H, R0 }: { on: boolean; H: number; R0: number }) {
+  const N = 90;
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const palette = useMemo(() => ["#ff4d5e", "#ffd36b", "#5fd38a", "#6fb6ff", "#ffffff"].map((c) => new THREE.Color(c)), []);
+  const dim = useMemo(() => new THREE.Color("#3a3a3a"), []);
+  const tmp = useMemo(() => new THREE.Color(), []);
+  useLayoutEffect(() => {
+    const m = ref.current; if (!m) return;
+    const o = new THREE.Object3D();
+    for (let i = 0; i < N; i++) {
+      const k = i / N, y = 0.9 + k * (H * 0.78), r = R0 * (1 - y / H) + 0.22, a = k * Math.PI * 2 * 6.5;
+      o.position.set(Math.cos(a) * r, y, Math.sin(a) * r); o.updateMatrix();
+      m.setMatrixAt(i, o.matrix); m.setColorAt(i, dim);
+    }
+    m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  }, [H, R0, dim]);
+  useFrame(({ clock }) => {
+    const m = ref.current; if (!m) return;
+    const t = clock.elapsedTime;
+    for (let i = 0; i < N; i++) {
+      if (!on) { m.setColorAt(i, dim); continue; }
+      const tw = 0.55 + 0.45 * Math.max(0, Math.sin(t * 3 + i * 1.7));
+      m.setColorAt(i, tmp.copy(palette[i % palette.length]).multiplyScalar(tw * 2.2));
+    }
+    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  });
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, N]}>
+      <sphereGeometry args={[0.1, 8, 8]} />
+      <meshBasicMaterial toneMapped={false} />
+    </instancedMesh>
   );
 }
 
@@ -332,8 +384,9 @@ function TreeTrain() {
       <InstancedModel name="trainset-rail-straight" transforms={rails} castShadow={false} />
       <group ref={ref}>
         {cars.map((c, i) => {
-          const a = -i * 0.36;
-          return <Model key={i} name={c} scale={2.4} position={[Math.cos(a) * R, 0.02, -Math.sin(a) * R]} rotation={[0, Math.PI / 2 + a, 0]} />;
+          // le groupe tourne dans le sens des angles croissants : la locomotive (avant = +x du modèle) ouvre la marche
+          const th = -i * 0.36;
+          return <Model key={i} name={c} scale={2.4} position={[Math.cos(th) * R, 0.02, Math.sin(th) * R]} rotation={[0, -Math.PI / 2 - th, 0]} />;
         })}
       </group>
     </group>
@@ -347,7 +400,7 @@ function WanderingReindeer() {
     if (!ref.current) return;
     const t = clock.elapsedTime * 0.12, R = 9.5;
     ref.current.position.set(Math.cos(t) * R, Math.abs(Math.sin(clock.elapsedTime * 5)) * 0.05, Math.sin(t) * R);
-    ref.current.rotation.y = -t + Math.PI;
+    ref.current.rotation.y = -t; // le modèle regarde vers +z : on l'aligne sur sa trajectoire
   });
   return <group ref={ref}><Model name="reindeer" scale={1.8} /></group>;
 }
@@ -369,12 +422,12 @@ function SkySleigh() {
     ref.current.visible = k < 1;
     const a = -Math.PI / 2 + k * Math.PI * 1.4;
     ref.current.position.set(playerPose.x + Math.cos(a) * 22, 14 + Math.sin(k * Math.PI) * 4, playerPose.z + Math.sin(a) * 22);
-    ref.current.rotation.y = -a;
+    ref.current.rotation.y = Math.PI - a; // l'attelage avance vers −z local
   });
   if (!run) return null;
   return (
     <group ref={ref}>
-      {[0, 1, 2].map((i) => <Model key={i} name="reindeer" scale={2} position={[0, 0, -3 - i * 2]} />)}
+      {[0, 1, 2].map((i) => <Model key={i} name="reindeer" scale={2} position={[0, 0, -3 - i * 2]} rotation={[0, Math.PI, 0]} />)}
       <Model name="sled" scale={3} position={[0, 0, 2]} />
       <Sparkles count={60} scale={[3, 2, 12]} size={6} color={C.or} speed={1} />
     </group>
@@ -448,25 +501,30 @@ function Forest({ count }: { count: number }) {
   return <>{Object.entries(sets).map(([n, t]) => <InstancedModel key={n} name={n as ModelName} transforms={t} />)}</>;
 }
 
-/** Lanternes le long des chemins (une lumière sur deux, pour limiter le coût) */
-function lanternSpots() {
-  return BUILDINGS.map((b) => {
-    const d = doorstep(b, 1.2), ang = Math.atan2(d[1], d[0]);
-    const m: [number, number] = [(d[0] + Math.cos(ang) * 7.8) / 2, (d[1] + Math.sin(ang) * 7.8) / 2];
-    return [m[0] - Math.sin(ang) * 1.6, m[1] + Math.cos(ang) * 1.6] as [number, number];
-  });
-}
-
+/** Lampadaires des chemins : chacun s'allume / s'éteint avec E (la lumière reste montée, seule l'intensité change,
+ *  pour éviter de recompiler les shaders à chaque bascule) */
 function Lanterns() {
-  const spots = useMemo(() => lanternSpots(), []);
+  const toggles = useGameState((s) => s.toggles);
   return (
     <>
-      {spots.map(([x, z], i) => (
-        <group key={i} position={[x, 0, z]}>
-          <Model name="lantern" scale={2.4} />
-          {i % 2 === 0 && <pointLight position={[0, 1.6, 0]} color="#FFB45A" intensity={5} distance={7} decay={2} />}
-        </group>
-      ))}
+      {LANTERNS.map(([x, z], i) => {
+        const on = !!toggles[`lampe-${i}`];
+        return (
+          <group key={i} position={[x, 0, z]}>
+            <Model name="lantern" scale={1.8} />
+            {/* halo lumineux autour de la tête du lampadaire quand il est allumé */}
+            <mesh position={[0, 2.6, 0]} visible={on}>
+              <sphereGeometry args={[0.55, 16, 16]} />
+              <meshBasicMaterial color="#FFC46B" transparent opacity={0.2} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+            </mesh>
+            <mesh position={[0, 2.6, 0]} visible={on}>
+              <sphereGeometry args={[0.3, 16, 16]} />
+              <meshBasicMaterial color="#FFE7B0" transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+            </mesh>
+            <pointLight position={[0, 2.3, 0]} color="#FFB45A" intensity={on ? 16 : 0} distance={10} decay={2} />
+          </group>
+        );
+      })}
     </>
   );
 }
@@ -501,7 +559,7 @@ export function registerColliders(members: number) {
     const [x, z] = stationWorld(id);
     collisions.addCircle({ x, z, r: id === "majordome" || id === "lutin" ? 0.35 : 0.75 });
   }
-  lanternSpots().forEach(([x, z]) => collisions.addCircle({ x, z, r: 0.3 }));
+  LANTERNS.forEach(([x, z]) => collisions.addCircle({ x, z, r: 0.3 }));
   BUILDINGS.forEach((b) => [-1.3, 1.3].forEach((dx) => { const [x, z] = toWorld(b, CELL / 2 + dx, halfDepth(b) + 0.8); collisions.addCircle({ x, z, r: 0.3 }); }));
   collisions.addCircle({ x: OUTDOOR.bonhomme[0], z: OUTDOOR.bonhomme[1], r: 0.9 });
   collisions.addCircle({ x: OUTDOOR.guide[0], z: OUTDOOR.guide[1], r: 0.45 });
@@ -565,7 +623,7 @@ export function World({ data }: { data: WorldData }) {
       <Model name="snow-pile" scale={3} position={[-10, 0, 6]} />
       <Model name="snow-pile" scale={3} position={[11, 0, -6]} rotation={[0, 1, 0]} />
       <Model name="sled" scale={2.2} position={[18, 0, 14.5]} rotation={[0, 0.4, 0]} />
-      <Model name="reindeer" scale={1.9} position={[18.6, 0, 11.6]} rotation={[0, 0.4, 0]} />
+      <Model name="reindeer" scale={1.9} position={[18.6, 0, 11.6]} rotation={[0, Math.PI + 0.4, 0]} />
       <Model name="festivus-pole" scale={2} position={[-4.5, 0, -10]} />
 
       <Hall def={BUILDINGS[0]} near={nears.maison}><MaisonInterior isAdmin={data.user.isAdmin} /></Hall>

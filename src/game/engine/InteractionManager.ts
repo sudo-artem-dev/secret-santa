@@ -1,6 +1,7 @@
 import type { Interactable } from "./GameState";
 import { gameState } from "./GameState";
 import { playerPose } from "./CameraController";
+import { audio } from "./AudioManager";
 
 /**
  * Objets interactifs : à chaque image, on cherche l'objet le plus proche, à portée et face au joueur.
@@ -29,7 +30,20 @@ class InteractionManager {
   trigger() {
     const s = gameState.get();
     if (!s.focus || s.panel || s.paused || !s.started) return false;
-    gameState.set({ panel: s.focus.action });
+    const a = s.focus.action;
+    if (a.kind === "toggle") {
+      const on = gameState.toggle(a.key);
+      audio.toggle(a.key, on);
+      gameState.toast(on ? a.on : a.off);
+      return false;
+    }
+    if (a.kind === "fx") {
+      audio.fx(a.key);
+      gameState.toast(a.toast);
+      return false;
+    }
+    gameState.set({ panel: a });
+    audio.bells();
     return true;
   }
 }

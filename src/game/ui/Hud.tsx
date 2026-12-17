@@ -161,17 +161,37 @@ export function Prompt({ touch }: { touch: boolean }) {
   const focus = useGameState((s) => s.focus);
   const panel = useGameState((s) => s.panel);
   const started = useGameState((s) => s.started);
+  const toggles = useGameState((s) => s.toggles);
   if (!started || panel) return null;
+  const label = focus ? (focus.labelOn && toggles[(focus.action as { key?: string }).key ?? ""] ? focus.labelOn : focus.label) : "";
   return (
     <>
       {!touch && <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2" style={{ width: 6, height: 6, borderRadius: 99, background: focus ? "#D4A017" : "rgba(255,248,231,.8)", boxShadow: "0 0 0 2px rgba(11,29,58,.5)" }} />}
       {focus && (
         <div className={`pointer-events-none absolute ${touch ? "bottom-52" : "bottom-24"} left-1/2 z-10 flex max-w-[90vw] -translate-x-1/2 items-center gap-3 px-4 py-2.5`} style={{ ...S.card, borderRadius: 999 }} role="status">
           {!touch && <kbd style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, borderRadius: 7, background: "#D4A017", color: "#0B1D3A", fontWeight: 700, fontFamily: "inherit" }}>E</kbd>}
-          <span style={{ fontSize: 15, fontWeight: 500 }}>{focus.label}</span>
+          <span style={{ fontSize: 15, fontWeight: 500 }}>{label}</span>
         </div>
       )}
     </>
+  );
+}
+
+/** Message éphémère (objets allumés, petites actions) */
+export function GameToast() {
+  const toast = useGameState((s) => s.toast);
+  const [shown, setShown] = useState<typeof toast>(null);
+  useEffect(() => {
+    if (!toast) return;
+    const t1 = setTimeout(() => setShown(toast), 0);
+    const t2 = setTimeout(() => setShown(null), 3200);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [toast]);
+  if (!shown) return null;
+  return (
+    <div key={shown.k} className="pointer-events-none absolute left-1/2 top-20 z-10 max-w-[90vw] -translate-x-1/2 px-5 py-3 text-center" style={{ ...S.card, borderColor: "rgba(212,160,23,.6)", animation: "zban 3.2s ease forwards" }} role="status">
+      <span style={{ fontSize: 15 }}>{shown.text}</span>
+    </div>
   );
 }
 
@@ -283,11 +303,11 @@ export function PanelHost({ data, canvas }: { data: WorldData; canvas: () => HTM
           if (m && m[1] !== "nouvelle") lastFamily.current = m[1];
           if (p === "/" || p.startsWith("/village") || p.startsWith("/connexion")) close();
         }} />
-      ) : panel.title === "families" ? (
+      ) : panel.kind === "info" && panel.title === "families" ? (
         <Families data={data} onClose={close} />
-      ) : (
+      ) : panel.kind === "dialog" || panel.kind === "info" ? (
         <Dialog panel={panel} onClose={close} />
-      )}
+      ) : null}
     </div>
   );
 }
@@ -323,7 +343,7 @@ function Screen({ panel, onClose, onPath }: { panel: Extract<Interaction, { kind
   );
 }
 
-function Dialog({ panel, onClose }: { panel: Exclude<Interaction, { kind: "ui" }>; onClose: () => void }) {
+function Dialog({ panel, onClose }: { panel: Extract<Interaction, { kind: "dialog" | "info" }>; onClose: () => void }) {
   const lines = panel.kind === "dialog" ? panel.lines : [panel.text];
   const [i, setI] = useState(0);
   const last = i >= lines.length - 1;
@@ -389,7 +409,7 @@ export function TouchControls() {
       </div>
       {focus && (
         <button className="absolute bottom-10 right-8 z-[8] flex items-center justify-center" style={{ width: 76, height: 76, borderRadius: 999, background: "#D4A017", color: "#0B1D3A", fontWeight: 700, fontSize: 24, border: 0 }}
-          onClick={() => { if (interactions.trigger()) audio.bells(); }} aria-label={focus.label}>E</button>
+          onClick={() => { interactions.trigger(); }} aria-label={focus.label}>E</button>
       )}
     </>
   );

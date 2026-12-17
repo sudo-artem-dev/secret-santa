@@ -86,6 +86,7 @@ export const STATIONS = {
   profil: { b: "famille", at: [-2.1, 1.2] },
   etabli: { b: "atelier", at: [0, -3.0] },
   lutin: { b: "atelier", at: [-1.9, 0.6] },
+  radio: { b: "atelier", at: [2.3, 1.0] },
   terminal: { b: "escape", at: [0, -3.2] },
   guichet: { b: "poste", at: [0, -3.0] },
 } as const satisfies Record<string, { b: BuildingId; at: [number, number] }>;
@@ -94,12 +95,21 @@ export type StationId = keyof typeof STATIONS;
 export const building = (id: BuildingId) => BUILDINGS.find((b) => b.id === id)!;
 export const stationWorld = (id: StationId) => toWorld(building(STATIONS[id].b), STATIONS[id].at[0], STATIONS[id].at[1]);
 
+/** Lampadaires : un de chaque côté du chemin menant à chaque bâtiment */
+export const LANTERNS: [number, number][] = BUILDINGS.flatMap((b) => {
+  const d = doorstep(b, 1.2), ang = Math.atan2(d[1], d[0]);
+  const m: [number, number] = [(d[0] + Math.cos(ang) * 7.8) / 2, (d[1] + Math.sin(ang) * 7.8) / 2];
+  const nx = -Math.sin(ang) * 1.5, nz = Math.cos(ang) * 1.5;
+  return [[m[0] + nx, m[1] + nz], [m[0] - nx, m[1] - nz]] as [number, number][];
+});
+
 /** Éléments extérieurs */
 export const OUTDOOR = {
   sapin: [0, 0] as [number, number],
   panneau: [3, 9.5] as [number, number],
   guide: [-2.8, 9.8] as [number, number],
   bonhomme: [9, 7] as [number, number],
+  renne: [18.6, 11.6] as [number, number],
 };
 
 const noFamily: Interaction = {
@@ -144,9 +154,27 @@ export function buildInteractables(w: WorldData): Interactable[] {
     { id: "terminal", label: "Résoudre l’énigme de mon père Noël", position: at("terminal"), radius: 2.6, action: fam("/resoudre", "Salle d’escape") },
     { id: "guichet", label: "Retirer mon courrier (révélation)", position: at("guichet"), radius: 2.6, action: fam("/revelation", "La Poste — révélation") },
     {
-      id: "sapin", label: "Admirer le grand sapin", position: [0, 1, 0], radius: 5.2,
-      action: f ? { kind: "info", title: "Le grand sapin", text: `${f.lit} boule${f.lit > 1 ? "s" : ""} allumée${f.lit > 1 ? "s" : ""} sur ${f.members} : chaque boule s’illumine quand un membre de « ${f.name} » a résolu son énigme.` } : noFamily,
+      id: "sapin", label: "Allumer le grand sapin", labelOn: "Éteindre le grand sapin", position: [0, 1, 0], radius: 5.2,
+      action: { kind: "toggle", key: "sapin",
+        on: f ? `Le sapin s’illumine ! ${f.lit} boule${f.lit > 1 ? "s" : ""} d’or sur ${f.members} : une par énigme résolue dans « ${f.name} ».` : "Le sapin s’illumine !",
+        off: "Le sapin se repose." },
     },
+    {
+      id: "train", label: "Faire siffler le petit train", position: [0, 0.5, 4.4], radius: 1.9,
+      action: { kind: "fx", key: "train", toast: "Tchou tchou ! Le petit train du Père Noël salue le village." },
+    },
+    {
+      id: "renne", label: "Caresser le renne", position: [OUTDOOR.renne[0], 1, OUTDOOR.renne[1]], radius: 2.4,
+      action: { kind: "fx", key: "renne", toast: "Le renne remue la queue. Il attend la nuit du réveillon avec impatience !" },
+    },
+    {
+      id: "radio", label: "Allumer la radio", labelOn: "Éteindre la radio", position: at("radio"), radius: 2.2,
+      action: { kind: "toggle", key: "radio", on: "La radio joue « Vive le vent » : les lutins travaillent en rythme.", off: "Silence dans l’atelier." },
+    },
+    ...LANTERNS.map(([x, z], i): Interactable => ({
+      id: `lampe-${i}`, label: "Allumer le lampadaire", labelOn: "Éteindre le lampadaire", position: [x, 1.2, z], radius: 2.2,
+      action: { kind: "toggle", key: `lampe-${i}`, on: "Le lampadaire éclaire le chemin.", off: "Lampadaire éteint." },
+    })),
     { id: "panneau", label: "Panneau du village : changer de famille", position: [OUTDOOR.panneau[0], 1, OUTDOOR.panneau[1]], radius: 2.4, action: { kind: "info", title: "families", text: "" } },
     {
       id: "guide", label: "Parler au lutin guide", position: [OUTDOOR.guide[0], 1, OUTDOOR.guide[1]], radius: 2.4,

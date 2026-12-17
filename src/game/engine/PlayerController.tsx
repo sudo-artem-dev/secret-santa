@@ -1,6 +1,6 @@
 "use client";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { input } from "./InputManager";
 import { cameraController, playerPose } from "./CameraController";
 import { collisions } from "./CollisionManager";
@@ -20,7 +20,15 @@ export function PlayerController({ spawn }: { spawn: { x: number; z: number; yaw
     cameraController.yaw = spawn.yaw; cameraController.pitch = -0.05;
   }, [spawn]);
 
+  // développement : ?shot=x,z,yaw,pitch[,toggles] place le joueur pour des captures automatisées
+  const shot = useRef(process.env.NODE_ENV !== "production" && typeof location !== "undefined" ? new URLSearchParams(location.search).get("shot") : null);
+  const frames = useRef(0);
   useFrame((_, rawDt) => {
+    if (shot.current && ++frames.current <= 3) {
+      const [x, z, yaw, pitch] = shot.current.split(",");
+      gameState.set({ started: true });
+      playerPose.x = +x; playerPose.z = +z; cameraController.yaw = +yaw; cameraController.pitch = +pitch;
+    }
     const dt = Math.min(rawDt, 0.05);
     const can = gameState.canMove;
     const look = input.consumeLook();

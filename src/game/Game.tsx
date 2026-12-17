@@ -14,7 +14,7 @@ import { playerPose, cameraController } from "./engine/CameraController";
 import { World, registerColliders } from "./world/World";
 import { BUILDINGS, SPAWN, buildInteractables, buildingZone } from "./world/layout";
 import type { WorldData } from "./world/types";
-import { LoadingScreen, Mission, Minimap, Prompt, ZoneBanner, TopRight, PauseMenu, PanelHost, TouchControls, lockPointer } from "./ui/Hud";
+import { LoadingScreen, Mission, Minimap, Prompt, ZoneBanner, GameToast, TopRight, PauseMenu, PanelHost, TouchControls, lockPointer } from "./ui/Hud";
 
 preloadExterior();
 
@@ -43,8 +43,10 @@ export default function Game({ data }: { data: WorldData }) {
     input.attach(document.body);
     document.documentElement.classList.add("in-game");
     // outil de test en développement uniquement (positionner le joueur depuis la console)
-    if (process.env.NODE_ENV !== "production") Object.assign(window, { __sss: { gameState, playerPose, cameraController, input } });
-    input.onInteract = () => { if (interactions.trigger()) audio.bells(); };
+    if (process.env.NODE_ENV !== "production") {
+      Object.assign(window, { __sss: { gameState, playerPose, cameraController, input } });
+    }
+    input.onInteract = () => { interactions.trigger(); };
     const onLock = () => {
       const locked = document.pointerLockElement === canvasRef.current;
       const s = gameState.get();
@@ -99,6 +101,7 @@ export default function Game({ data }: { data: WorldData }) {
 
       <div className="pointer-events-none absolute inset-0">
         <ZoneBanner />
+        <GameToast />
         <Prompt touch={touch} />
         {started && <Mission data={data} />}
         {started && <Minimap data={data} />}
