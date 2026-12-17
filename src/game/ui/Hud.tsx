@@ -82,12 +82,12 @@ function Controls() {
 
 /* ---------- Mission du moment ---------- */
 export function Mission({ data }: { data: WorldData }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(() => typeof window === "undefined" || window.innerWidth > 700);
   const list = objectives(data);
   const next = list.find((o) => !o.done);
   const b = next ? BUILDINGS.find((x) => x.id === next.where) : null;
   return (
-    <div className="pointer-events-auto absolute left-3 top-3 z-10 w-[min(330px,calc(100vw-90px))] p-4" style={S.card}>
+    <div className="pointer-events-auto absolute left-3 top-3 z-10 w-[min(330px,calc(100vw-120px))] p-4" style={S.card}>
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: 1.2, textTransform: "uppercase", color: "#D4A017" }}>
@@ -165,7 +165,7 @@ export function Prompt({ touch }: { touch: boolean }) {
     <>
       {!touch && <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2" style={{ width: 6, height: 6, borderRadius: 99, background: focus ? "#D4A017" : "rgba(255,248,231,.8)", boxShadow: "0 0 0 2px rgba(11,29,58,.5)" }} />}
       {focus && (
-        <div className="pointer-events-none absolute bottom-24 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 px-4 py-2.5" style={{ ...S.card, borderRadius: 999 }} role="status">
+        <div className={`pointer-events-none absolute ${touch ? "bottom-52" : "bottom-24"} left-1/2 z-10 flex max-w-[90vw] -translate-x-1/2 items-center gap-3 px-4 py-2.5`} style={{ ...S.card, borderRadius: 999 }} role="status">
           {!touch && <kbd style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 28, height: 28, borderRadius: 7, background: "#D4A017", color: "#0B1D3A", fontWeight: 700, fontFamily: "inherit" }}>E</kbd>}
           <span style={{ fontSize: 15, fontWeight: 500 }}>{focus.label}</span>
         </div>

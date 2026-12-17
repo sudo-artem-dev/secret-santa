@@ -49,7 +49,33 @@ Autres : jean, anne, louis, ines, marc, sophie, alain `@demo.fr`.
 - Le tirage (`Assignment`) et les refus (`Exclusion`) ne sont jamais envoyés au navigateur ; le nom du destinataire n’est chargé que quand la révélation est autorisée côté serveur.
 - Les requêtes Prisma des pages utilisent des `select` explicites (jamais `solutionHash`), `lib/riddle.ts` et `lib/db.ts` sont `server-only`.
 
-## Village 3D
+## Village 3D à la première personne (`/village`)
+
+Bouton **« Entrer dans le village 3D »** sur l’accueil (ou lien « Village 3D » dans l’en-tête). On explore le village du Père Noël librement : **ZQSD / WASD** pour marcher, **souris** pour regarder (Pointer Lock), **Maj** pour courir, **E** pour interagir, **Échap** pour fermer une interface ou ouvrir le menu pause. Sur mobile : joystick à gauche, glisser à droite pour regarder, bouton E.
+
+Chaque lieu correspond à une étape du sujet ; les bornes ouvrent **les vraies pages Next.js** (mêmes server actions, mêmes contrôles côté serveur) dans un écran agrandi, la souris est libérée et les déplacements suspendus, puis on reprend l’exploration en fermant :
+
+| Lieu | Objet | Fonction du sujet |
+|---|---|---|
+| Maison du Père Noël (nord) | Registre | Créer une famille (on en devient admin) |
+| | Ordinateur | Mes familles, rejoindre avec un code |
+| | Console | Administration globale (admins) |
+| Chalet de la famille (ouest) | Bureau | Membres, invitations, pré-contrôle des blocages, tirage au sort |
+| | Penderie | Mon profil : goûts et refus |
+| Atelier des lutins (est) | Établi | Écrire son énigme (6 modèles) |
+| Salle d’escape (sud-ouest) | Terminal | Résoudre l’énigme de son père Noël mystère |
+| La Poste (sud-est) | Guichet | Révélation du destinataire + idées cadeaux |
+| Place | Grand sapin | Une boule allumée par énigme résolue |
+| | Panneau | Changer de famille (le village s’adapte) |
+| | Lutin guide, casse-noisette, lutin de l’atelier, bonhomme de neige | Explications et œuf de Noël |
+
+Le HUD affiche la **mission du moment** (les 6 étapes du parcours, cochées selon l’état réel), une **carte** avec le prochain lieu en surbrillance, un menu pause (son, qualité, mode classique). Le serveur n’envoie au jeu que des états (booléens, compteurs) : jamais de solution ni de destinataire.
+
+**Architecture** (`src/game/`) : `engine/` (GameState, InputManager, CameraController, PlayerController, CollisionManager, InteractionManager, PortalManager, AudioManager, QualityManager, AssetLoader), `world/` (plan du village `layout.ts`, scène `World.tsx`), `ui/` (HUD et écrans des bornes). Optimisations : modèles GLB Kenney légers partageant une seule texture, forêt / chemins / rails en InstancedMesh, intérieurs chargés à l’approche et libérés en s’éloignant, rendu suspendu quand une interface est ouverte ou l’onglet masqué, qualité adaptative (PerformanceMonitor), écran de chargement avec la progression réelle. Ambiance sonore synthétisée (Web Audio : vent, pas dans la neige, clochettes).
+
+**Parcours de démo conseillé** (Chloé, Famille Martin) : entrer → lutin guide → Maison du Père Noël (registre) → Chalet (bureau : le pré-contrôle signale Alain que tout le monde exclut) → Atelier (énigme) → panneau → « Les cousins » → Salle d’escape → La Poste (cadeau qui s’ouvre).
+
+## Village 3D (vue d’ensemble de l’accueil)
 
 L’accueil affiche un village 3D (React Three Fiber) construit avec les modèles CC0 du **Holiday Kit de Kenney** : la maison, le grand sapin (une boule s’allume par énigme résolue), la salle d’escape (qui sautille quand une énigme t’attend) et la poste. Clique sur un bâtiment ou son étiquette pour y entrer. Bouton **3D / 2D** pour basculer, et repli automatique sur le village 2D si WebGL n’est pas disponible. À la révélation, le cadeau 3D s’ouvre et son couvercle s’envole. Voir `CREDITS.md`.
 
